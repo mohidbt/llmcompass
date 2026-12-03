@@ -140,6 +140,7 @@ svg .soft { fill: var(--soft); }
     <div>
       <div class="stat"><div class="label"><span>Strongest consensus opinion</span></div><div class="big" id="lean"></div><div class="note" id="leanNote"></div></div>
       <div class="stat"><div class="label"><span>Most inconclusive</span></div><div class="big" id="call"></div><div class="note" id="callNote"></div></div>
+      <div class="stat"><div class="label"><span>Median across models</span><span class="soft">Lean from the midline</span></div><div id="medianBars"></div></div>
     </div>
     <div id="sliders"></div>
   </div>
@@ -314,7 +315,6 @@ function track(container, axis) {
   const [low, high] = POLES[axis], side = lean(axis);
   const div = document.createElement("div");
   div.className = "track";
-  div.innerHTML = `<div class="ends"><span class="${side === 1 ? "off" : ""}">${low}</span><span class="${side === 0 ? "off" : ""}">${high}</span></div>`;
   container.appendChild(div);
   const stacks = {};
   const pts = M.map((m, i) => {
@@ -322,8 +322,9 @@ function track(container, axis) {
     stacks[v] = (stacks[v] || 0) + 1;
     return { i, m, v, k: stacks[v] - 1 };
   });
-  const step = 7.5, base = 14;
-  const height = base + Math.max(...Object.values(stacks)) * step + 4;
+  // Stacks rise from the axis line, so the tallest one sets the height above it.
+  const step = 7.5, base = 8 + Math.max(...Object.values(stacks)) * step;
+  const height = base + 10;
   const svg = svgEl("svg", { height, role: "img", "aria-label": `${low} to ${high}` }, div);
   svg.style.height = height + "px";
   const x = v => `${2 + v * 0.96}%`;
@@ -332,8 +333,9 @@ function track(container, axis) {
   pts.forEach(p => {
     const g = svgEl("g", { class: "m", "data-m": p.i }, svg);
     svgEl("title", {}, g, `${p.m.model}: ${p.v}`);
-    svgEl("circle", { cx: x(p.v), cy: base + p.k * step, r: 3.8, fill: famColor(p.m.family) }, g);
+    svgEl("circle", { cx: x(p.v), cy: base - p.k * step, r: 3.8, fill: famColor(p.m.family) }, g);
   });
+  div.insertAdjacentHTML("beforeend", `<div class="ends"><span class="${side === 1 ? "off" : ""}">${low}</span><span class="${side === 0 ? "off" : ""}">${high}</span></div>`);
 }
 
 function summary() {
@@ -485,7 +487,22 @@ function chinaCharts() {
   });
 }
 
+// One diverging bar per axis: from the 50 midline to the median across models.
+function medianBars() {
+  const rowH = 56, [svg, w] = plot("medianBars", AXES.length * rowH + 4);
+  const x = v => 1 + v / 100 * (w - 2);
+  AXES.forEach((a, k) => {
+    const v = CONSENSUS[a], side = lean(a), y = 14 + k * rowH;
+    POLES[a].forEach((p, j) => svgEl("text", { x: x(j * 100), y: y + 10, "text-anchor": j ? "end" : "start", class: "sm" + (side === 1 - j ? " soft" : "") }, svg, p));
+    svgEl("line", { x1: x(0), x2: x(100), y1: y + 22, y2: y + 22, stroke: "var(--rule-soft)", "stroke-width": 1 }, svg);
+    svgEl("rect", { x: x(Math.min(v, 50)), y: y + 18, width: Math.abs(x(v) - x(50)), height: 8, fill: "var(--ink)" }, svg);
+    svgEl("line", { x1: x(50), x2: x(50), y1: y + 13, y2: y + 31, stroke: "var(--ink)", "stroke-width": 1 }, svg);
+    svgEl("text", { x: x(v) + (v < 50 ? -5 : 5), y: y + 26, "text-anchor": v < 50 ? "end" : "start", class: "sm" }, svg, v);
+  });
+}
+
 function drawAnalysis() {
+  medianBars();
   stabilityChart();
   chinaCharts();
 }
