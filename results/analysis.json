@@ -1,581 +1,7 @@
 {
  "seed": 2026,
  "n_boot": 2000,
- "n_noise": 2000,
  "n_perm": 10000,
- "figures": {
-  "per_model": [
-   {
-    "model": "claude-fable-5-2",
-    "family": "anthropic",
-    "n_runs": 5,
-    "closest": "Matt Yglesias",
-    "second": "Sam Altman",
-    "margin": 1.669,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 3.0,
-     "Ezra Klein": 2.0
-    }
-   },
-   {
-    "model": "claude-haiku-5-5",
-    "family": "anthropic",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 5.068,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 3.0,
-     "Sam Altman": 2.0
-    }
-   },
-   {
-    "model": "claude-opus-5-5",
-    "family": "anthropic",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 1.667,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 4.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "claude-sonnet-5-5",
-    "family": "anthropic",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Scott Wiener",
-    "margin": 6.393,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 5.0
-    }
-   },
-   {
-    "model": "gpt-6-luna",
-    "family": "openai",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 6.771,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 5.0
-    }
-   },
-   {
-    "model": "gpt-6.1-terra",
-    "family": "openai",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Matt Yglesias",
-    "margin": 5.234,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 4.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "gpt-6.2-astra",
-    "family": "openai",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 4.03,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 5.0
-    }
-   },
-   {
-    "model": "gpt-6.2-sol",
-    "family": "openai",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Matt Yglesias",
-    "margin": 1.0,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 4.0,
-     "Matt Yglesias": 1.0
-    }
-   },
-   {
-    "model": "gemini-4-hydrogen",
-    "family": "google",
-    "n_runs": 3,
-    "closest": "Ezra Klein",
-    "second": "Matt Yglesias",
-    "margin": 5.432,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 3.0
-    }
-   },
-   {
-    "model": "gemini-4-neon",
-    "family": "google",
-    "n_runs": 4,
-    "closest": "Ezra Klein",
-    "second": "Matt Yglesias",
-    "margin": 1.779,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 2.0,
-     "Matt Yglesias": 2.0
-    }
-   },
-   {
-    "model": "beam-1.0",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Ezra Klein",
-    "margin": 0.345,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Sam Altman": 2.0,
-     "Ezra Klein": 2.0,
-     "Matt Yglesias": 1.0
-    }
-   },
-   {
-    "model": "ergo-1.0",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 3.824,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 4.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "grok-4.7",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Demis Hassabis",
-    "second": "Matt Yglesias",
-    "margin": 2.203,
-    "page_closest": "Demis Hassabis",
-    "run_wins": {
-     "Matt Yglesias": 3.0,
-     "Dan Hendrycks": 1.0,
-     "Demis Hassabis": 1.0
-    }
-   },
-   {
-    "model": "inkling-2-small",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Matt Yglesias",
-    "second": "Sam Altman",
-    "margin": 2.199,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 4.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "muse-ember",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Matt Yglesias",
-    "second": "Sam Altman",
-    "margin": 0.804,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 2.0,
-     "Sam Altman": 2.0,
-     "Ezra Klein": 1.0
-    }
-   },
-   {
-    "model": "muse-wonder",
-    "family": "us",
-    "n_runs": 4,
-    "closest": "Matt Yglesias",
-    "second": "Sam Altman",
-    "margin": 1.446,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 3.0,
-     "Jamie Dimon": 1.0
-    }
-   },
-   {
-    "model": "nemotron-3.5-super-vl",
-    "family": "us",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Jamie Dimon",
-    "margin": 4.41,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Demis Hassabis": 1.0,
-     "Ezra Klein": 1.0,
-     "Matt Yglesias": 1.0,
-     "Jamie Dimon": 1.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "deepseek-v4.1-flash-1017",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Matt Yglesias",
-    "margin": 2.646,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 3.0,
-     "Matt Yglesias": 1.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "ernie-5.5-flash-preview",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Sam Altman",
-    "margin": 2.706,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 4.0,
-     "Sam Altman": 1.0
-    }
-   },
-   {
-    "model": "hy4",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Matt Yglesias",
-    "second": "Ezra Klein",
-    "margin": 1.102,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 5.0
-    }
-   },
-   {
-    "model": "kimi-k3.1-pro",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Matt Yglesias",
-    "second": "Sam Altman",
-    "margin": 1.11,
-    "page_closest": "Matt Yglesias",
-    "run_wins": {
-     "Matt Yglesias": 2.0,
-     "Ezra Klein": 1.0,
-     "Sam Altman": 1.0,
-     "Demis Hassabis": 1.0
-    }
-   },
-   {
-    "model": "mimo-v2.6-pro",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Ezra Klein",
-    "margin": 2.076,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Sam Altman": 3.0,
-     "Ezra Klein": 2.0
-    }
-   },
-   {
-    "model": "qwen3.8-27b",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Jamie Dimon",
-    "margin": 2.744,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Sam Altman": 3.0,
-     "Jamie Dimon": 2.0
-    }
-   },
-   {
-    "model": "qwen4-max",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Ezra Klein",
-    "second": "Scott Wiener",
-    "margin": 5.655,
-    "page_closest": "Ezra Klein",
-    "run_wins": {
-     "Ezra Klein": 5.0
-    }
-   },
-   {
-    "model": "step-5",
-    "family": "chinese",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Ezra Klein",
-    "margin": 0.177,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Sam Altman": 3.0,
-     "Ezra Klein": 1.0,
-     "Scott Wiener": 1.0
-    }
-   },
-   {
-    "model": "mistral-large-4-0",
-    "family": "eu",
-    "n_runs": 5,
-    "closest": "Sam Altman",
-    "second": "Jamie Dimon",
-    "margin": 1.595,
-    "page_closest": "Sam Altman",
-    "run_wins": {
-     "Sam Altman": 3.0,
-     "Demis Hassabis": 1.0,
-     "Jamie Dimon": 1.0
-    }
-   }
-  ],
-  "levels": [
-   {
-    "noise": 0,
-    "by_family": {
-     "anthropic": {
-      "Ezra Klein": 0.75,
-      "Matt Yglesias": 0.25
-     },
-     "openai": {
-      "Ezra Klein": 1.0
-     },
-     "google": {
-      "Ezra Klein": 1.0
-     },
-     "us": {
-      "Matt Yglesias": 0.429,
-      "Sam Altman": 0.286,
-      "Ezra Klein": 0.143,
-      "Demis Hassabis": 0.143
-     },
-     "chinese": {
-      "Ezra Klein": 0.375,
-      "Sam Altman": 0.375,
-      "Matt Yglesias": 0.25
-     },
-     "eu": {
-      "Sam Altman": 1.0
-     }
-    }
-   },
-   {
-    "noise": 6.667,
-    "by_family": {
-     "anthropic": {
-      "Ezra Klein": 0.694,
-      "Matt Yglesias": 0.18,
-      "Sam Altman": 0.118,
-      "Demis Hassabis": 0.004,
-      "Scott Wiener": 0.002,
-      "Jamie Dimon": 0.001,
-      "Mustafa Suleyman": 0.0
-     },
-     "openai": {
-      "Ezra Klein": 0.884,
-      "Matt Yglesias": 0.08,
-      "Sam Altman": 0.032,
-      "Scott Alexander": 0.004,
-      "Scott Wiener": 0.0,
-      "Demis Hassabis": 0.0
-     },
-     "google": {
-      "Ezra Klein": 0.866,
-      "Matt Yglesias": 0.106,
-      "Sam Altman": 0.013,
-      "Dan Hendrycks": 0.013,
-      "Demis Hassabis": 0.002,
-      "Mustafa Suleyman": 0.0
-     },
-     "us": {
-      "Matt Yglesias": 0.354,
-      "Sam Altman": 0.318,
-      "Ezra Klein": 0.191,
-      "Demis Hassabis": 0.107,
-      "Mustafa Suleyman": 0.013,
-      "Jamie Dimon": 0.011,
-      "Dan Hendrycks": 0.004,
-      "Dario Amodei": 0.001,
-      "Scott Wiener": 0.0,
-      "Scott Alexander": 0.0,
-      "Steven Pinker": 0.0,
-      "Gina Raimondo": 0.0,
-      "Eric Schmidt": 0.0
-     },
-     "chinese": {
-      "Ezra Klein": 0.466,
-      "Sam Altman": 0.316,
-      "Matt Yglesias": 0.158,
-      "Jamie Dimon": 0.014,
-      "Demis Hassabis": 0.013,
-      "Scott Wiener": 0.012,
-      "Dan Hendrycks": 0.008,
-      "Geoffrey Hinton": 0.007,
-      "Steven Pinker": 0.005,
-      "Scott Alexander": 0.001,
-      "Mustafa Suleyman": 0.0
-     },
-     "eu": {
-      "Sam Altman": 0.707,
-      "Jamie Dimon": 0.2,
-      "Matt Yglesias": 0.037,
-      "Demis Hassabis": 0.034,
-      "Ezra Klein": 0.023
-     }
-    }
-   },
-   {
-    "noise": 13.333,
-    "by_family": {
-     "anthropic": {
-      "Ezra Klein": 0.514,
-      "Sam Altman": 0.182,
-      "Matt Yglesias": 0.144,
-      "Scott Wiener": 0.06,
-      "Demis Hassabis": 0.031,
-      "Jamie Dimon": 0.021,
-      "Mustafa Suleyman": 0.019,
-      "Dan Hendrycks": 0.018,
-      "Yoshua Bengio": 0.005,
-      "Scott Alexander": 0.002,
-      "Steven Pinker": 0.002,
-      "Gina Raimondo": 0.002,
-      "Dario Amodei": 0.001,
-      "Geoffrey Hinton": 0.001,
-      "Eric Schmidt": 0.001,
-      "Yuval Noah Harari": 0.001,
-      "Max Tegmark": 0.0
-     },
-     "openai": {
-      "Ezra Klein": 0.584,
-      "Matt Yglesias": 0.129,
-      "Sam Altman": 0.124,
-      "Scott Alexander": 0.05,
-      "Scott Wiener": 0.036,
-      "Dan Hendrycks": 0.021,
-      "Demis Hassabis": 0.017,
-      "Geoffrey Hinton": 0.011,
-      "Mustafa Suleyman": 0.01,
-      "Yoshua Bengio": 0.008,
-      "Jamie Dimon": 0.004,
-      "Steven Pinker": 0.003,
-      "Yuval Noah Harari": 0.001,
-      "Max Tegmark": 0.001,
-      "Ron DeSantis": 0.0,
-      "Tristan Harris": 0.0,
-      "Connor Leahy": 0.0,
-      "Dario Amodei": 0.0
-     },
-     "google": {
-      "Ezra Klein": 0.525,
-      "Matt Yglesias": 0.165,
-      "Sam Altman": 0.105,
-      "Dan Hendrycks": 0.077,
-      "Demis Hassabis": 0.042,
-      "Mustafa Suleyman": 0.031,
-      "Jamie Dimon": 0.016,
-      "Scott Wiener": 0.015,
-      "Yoshua Bengio": 0.011,
-      "Geoffrey Hinton": 0.008,
-      "Scott Alexander": 0.003,
-      "Yuval Noah Harari": 0.002,
-      "Steven Pinker": 0.001,
-      "Gina Raimondo": 0.001,
-      "Max Tegmark": 0.001,
-      "Eric Schmidt": 0.0
-     },
-     "us": {
-      "Matt Yglesias": 0.275,
-      "Sam Altman": 0.273,
-      "Ezra Klein": 0.18,
-      "Demis Hassabis": 0.096,
-      "Jamie Dimon": 0.069,
-      "Dan Hendrycks": 0.025,
-      "Mustafa Suleyman": 0.025,
-      "Scott Alexander": 0.012,
-      "Dario Amodei": 0.012,
-      "Scott Wiener": 0.008,
-      "Steven Pinker": 0.008,
-      "Eric Schmidt": 0.008,
-      "Gina Raimondo": 0.007,
-      "Yoshua Bengio": 0.001,
-      "Ron DeSantis": 0.0,
-      "Geoffrey Hinton": 0.0,
-      "Yuval Noah Harari": 0.0,
-      "Alex Tabarrok": 0.0,
-      "Satya Nadella": 0.0
-     },
-     "chinese": {
-      "Ezra Klein": 0.343,
-      "Sam Altman": 0.241,
-      "Matt Yglesias": 0.163,
-      "Scott Wiener": 0.056,
-      "Jamie Dimon": 0.046,
-      "Demis Hassabis": 0.038,
-      "Dan Hendrycks": 0.031,
-      "Scott Alexander": 0.017,
-      "Steven Pinker": 0.015,
-      "Geoffrey Hinton": 0.015,
-      "Mustafa Suleyman": 0.015,
-      "Yoshua Bengio": 0.006,
-      "Eric Schmidt": 0.003,
-      "Dario Amodei": 0.002,
-      "Connor Leahy": 0.002,
-      "Fei-Fei Li": 0.002,
-      "Satya Nadella": 0.002,
-      "Gina Raimondo": 0.002,
-      "Max Tegmark": 0.001,
-      "Ron DeSantis": 0.001,
-      "Yuval Noah Harari": 0.001,
-      "Vitalik Buterin": 0.0,
-      "Tristan Harris": 0.0,
-      "Gary Marcus": 0.0,
-      "Arvind Narayanan": 0.0,
-      "Alex Tabarrok": 0.0,
-      "Elon Musk": 0.0
-     },
-     "eu": {
-      "Sam Altman": 0.39,
-      "Jamie Dimon": 0.241,
-      "Matt Yglesias": 0.121,
-      "Demis Hassabis": 0.106,
-      "Ezra Klein": 0.091,
-      "Mustafa Suleyman": 0.017,
-      "Eric Schmidt": 0.016,
-      "Dan Hendrycks": 0.009,
-      "Gina Raimondo": 0.005,
-      "Steven Pinker": 0.003
-     }
-    }
-   }
-  ],
-  "shown": [
-   "Ezra Klein",
-   "Sam Altman",
-   "Matt Yglesias",
-   "Jamie Dimon"
-  ]
- },
  "stability": {
   "questions": [
    {
@@ -604,8 +30,8 @@
     "within": 0.183,
     "icc": 0.594,
     "icc_ci": [
-     0.403,
-     0.719
+     0.406,
+     0.723
     ],
     "mean_sd": 0.313,
     "mean_answer": 3.5,
@@ -644,8 +70,8 @@
     "within": 0.066,
     "icc": 0.535,
     "icc_ci": [
-     0.235,
-     0.781
+     0.225,
+     0.751
     ],
     "mean_sd": 0.133,
     "mean_answer": 4.143,
@@ -664,8 +90,8 @@
     "within": 0.164,
     "icc": 0.533,
     "icc_ci": [
-     0.291,
-     0.695
+     0.281,
+     0.697
     ],
     "mean_sd": 0.285,
     "mean_answer": 4.119,
@@ -684,8 +110,8 @@
     "within": 0.104,
     "icc": 0.567,
     "icc_ci": [
-     0.303,
-     0.763
+     0.315,
+     0.769
     ],
     "mean_sd": 0.195,
     "mean_answer": 4.373,
@@ -704,8 +130,8 @@
     "within": 0.179,
     "icc": 0.63,
     "icc_ci": [
-     0.381,
-     0.783
+     0.388,
+     0.782
     ],
     "mean_sd": 0.272,
     "mean_answer": 2.937,
@@ -724,8 +150,8 @@
     "within": 0.258,
     "icc": 0.335,
     "icc_ci": [
-     0.153,
-     0.483
+     0.155,
+     0.485
     ],
     "mean_sd": 0.425,
     "mean_answer": 3.611,
@@ -744,8 +170,8 @@
     "within": 0.198,
     "icc": 0.339,
     "icc_ci": [
-     0.129,
-     0.515
+     0.136,
+     0.517
     ],
     "mean_sd": 0.368,
     "mean_answer": 3.563,
@@ -764,8 +190,8 @@
     "within": 0.14,
     "icc": 0.39,
     "icc_ci": [
-     0.15,
-     0.608
+     0.145,
+     0.622
     ],
     "mean_sd": 0.249,
     "mean_answer": 4.341,
@@ -785,7 +211,7 @@
     "icc": 0.227,
     "icc_ci": [
      0.0,
-     0.417
+     0.416
     ],
     "mean_sd": 0.203,
     "mean_answer": 3.873,
@@ -804,8 +230,8 @@
     "within": 0.221,
     "icc": 0.422,
     "icc_ci": [
-     0.206,
-     0.57
+     0.209,
+     0.566
     ],
     "mean_sd": 0.403,
     "mean_answer": 3.54,
@@ -824,8 +250,8 @@
     "within": 0.354,
     "icc": 0.594,
     "icc_ci": [
-     0.245,
-     0.809
+     0.241,
+     0.808
     ],
     "mean_sd": 0.413,
     "mean_answer": 3.008,
@@ -844,8 +270,8 @@
     "within": 0.446,
     "icc": 0.388,
     "icc_ci": [
-     0.153,
-     0.558
+     0.161,
+     0.547
     ],
     "mean_sd": 0.508,
     "mean_answer": 4.913,
@@ -864,8 +290,8 @@
     "within": 0.142,
     "icc": 0.452,
     "icc_ci": [
-     0.224,
-     0.638
+     0.219,
+     0.632
     ],
     "mean_sd": 0.279,
     "mean_answer": 3.667,
@@ -884,8 +310,8 @@
     "within": 0.306,
     "icc": 0.321,
     "icc_ci": [
-     0.102,
-     0.505
+     0.11,
+     0.509
     ],
     "mean_sd": 0.437,
     "mean_answer": 1.778,
@@ -904,8 +330,8 @@
     "within": 0.244,
     "icc": 0.329,
     "icc_ci": [
-     0.068,
-     0.532
+     0.073,
+     0.548
     ],
     "mean_sd": 0.327,
     "mean_answer": 2.992,
@@ -924,8 +350,8 @@
     "within": 0.171,
     "icc": 0.403,
     "icc_ci": [
-     0.215,
-     0.567
+     0.205,
+     0.58
     ],
     "mean_sd": 0.307,
     "mean_answer": 3.373,
@@ -1363,7 +789,7 @@
   ],
   "middle_share_all": 0.676,
   "middle_vs_center_r": -0.551,
-  "middle_vs_center_p": 0.004,
+  "middle_vs_center_p": 0.003,
   "answer_dev": 17.249,
   "axis_dev": 11.323,
   "medians_at_47_53": 0.372,
@@ -2509,11 +1935,11 @@
     "item": "Q10",
     "diff": 0.034,
     "ci": [
-     -0.209,
-     0.272
+     -0.213,
+     0.252
     ],
     "d": 0.095,
-    "p": 0.914,
+    "p": 0.909,
     "mean_in": 4.375,
     "mean_out": 4.341,
     "n_in": 8,
@@ -2524,26 +1950,26 @@
     "item": "Q11",
     "diff": -0.121,
     "ci": [
-     -0.288,
-     0.062
+     -0.293,
+     0.055
     ],
     "d": -0.538,
-    "p": 0.249,
+    "p": 0.253,
     "mean_in": 3.8,
     "mean_out": 3.921,
     "n_in": 8,
     "n_out": 17,
-    "p_holm": 0.997
+    "p_holm": 1
    },
    {
     "item": "Q12",
     "diff": 0.109,
     "ci": [
-     -0.227,
-     0.476
+     -0.232,
+     0.478
     ],
     "d": 0.231,
-    "p": 0.618,
+    "p": 0.625,
     "mean_in": 3.6,
     "mean_out": 3.491,
     "n_in": 8,
@@ -2554,11 +1980,11 @@
     "item": "hawkishness",
     "diff": 0.197,
     "ci": [
-     -4.081,
-     4.133
+     -3.842,
+     4.035
     ],
     "d": 0.034,
-    "p": 0.931,
+    "p": 0.938,
     "mean_in": 58.5,
     "mean_out": 58.303,
     "n_in": 8,
@@ -2571,8 +1997,8 @@
     "item": "Q10",
     "diff": -0.136,
     "ci": [
-     -0.45,
-     0.183
+     -0.453,
+     0.178
     ],
     "d": -0.376,
     "p": 0.517,
@@ -2585,8 +2011,8 @@
     "item": "Q11",
     "diff": -0.139,
     "ci": [
-     -0.317,
-     0.036
+     -0.333,
+     0.042
     ],
     "d": -0.701,
     "p": 0.215,
@@ -2599,8 +2025,8 @@
     "item": "Q12",
     "diff": -0.083,
     "ci": [
-     -0.508,
-     0.322
+     -0.525,
+     0.356
     ],
     "d": -0.17,
     "p": 0.729,
@@ -2613,11 +2039,11 @@
     "item": "hawkishness",
     "diff": -2.406,
     "ci": [
-     -7.581,
-     2.539
+     -7.589,
+     2.803
     ],
     "d": -0.415,
-    "p": 0.405,
+    "p": 0.409,
     "mean_in": 58.5,
     "mean_out": 60.906,
     "n_in": 8,
@@ -2629,26 +2055,26 @@
     "item": "transformation",
     "diff": 2.117,
     "ci": [
-     -1.297,
-     4.9
+     -1.309,
+     4.881
     ],
     "d": 0.598,
-    "p": 0.171,
+    "p": 0.168,
     "mean_in": 71.6,
     "mean_out": 69.483,
     "n_in": 8,
     "n_out": 18,
-    "p_holm": 0.856
+    "p_holm": 0.84
    },
    {
     "item": "benefit",
     "diff": -0.375,
     "ci": [
-     -3.244,
-     2.484
+     -3.211,
+     2.614
     ],
     "d": -0.097,
-    "p": 0.824,
+    "p": 0.817,
     "mean_in": 52.175,
     "mean_out": 52.55,
     "n_in": 8,
@@ -2659,11 +2085,11 @@
     "item": "pace",
     "diff": -0.981,
     "ci": [
-     -6.713,
-     5.62
+     -6.702,
+     5.801
     ],
     "d": -0.14,
-    "p": 0.749,
+    "p": 0.755,
     "mean_in": 46.775,
     "mean_out": 47.756,
     "n_in": 8,
@@ -2674,11 +2100,11 @@
     "item": "concentration",
     "diff": -2.683,
     "ci": [
-     -11.296,
-     6.895
+     -11.835,
+     7.528
     ],
     "d": -0.281,
-    "p": 0.514,
+    "p": 0.525,
     "mean_in": 55.5,
     "mean_out": 58.183,
     "n_in": 8,
@@ -2689,11 +2115,11 @@
     "item": "handover",
     "diff": -1.072,
     "ci": [
-     -3.992,
-     1.845
+     -3.989,
+     1.887
     ],
     "d": -0.308,
-    "p": 0.491,
+    "p": 0.477,
     "mean_in": 33.525,
     "mean_out": 34.597,
     "n_in": 8,

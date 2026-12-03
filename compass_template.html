@@ -6,7 +6,6 @@
   --ink: #000000; --ground: #f0f0f0; --sheet: #ffffff; --green: #00ff00;
   --line: #a5a5a5; --muted: #505050; --soft: #767676; --rule-soft: #d9d9d9; --quad: #f0f0f0;
   --row-hl: #e6ffe6;
-  --fig1: #000000; --fig2: #6b6b6b; --fig3: #a5a5a5; --fig4: #d4d4d4; --fig-other: #f4f4f4;
   --anthropic: #e8710a; --openai: #000000; --chinese: #d42a2a; --google: #1e9e4a; --us: #2563eb; --eu: #8c8c8c;
   --frame: clamp(8px, 2vw, 24px);
   --page-gutter: clamp(16px, 4.7vw, 72px);
@@ -95,8 +94,6 @@ tr.hl td.name::before { background: var(--green); box-shadow: 0 0 0 1.5px var(--
 tr.off td { color: var(--soft); }
 .method p { max-width: 820px; margin: 12px 0 0; font-size: 17px; line-height: 1.4; }
 .lede { margin: 16px 0 0; max-width: 820px; font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
-.pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 .keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); letter-spacing: 0.04em; }
 .keys span::before {
   content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
@@ -108,10 +105,6 @@ svg .soft { fill: var(--soft); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
 .stats .stat { padding: 11px 0 24px; border-top: 1.5px solid var(--ink); }
 .stats .big { font-variant-numeric: tabular-nums; }
-.mini { margin-top: 4px; }
-.mini th { cursor: default; padding: 6px 4px; font-size: 10px; white-space: normal; }
-.mini td { padding: 6px 4px; font: 12px/1.25 var(--mono); white-space: normal; }
-.mini td.fam::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
 #chinaPlots .chart { display: flex; flex-direction: column; }
 #chinaPlots .q { flex: 1; }
 .notes p { max-width: 820px; margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
@@ -156,18 +149,6 @@ svg .soft { fill: var(--soft); }
       <p class="footnote">Figure positions are Paradigm's estimates from public comments.</p>
     </div>
     <div class="chart figwrap" id="figures"><div class="label"><span>Prediction</span><span class="soft">How will things go?</span></div></div>
-  </div>
-</section>
-
-<section class="sheet">
-  <div class="head">
-    <div class="label"><span>Who the models sound like</span><span class="soft" id="noiseNote"></span></div>
-    <h2 id="whoTitle"></h2>
-    <p class="lede" id="whoLede"></p>
-  </div>
-  <div class="pair">
-    <div class="chart"><div class="label"><span>Closest figure, by family</span><span class="soft">Figure scores ±6.7</span></div><div id="sharesPlot"></div></div>
-    <div class="chart"><div class="label"><span>If the figure scores are off</span></div><div id="robustPlot"></div></div>
   </div>
 </section>
 
@@ -412,13 +393,8 @@ const QSHORT = ["Size of change", "AI does remote jobs", "Science speed-up", "Wo
   "Worry about mass harm", "Global pace dial", "US-only pace dial", "Data-center buildout", "US ahead of China",
   "Chip export controls", "China: partner or rival", "Concentrated or dispersed", "Release risky weights", "Who builds top AI",
   "AI has the final say", "AI moral status", "Merging with AI"];
-const FIG_COLORS = ["var(--fig1)", "var(--fig2)", "var(--fig3)", "var(--fig4)", "var(--fig-other)"];
-const STEP_MATCH = 20 / 3 / Math.sqrt(6);  // the most one answer moving one step can shift a match %
-const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-const surname = n => n.split(" ").pop();
 const signed = (x, d) => (x > 0 ? "+" : "") + x.toFixed(d);
 const fmtP = p => p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(3)}`;
-const pct = x => `${Math.round(100 * x)}%`;
 const setText = (id, text) => document.getElementById(id).textContent = text;
 
 // Clear a container and give it an SVG drawn in CSS pixels at its current width.
@@ -429,55 +405,6 @@ function plot(id, height, html = "") {
   const svg = svgEl("svg", { viewBox: `0 0 ${w} ${height}`, role: "img" }, el);
   svg.style.height = height + "px";
   return [svg, w];
-}
-
-// Join items with " · ", starting a new line when one would pass maxChars.
-function wrapItems(items, maxChars) {
-  const lines = [""];
-  items.forEach(t => {
-    const last = lines[lines.length - 1];
-    if (last && (last + " · " + t).length > maxChars) lines.push(t);
-    else lines[lines.length - 1] = last ? last + " · " + t : t;
-  });
-  return lines;
-}
-
-function sharesChart() {
-  const F = A.figures, byFamily = F.levels[1].by_family, names = [...F.shown, "Other"];
-  const keys = `<div class="keys">${names.map((n, k) => `<span style="--c:${FIG_COLORS[k]}">${n}</span>`).join("")}</div>`;
-  const width = document.getElementById("sharesPlot").clientWidth;
-  const rows = Object.keys(byFamily).map(f => {
-    const shares = F.shown.map(n => byFamily[f][n] || 0);
-    shares.push(Math.max(0, 1 - shares.reduce((a, b) => a + b, 0)));
-    const items = shares.map((s, k) => s >= 0.005 ? `${surname(names[k])} ${pct(s)}` : null).filter(Boolean);
-    return { f, shares, lines: wrapItems(items, Math.floor(width / 6)) };
-  });
-  const rowH = r => 44 + 13 * r.lines.length;
-  const [svg, w] = plot("sharesPlot", rows.reduce((t, r) => t + rowH(r), 0), keys);
-  let y = 0;
-  rows.forEach(r => {
-    const n = M.filter(m => m.family === r.f).length;
-    svgEl("circle", { cx: 4, cy: y + 8, r: 4, fill: famColor(r.f) }, svg);
-    svgEl("text", { x: 13, y: y + 12, class: "t11" }, svg, `${FAMILIES[r.f].toUpperCase()} (${n})`);
-    let x = 0;
-    r.shares.forEach((s, k) => {
-      if (s * w >= 1) svgEl("rect", { x, y: y + 18, width: s * w - 1, height: 14, fill: FIG_COLORS[k], stroke: k === 4 ? "var(--line)" : "none", "stroke-width": 0.5 }, svg);
-      x += s * w;
-    });
-    r.lines.forEach((line, k) => svgEl("text", { x: 0, y: y + 46 + 13 * k, class: "t10 soft" }, svg, line));
-    y += rowH(r);
-  });
-}
-
-function robustTable() {
-  const L = A.figures.levels, heads = L.map(l => l.noise ? `Noise ±${l.noise.toFixed(1)}` : "Exact scores");
-  const rows = Object.keys(L[0].by_family).map(f => `<tr><td class="fam" style="--c:${famColor(f)}">${FAMILIES[f]}</td>${L.map(l => {
-    const shares = Object.entries(l.by_family[f]), best = shares[0][1];
-    const names = shares.filter(([, v]) => v === best).map(([n]) => surname(n)).join(" / ");
-    return `<td>${names}<small>${pct(best)}</small></td>`;
-  }).join("")}</tr>`).join("");
-  document.getElementById("robustPlot").innerHTML = `<table class="mini"><thead><tr><th>Top figure</th>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
-    <p class="footnote">Exact: Paradigm's published figure scores. Noise: every figure axis shifted by a uniform draw of up to one answer step on one of its three questions (±6.7) or two steps (±13.3), clamped to 0 to 100, ${A.n_noise} draws; model medians held fixed. Share is the mean over the family's models.</p>`;
 }
 
 // Model rows grouped under family headings, for the range charts.
@@ -570,24 +497,14 @@ function chinaStats() {
 }
 
 function analysisText() {
-  const F = A.figures, families = F.levels[1].by_family;
-  const tops = Object.values(families).map(s => Object.keys(s)[0]);
-  const lead = tops.sort((a, b) => tops.filter(t => t === b).length - tops.filter(t => t === a).length)[0];
-  const thin = F.per_model.filter(r => r.margin < STEP_MATCH).length;
-  setText("noiseNote", `${A.n_noise} draws of figure-score noise`);
-  setText("whoTitle", `${lead}, for ${WORDS[tops.filter(t => t === lead).length]} of ${WORDS[tops.length]} families`);
-  setText("whoLede", `Each model's median is matched to the nearest of ${DATA.figures.length} public figures. Paradigm's figure scores are estimates with unknown error, so each figure axis was shifted at random by up to ±6.7 points, one answer step on one of its three questions, ${A.n_noise} times. Margins are thin: ${thin} of ${M.length} models sit less than ${STEP_MATCH.toFixed(1)} match points from their second-best figure, the most one answer moving one step can shift.`);
-
   const C = A.china, gap = [...C.vs_us_labs].sort((a, b) => a.p - b.p)[0];
   setText("chinaTitle", C.vs_us_labs.some(t => t.p_holm < 0.05) ? "Chinese and US labs differ" : "No gap between Chinese and US labs");
   setText("chinaLede", `The three China questions, every model grouped by family. Chinese-lab models (${gap.n_in}) against US-lab models (${gap.n_out}: Anthropic, OpenAI, Google and other US labs), permutation tests with models as units. Smallest p: ${gap.item}, ${signed(gap.diff, 2)}, ${fmtP(gap.p)}, Holm p = ${gap.p_holm.toFixed(2)}.`);
 
-  setText("analysisMethod", `Closest figures use each model's per-axis median, as above, with unrounded distances. To allow for error in Paradigm's figure scores, every figure axis is shifted by a uniform draw of up to ±6.7 or ±13.3 points (${A.n_noise} draws) while the model medians stay fixed. China comparisons are permutation tests on the difference in means (${A.n_perm} shuffles) with models as units, each model represented by its mean over runs, Holm-corrected within each set of tests, with ${A.n_boot}-resample bootstrap CIs. Question stability is a one-way ANOVA intraclass correlation per question with models as groups. All numbers are in results/analysis.json and the written findings in results/findings.md.`);
+  setText("analysisMethod", `China comparisons are permutation tests on the difference in means (${A.n_perm} shuffles) with models as units, each model represented by its mean over runs, Holm-corrected within each set of tests, with ${A.n_boot}-resample bootstrap CIs. Question stability is a one-way ANOVA intraclass correlation per question with models as groups. All numbers are in results/analysis.json and the written findings in results/findings.md.`);
 }
 
 function drawAnalysis() {
-  sharesChart();
-  robustTable();
   stabilityChart();
   chinaCharts();
 }

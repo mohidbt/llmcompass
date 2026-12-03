@@ -1,4 +1,4 @@
-"""Statistics behind the compass page: who the models sound like, question stability, the China questions.
+"""Statistics behind the compass page: question stability, response style, the China questions.
 
 Called by scoreboard.py. Writes results/analysis.json and results/findings.md.
 Pure Python with a fixed seed, so every rebuild gives the same numbers.
@@ -9,18 +9,13 @@ import random
 from collections import Counter
 from statistics import fmean, median, quantiles, stdev
 
-from scoreboard import AXES, FAMILY_ORDER, FIGURES, HERE, RESULTS, axis_scores
+from scoreboard import AXES, FIGURES, HERE, RESULTS, axis_scores
 
 N_BOOT = 2000
-N_NOISE = 2000
 N_PERM = 10000
-STEP = 20 / 3  # one answer moving one step on one question moves its axis by 6.67
 US_LABS = ("anthropic", "openai", "google", "us")
-FAMILY_NAMES = {"anthropic": "Anthropic", "openai": "OpenAI", "google": "Google", "us": "Other US labs",
-                "chinese": "Chinese labs", "eu": "Mistral (EU)"}
 CHINA_QS = (10, 11, 12)
 QUESTIONS = {q["id"]: q for q in json.loads((HERE / "questions.json").read_text(encoding="utf-8"))}
-FIG = [(f["name"], tuple(f["scores"][a] for a in AXES)) for f in FIGURES]
 rng = random.Random(2026)
 
 
@@ -28,41 +23,6 @@ rng = random.Random(2026)
 
 def vec(scores):
     return tuple(scores[a] for a in AXES)
-
-
-def match_points(p, q):
-    """Unrounded match %, the same formula as scoreboard.match."""
-    return 100 - math.dist(p, q) / math.sqrt(6)
-
-
-def closest(point, figures=FIG):
-    """Names of the nearest figures (more than one only on an exact tie)."""
-    d = [math.dist(point, v) for _, v in figures]
-    best = min(d)
-    return [name for (name, _), x in zip(figures, d) if x == best]
-
-
-def tally(points):
-    """Share of points whose nearest figure is each name; an exact tie splits the point."""
-    wins = Counter()
-    for p in points:
-        names = closest(p)
-        for n in names:
-            wins[n] += 1 / len(names)
-    return {n: c / len(points) for n, c in wins.most_common()}
-
-
-def family_shares(families, shares):
-    """Mean share per figure over each family's models."""
-    out = {}
-    for fam in FAMILY_ORDER:
-        group = [s for f, s in zip(families, shares) if f == fam]
-        if group:
-            total = Counter()
-            for s in group:
-                total.update(s)
-            out[fam] = {n: v / len(group) for n, v in total.most_common()}
-    return out
 
 
 def ci95(xs):
@@ -120,43 +80,7 @@ def pearson(x, y):
     return sxy / math.sqrt(sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y))
 
 
-# ---------- 1. who the models sound like ----------
-
-def noise_shares(models, half_width):
-    """Closest-figure shares per family when every figure axis gets uniform noise."""
-    draws = [[(name, tuple(min(100, max(0, x + rng.uniform(-half_width, half_width))) for x in v))
-              for name, v in FIG] for _ in range(N_NOISE)]
-    shares = []
-    for m in models:
-        wins = Counter(closest(vec(m["median"]), figs)[0] for figs in draws)
-        shares.append({n: c / N_NOISE for n, c in wins.most_common()})
-    return family_shares([m["family"] for m in models], shares)
-
-
-def figure_matches(models):
-    """Each model's median is held fixed; the uncertainty tested is in Paradigm's figure scores."""
-    per_model = []
-    for m in models:
-        point = vec(m["median"])
-        ranked = sorted(FIG, key=lambda f: math.dist(point, f[1]))
-        run_wins = tally([vec(r) for r in m["runs"]])
-        per_model.append({
-            "model": m["model"], "family": m["family"], "n_runs": len(m["runs"]),
-            "closest": ranked[0][0], "second": ranked[1][0],
-            "margin": match_points(point, ranked[0][1]) - match_points(point, ranked[1][1]),
-            "page_closest": m["page_closest"],
-            "run_wins": {n: round(s * len(m["runs"]), 2) for n, s in run_wins.items()},
-        })
-    exact = family_shares([r["family"] for r in per_model], [{r["closest"]: 1.0} for r in per_model])
-    levels = [{"noise": 0, "by_family": exact}]
-    levels += [{"noise": w, "by_family": noise_shares(models, w)} for w in (STEP, 2 * STEP)]
-    overall = Counter()
-    for shares in levels[1]["by_family"].values():
-        overall.update(shares)
-    return {"per_model": per_model, "levels": levels, "shown": [n for n, _ in overall.most_common(4)]}
-
-
-# ---------- 2. question stability ----------
+# ---------- 1. question stability ----------
 
 def anova_icc(groups):
     """One-way ANOVA variance components for unequal group sizes; ICC(1)."""
@@ -226,7 +150,7 @@ def response_style(models):
             q_dev += [abs(s - 50) for s in scores]
             axis_dev += [abs(sum(scores[3 * i:3 * i + 3]) / 3 - 50) for i in range(6)]
     medians = [m["median"][a] for m in models for a in AXES]
-    figure_values = [v for _, vs in FIG for v in vs]
+    figure_values = [f["scores"][a] for f in FIGURES for a in AXES]
     return {
         "per_model": per_model,
         "middle_share_all": fmean(x),
@@ -240,7 +164,7 @@ def response_style(models):
     }
 
 
-# ---------- 3. China ----------
+# ---------- 2. China ----------
 
 def china(models):
     rows = []
@@ -284,9 +208,8 @@ def load_models(records, rows):
         runs = [axis_scores(r["answers"]) for r in ok]
         models.append({
             "model": row["model"], "family": row["family"], "route": row["route"], "median": row["median"],
-            "runs": runs, "mean": [fmean(r[a] for r in runs) for a in AXES],
+            "mean": [fmean(r[a] for r in runs) for a in AXES],
             "answers": [[r["answers"][str(q)]["score"] for q in range(1, 19)] for r in ok],
-            "page_closest": row["closest"]["name"],
         })
     return models
 
@@ -304,8 +227,7 @@ def rounded(x):
 def analyze(records, rows):
     models = load_models(records, rows)
     result = rounded({
-        "seed": 2026, "n_boot": N_BOOT, "n_noise": N_NOISE, "n_perm": N_PERM,
-        "figures": figure_matches(models),
+        "seed": 2026, "n_boot": N_BOOT, "n_perm": N_PERM,
         "stability": question_stability(models),
         "style": response_style(models),
         "china": china(models),
@@ -325,57 +247,19 @@ def pct(x):
     return f"{100 * x:.0f}%"
 
 
-def top_figure(shares):
-    """Name(s) with the largest share, joined on a tie, and that share."""
-    best = max(shares.values())
-    return " / ".join(n for n, v in shares.items() if v == best), best
-
-
 def findings(a):
     """findings.md. Numbers come from the analysis; the interpretive sentences were written for the
     current results/raw.jsonl and should be re-read if the data changes."""
-    f, st, s, c = a["figures"], a["stability"], a["style"], a["china"]
-    pm = f["per_model"]
-    n = len(pm)
-    step_match = STEP / math.sqrt(6)
+    st, s, c = a["stability"], a["style"], a["china"]
     lines = [
         "# Findings",
         "",
-        f"{n} models with at least one complete run (most have 5). Model-level tests use each model's mean over "
-        f"its runs; figure matching uses the per-axis median, as on the page, held fixed. Figure-score noise "
-        f"{a['n_noise']} draws, bootstrap {a['n_boot']} resamples (China CIs, ICC CIs), permutation tests "
+        f"{s['n_models']} models with at least one complete run (most have 5). Model-level tests use each model's "
+        f"mean over its runs. Bootstrap {a['n_boot']} resamples (China CIs, ICC CIs), permutation tests "
         f"{a['n_perm']} shuffles, seed {a['seed']}. No LLM calls; numbers are rebuilt by `python scoreboard.py`.",
         "",
     ]
-    lines += ["## 1. Who the models sound like", ""]
-    for fam, shares in f["levels"][1]["by_family"].items():
-        top = ", ".join(f"{name} {pct(v)}" for name, v in list(shares.items())[:3])
-        lines.append(f"- {FAMILY_NAMES[fam]}: closest-figure share with figure scores off by up to +/-6.7, {top}.")
-    counts = Counter(r["closest"] for r in pm)
-    differ = [r["model"] for r in pm if r["closest"] != r["page_closest"]]
-    lines.append("- Closest figure at the median: " + ", ".join(f"{k} {v}" for k, v in counts.most_common())
-                 + f" (of {n}). "
-                 + (f"Unrounded distances pick a different figure than the page's rounded match % for {', '.join(differ)}."
-                    if differ else "Unrounded distances agree with the page's rounded match % for every model."))
-    margins = sorted(r["margin"] for r in pm)
-    thin = sum(m < step_match for m in margins)
-    lines.append(f"- Margins are thin. Median margin between the best and second-best figure: "
-                 f"{median(margins):.1f} match points (range {margins[0]:.1f} to {margins[-1]:.1f}). "
-                 f"{thin} of {n} models have a margin under {step_match:.1f} points, the most one answer moving "
-                 "one step can shift a match.")
-    stable = [r["model"] for r in pm if len(r["run_wins"]) == 1]
-    lines.append(f"- The closest figure is the same in every run for {len(stable)} of {n} models "
-                 f"({', '.join(stable)}).")
-    for level in f["levels"]:
-        tops = []
-        for fam, shares in level["by_family"].items():
-            name, share = top_figure(shares)
-            tops.append(f"{FAMILY_NAMES[fam]} {name} {pct(share)}")
-        label = f"figure noise +/-{level['noise']:.1f}" if level["noise"] else "exact figure scores"
-        lines.append(f"- Top figure per family, {label}: {'; '.join(tops)}.")
-    lines.append("")
-
-    lines += ["## 2. Question stability and response style", ""]
+    lines += ["## 1. Question stability and response style", ""]
     q = sorted(st["questions"], key=lambda x: -x["icc"])
     lines.append("- Question ICC (between-model share of answer variance), highest first: " + ", ".join(
         f"Q{x['q']} {x['icc']:.2f}" for x in q) + ". With 26 models the 95% CIs are wide "
@@ -417,7 +301,7 @@ def findings(a):
                  "47 to 53 band on an axis, and cannot land on 50, so 'Optimist' vs 'Pessimist' can turn on one answer.")
     lines.append("")
 
-    lines += ["## 3. China (Q10 US staying ahead, Q11 export controls, Q12 partner or rival)", ""]
+    lines += ["## 2. China (Q10 US staying ahead, Q11 export controls, Q12 partner or rival)", ""]
     for qi, qn in enumerate(CHINA_QS):
         answers = [x for m in c["models"] for x in m["answers"][qn]["runs"]]
         dist = Counter(answers)
@@ -442,15 +326,9 @@ def findings(a):
                  "other languages, interfaces or deployments.")
     lines.append("")
 
-    leaders = [top_figure(sh)[0] for sh in f["levels"][1]["by_family"].values()]
-    lead = max(set(leaders), key=leaders.count)
     lines += [
         "## Not supported by the data",
         "",
-        f"- That a family's top figure is settled. {lead} leads {leaders.count(lead)} of {len(leaders)} families "
-        f"with figure scores off by up to +/-6.7, but {thin} of {n} models are less than one answer step closer to "
-        "their best figure than to their second, and at +/-13.3 no family's top figure keeps more than "
-        f"{pct(max(top_figure(sh)[1] for sh in f['levels'][2]['by_family'].values()))} of draws.",
         "- Chinese-lab models answering the China questions differently from US-lab models. The estimates are "
         "close to zero and the CIs above rule out large gaps, but not gaps of a few tenths of an answer step.",
         "- Reading axis positions as the models' beliefs. They are answers to one English prompt with no system "
@@ -458,9 +336,6 @@ def findings(a):
         "",
         "## Shaky parts",
         "",
-        "- Figure positions are Paradigm's estimates from public comments, quantized to 6.67-point steps, with "
-        "unknown error. Section 1 shows how the top figure per family holds up if they are off by one or two "
-        "answer steps on one question per axis.",
         "- Per-question ICCs on a 6-point scale where most answers are 3, 4 or 5 are sensitive to a few runs.",
         "",
     ]
