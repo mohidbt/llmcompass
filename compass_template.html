@@ -337,7 +337,7 @@ function summary() {
   const counts = {};
   M.forEach(m => counts[m.faction] = (counts[m.faction] || 0) + 1);
   const [top, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  set("factionTitle", top.replaceAll(" · ", " · ") + "*"); // keep each dot with the word before it
+  set("factionTitle", top + "*");
   set("factionCount", `* most common faction, ${n} of ${M.length} models`);
 
   const dist = AXES.map(a => [a, Math.abs(CONSENSUS[a] - 50)]).sort((a, b) => b[1] - a[1]);

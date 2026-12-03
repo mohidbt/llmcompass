@@ -91,7 +91,7 @@ def summarize(model, records):
         min={axis: min(run[axis] for run in runs) for axis in AXES},
         max={axis: max(run[axis] for run in runs) for axis in AXES},
         labels=faction(med),
-        faction=" · ".join(faction(med)),
+        faction=", ".join(faction(med)),
         closest={"name": ranked[0]["name"], "match": match(med, ranked[0]["scores"])},
         furthest={"name": ranked[-1]["name"], "match": match(med, ranked[-1]["scores"])},
     )

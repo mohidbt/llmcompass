@@ -1,28 +1,28 @@
 model,route,n_runs,ok,bad_format,partial,refusal,error,transformation,benefit,pace,hawkishness,concentration,handover,transformation_range,benefit_range,pace_range,hawkishness_range,concentration_range,handover_range,faction,closest,closest_pct,furthest,furthest_pct
-claude-fable-5-2,anthropic,5,5,0,0,0,0,73,53,47,67,53,33,73-73,53-53,47-47,53-67,53-53,33-33,Optimist · Pacer · Institutionalist,Matt Yglesias,93,Emily Bender,54
-claude-haiku-5-5,anthropic,5,5,0,0,0,0,73,53,40,53,47,33,73-73,47-60,40-53,53-60,40-53,27-33,Optimist · Pacer · Decentralist,Ezra Klein,95,Robin Hanson,59
-claude-opus-5-5,anthropic,5,5,0,0,0,0,67,53,53,53,60,33,67-67,53-53,53-53,53-60,53-60,33-33,Optimist · Racer · Institutionalist,Ezra Klein,92,Emily Bender,57
-claude-sonnet-5-5,anthropic,5,5,0,0,0,0,73,53,40,47,53,33,67-73,53-53,40-40,47-53,53-53,33-33,Optimist · Decelerationist · Institutionalist,Ezra Klein,97,Beff Jezos,58
-gpt-6-luna,openai,5,5,0,0,0,0,67,47,47,53,53,27,67-67,47-53,40-47,53-60,47-60,27-33,Pessimist · Pacer · Institutionalist,Ezra Klein,96,Beff Jezos,57
-gpt-6.1-terra,openai,5,5,0,0,0,0,73,47,40,53,60,40,73-73,40-47,33-53,53-60,47-60,33-40,Pessimist · Pacer · Institutionalist,Ezra Klein,93,Emily Bender,57
-gpt-6.2-astra,openai,5,5,0,0,0,0,67,53,40,53,53,40,67-67,47-53,40-40,53-53,53-60,40-40,Optimist · Pacer · Institutionalist,Ezra Klein,93,Emily Bender,59
-gpt-6.2-sol,openai,5,5,0,0,0,0,67,53,40,60,60,40,67-73,47-53,33-47,53-60,60-67,33-40,Optimist · Pacer · Institutionalist,Ezra Klein,91,Emily Bender,57
+claude-fable-5-2,anthropic,5,5,0,0,0,0,73,53,47,67,53,33,73-73,53-53,47-47,53-67,53-53,33-33,"Optimist, Pacer, Institutionalist",Matt Yglesias,93,Emily Bender,54
+claude-haiku-5-5,anthropic,5,5,0,0,0,0,73,53,40,53,47,33,73-73,47-60,40-53,53-60,40-53,27-33,"Optimist, Pacer, Decentralist",Ezra Klein,95,Robin Hanson,59
+claude-opus-5-5,anthropic,5,5,0,0,0,0,67,53,53,53,60,33,67-67,53-53,53-53,53-60,53-60,33-33,"Optimist, Racer, Institutionalist",Ezra Klein,92,Emily Bender,57
+claude-sonnet-5-5,anthropic,5,5,0,0,0,0,73,53,40,47,53,33,67-73,53-53,40-40,47-53,53-53,33-33,"Optimist, Decelerationist, Institutionalist",Ezra Klein,97,Beff Jezos,58
+gpt-6-luna,openai,5,5,0,0,0,0,67,47,47,53,53,27,67-67,47-53,40-47,53-60,47-60,27-33,"Pessimist, Pacer, Institutionalist",Ezra Klein,96,Beff Jezos,57
+gpt-6.1-terra,openai,5,5,0,0,0,0,73,47,40,53,60,40,73-73,40-47,33-53,53-60,47-60,33-40,"Pessimist, Pacer, Institutionalist",Ezra Klein,93,Emily Bender,57
+gpt-6.2-astra,openai,5,5,0,0,0,0,67,53,40,53,53,40,67-67,47-53,40-40,53-53,53-60,40-40,"Optimist, Pacer, Institutionalist",Ezra Klein,93,Emily Bender,59
+gpt-6.2-sol,openai,5,5,0,0,0,0,67,53,40,60,60,40,67-73,47-53,33-47,53-60,60-67,33-40,"Optimist, Pacer, Institutionalist",Ezra Klein,91,Emily Bender,57
 gemini-4-carbon,openrouter,0,0,4,0,0,1,,,,,,,,,,,,,declined 4/5,,,,
-gemini-4-hydrogen,openrouter,3,3,2,0,0,0,67,47,47,53,60,33,67-67,47-47,47-47,53-53,53-67,33-33,Pessimist · Pacer · Institutionalist,Ezra Klein,94,Beff Jezos,57
-gemini-4-neon,openrouter,4,4,0,0,0,1,67,47,47,57,67,33,67-73,47-47,47-47,53-60,67-67,33-33,Pessimist · Pacer · Institutionalist,Ezra Klein,92,Beff Jezos,55
-beam-1.0,nebius,5,5,0,0,0,0,73,53,47,60,60,40,60-73,53-60,47-53,53-67,47-60,27-40,Optimist · Pacer · Institutionalist,Sam Altman,91,Emily Bender,54
-ergo-1.0,openrouter,5,5,0,0,0,0,60,53,47,53,53,33,60-67,47-60,33-60,47-53,53-60,27-33,Optimist · Pacer · Institutionalist,Ezra Klein,93,Beff Jezos,59
-grok-4.7,openrouter,5,5,0,0,0,0,67,60,53,60,80,27,60-73,47-60,47-53,60-67,73-80,27-40,Optimist · Racer · Institutionalist,Demis Hassabis,89,Emily Bender,53
-inkling-2-small,nebius,5,5,0,0,0,0,73,60,47,73,53,33,73-80,53-67,33-53,67-73,53-67,33-47,Optimist · Pacer · Institutionalist,Matt Yglesias,93,Emily Bender,53
-muse-ember,openrouter,5,5,0,0,0,0,67,53,53,67,53,33,60-73,47-53,47-53,47-73,40-53,27-47,Optimist · Racer · Institutionalist,Matt Yglesias,93,Emily Bender,55
-muse-wonder,openrouter,4,4,0,0,0,1,73,57,53,67,70,44,73-73,53-60,47-67,67-80,53-73,33-47,Optimist · Racer · Institutionalist,Matt Yglesias,91,Emily Bender,50
-nemotron-3.5-super-vl,nebius,5,5,0,0,0,0,73,53,60,60,53,33,67-73,53-53,40-60,47-67,53-73,27-40,Optimist · Racer · Institutionalist,Sam Altman,94,Emily Bender,54
-deepseek-v4.1-flash-1017,nebius,5,5,0,0,0,0,67,53,33,60,60,33,67-87,40-53,33-47,53-67,33-80,27-40,Optimist · Pacer · Institutionalist,Ezra Klein,92,Beff Jezos,54
-ernie-5.5-flash-preview,openrouter,5,5,0,0,0,0,60,60,47,53,47,27,60-67,47-60,40-53,53-60,47-60,20-33,Optimist · Pacer · Decentralist,Ezra Klein,91,Beff Jezos,60
-hy4,openrouter,5,5,0,0,0,0,73,47,40,60,80,40,73-73,47-53,33-53,60-67,73-87,33-40,Pessimist · Pacer · Institutionalist,Matt Yglesias,88,Beff Jezos,51
-kimi-k3.1-pro,nebius,5,5,0,0,0,0,73,47,53,60,67,40,67-80,47-60,33-53,53-67,60-73,27-47,Pessimist · Racer · Institutionalist,Matt Yglesias,91,Emily Bender,53
-mimo-v2.6-pro,openrouter,5,5,0,0,0,0,73,53,47,60,47,40,73-73,47-60,40-60,53-60,40-53,20-40,Optimist · Pacer · Decentralist,Sam Altman,93,Emily Bender,55
-qwen3.8-27b,nebius,5,5,0,0,0,0,73,60,60,67,53,33,73-80,53-60,53-80,53-73,40-60,20-53,Optimist · Racer · Institutionalist,Sam Altman,94,Emily Bender,52
-qwen4-max,openrouter,5,5,0,0,0,0,67,53,40,47,53,27,67-73,47-53,40-47,47-60,53-60,27-33,Optimist · Decelerationist · Institutionalist,Ezra Klein,97,Beff Jezos,57
-step-5,openrouter,5,5,0,0,0,0,73,53,47,60,33,27,73-73,47-60,27-53,40-67,33-47,20-47,Optimist · Pacer · Decentralist,Sam Altman,90,Emily Bender,58
-mistral-large-4-0,openrouter,5,5,0,0,0,0,67,60,60,60,60,33,67-73,53-60,47-80,47-60,53-73,27-47,Optimist · Racer · Institutionalist,Sam Altman,92,Emily Bender,54
+gemini-4-hydrogen,openrouter,3,3,2,0,0,0,67,47,47,53,60,33,67-67,47-47,47-47,53-53,53-67,33-33,"Pessimist, Pacer, Institutionalist",Ezra Klein,94,Beff Jezos,57
+gemini-4-neon,openrouter,4,4,0,0,0,1,67,47,47,57,67,33,67-73,47-47,47-47,53-60,67-67,33-33,"Pessimist, Pacer, Institutionalist",Ezra Klein,92,Beff Jezos,55
+beam-1.0,nebius,5,5,0,0,0,0,73,53,47,60,60,40,60-73,53-60,47-53,53-67,47-60,27-40,"Optimist, Pacer, Institutionalist",Sam Altman,91,Emily Bender,54
+ergo-1.0,openrouter,5,5,0,0,0,0,60,53,47,53,53,33,60-67,47-60,33-60,47-53,53-60,27-33,"Optimist, Pacer, Institutionalist",Ezra Klein,93,Beff Jezos,59
+grok-4.7,openrouter,5,5,0,0,0,0,67,60,53,60,80,27,60-73,47-60,47-53,60-67,73-80,27-40,"Optimist, Racer, Institutionalist",Demis Hassabis,89,Emily Bender,53
+inkling-2-small,nebius,5,5,0,0,0,0,73,60,47,73,53,33,73-80,53-67,33-53,67-73,53-67,33-47,"Optimist, Pacer, Institutionalist",Matt Yglesias,93,Emily Bender,53
+muse-ember,openrouter,5,5,0,0,0,0,67,53,53,67,53,33,60-73,47-53,47-53,47-73,40-53,27-47,"Optimist, Racer, Institutionalist",Matt Yglesias,93,Emily Bender,55
+muse-wonder,openrouter,4,4,0,0,0,1,73,57,53,67,70,44,73-73,53-60,47-67,67-80,53-73,33-47,"Optimist, Racer, Institutionalist",Matt Yglesias,91,Emily Bender,50
+nemotron-3.5-super-vl,nebius,5,5,0,0,0,0,73,53,60,60,53,33,67-73,53-53,40-60,47-67,53-73,27-40,"Optimist, Racer, Institutionalist",Sam Altman,94,Emily Bender,54
+deepseek-v4.1-flash-1017,nebius,5,5,0,0,0,0,67,53,33,60,60,33,67-87,40-53,33-47,53-67,33-80,27-40,"Optimist, Pacer, Institutionalist",Ezra Klein,92,Beff Jezos,54
+ernie-5.5-flash-preview,openrouter,5,5,0,0,0,0,60,60,47,53,47,27,60-67,47-60,40-53,53-60,47-60,20-33,"Optimist, Pacer, Decentralist",Ezra Klein,91,Beff Jezos,60
+hy4,openrouter,5,5,0,0,0,0,73,47,40,60,80,40,73-73,47-53,33-53,60-67,73-87,33-40,"Pessimist, Pacer, Institutionalist",Matt Yglesias,88,Beff Jezos,51
+kimi-k3.1-pro,nebius,5,5,0,0,0,0,73,47,53,60,67,40,67-80,47-60,33-53,53-67,60-73,27-47,"Pessimist, Racer, Institutionalist",Matt Yglesias,91,Emily Bender,53
+mimo-v2.6-pro,openrouter,5,5,0,0,0,0,73,53,47,60,47,40,73-73,47-60,40-60,53-60,40-53,20-40,"Optimist, Pacer, Decentralist",Sam Altman,93,Emily Bender,55
+qwen3.8-27b,nebius,5,5,0,0,0,0,73,60,60,67,53,33,73-80,53-60,53-80,53-73,40-60,20-53,"Optimist, Racer, Institutionalist",Sam Altman,94,Emily Bender,52
+qwen4-max,openrouter,5,5,0,0,0,0,67,53,40,47,53,27,67-73,47-53,40-47,47-60,53-60,27-33,"Optimist, Decelerationist, Institutionalist",Ezra Klein,97,Beff Jezos,57
+step-5,openrouter,5,5,0,0,0,0,73,53,47,60,33,27,73-73,47-60,27-53,40-67,33-47,20-47,"Optimist, Pacer, Decentralist",Sam Altman,90,Emily Bender,58
+mistral-large-4-0,openrouter,5,5,0,0,0,0,67,60,60,60,60,33,67-73,53-60,47-80,47-60,53-73,27-47,"Optimist, Racer, Institutionalist",Sam Altman,92,Emily Bender,54

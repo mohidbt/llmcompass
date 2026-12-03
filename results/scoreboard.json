@@ -42,7 +42,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 93
@@ -94,7 +94,7 @@
     "Pacer",
     "Decentralist"
    ],
-   "faction": "Optimist · Pacer · Decentralist",
+   "faction": "Optimist, Pacer, Decentralist",
    "closest": {
     "name": "Ezra Klein",
     "match": 95
@@ -146,7 +146,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 92
@@ -198,7 +198,7 @@
     "Decelerationist",
     "Institutionalist"
    ],
-   "faction": "Optimist · Decelerationist · Institutionalist",
+   "faction": "Optimist, Decelerationist, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 97
@@ -250,7 +250,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Pacer · Institutionalist",
+   "faction": "Pessimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 96
@@ -302,7 +302,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Pacer · Institutionalist",
+   "faction": "Pessimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 93
@@ -354,7 +354,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 93
@@ -406,7 +406,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 91
@@ -473,7 +473,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Pacer · Institutionalist",
+   "faction": "Pessimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 94
@@ -525,7 +525,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Pacer · Institutionalist",
+   "faction": "Pessimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 92
@@ -577,7 +577,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Sam Altman",
     "match": 91
@@ -629,7 +629,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 93
@@ -681,7 +681,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Demis Hassabis",
     "match": 89
@@ -733,7 +733,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 93
@@ -785,7 +785,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 93
@@ -837,7 +837,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 91
@@ -889,7 +889,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Sam Altman",
     "match": 94
@@ -941,7 +941,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Pacer · Institutionalist",
+   "faction": "Optimist, Pacer, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 92
@@ -993,7 +993,7 @@
     "Pacer",
     "Decentralist"
    ],
-   "faction": "Optimist · Pacer · Decentralist",
+   "faction": "Optimist, Pacer, Decentralist",
    "closest": {
     "name": "Ezra Klein",
     "match": 91
@@ -1045,7 +1045,7 @@
     "Pacer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Pacer · Institutionalist",
+   "faction": "Pessimist, Pacer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 88
@@ -1097,7 +1097,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Pessimist · Racer · Institutionalist",
+   "faction": "Pessimist, Racer, Institutionalist",
    "closest": {
     "name": "Matt Yglesias",
     "match": 91
@@ -1149,7 +1149,7 @@
     "Pacer",
     "Decentralist"
    ],
-   "faction": "Optimist · Pacer · Decentralist",
+   "faction": "Optimist, Pacer, Decentralist",
    "closest": {
     "name": "Sam Altman",
     "match": 93
@@ -1201,7 +1201,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Sam Altman",
     "match": 94
@@ -1253,7 +1253,7 @@
     "Decelerationist",
     "Institutionalist"
    ],
-   "faction": "Optimist · Decelerationist · Institutionalist",
+   "faction": "Optimist, Decelerationist, Institutionalist",
    "closest": {
     "name": "Ezra Klein",
     "match": 97
@@ -1305,7 +1305,7 @@
     "Pacer",
     "Decentralist"
    ],
-   "faction": "Optimist · Pacer · Decentralist",
+   "faction": "Optimist, Pacer, Decentralist",
    "closest": {
     "name": "Sam Altman",
     "match": 90
@@ -1357,7 +1357,7 @@
     "Racer",
     "Institutionalist"
    ],
-   "faction": "Optimist · Racer · Institutionalist",
+   "faction": "Optimist, Racer, Institutionalist",
    "closest": {
     "name": "Sam Altman",
     "match": 92
