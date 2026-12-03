@@ -3,19 +3,6 @@
  "n_boot": 2000,
  "n_noise": 2000,
  "n_perm": 10000,
- "declined": [
-  {
-   "model": "gemini-4-carbon",
-   "family": "google",
-   "status": {
-    "ok": 0,
-    "bad_format": 4,
-    "partial": 0,
-    "refusal": 0,
-    "error": 1
-   }
-  }
- ],
  "figures": {
   "per_model": [
    {
@@ -29,16 +16,7 @@
     "run_wins": {
      "Matt Yglesias": 3.0,
      "Ezra Klein": 2.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 0.683,
-     "Ezra Klein": 0.317
-    },
-    "klein_lead": -1.143,
-    "klein_lead_ci": [
-     -1.143,
-     3.06
-    ]
+    }
    },
    {
     "model": "claude-haiku-5-5",
@@ -51,16 +29,7 @@
     "run_wins": {
      "Ezra Klein": 3.0,
      "Sam Altman": 2.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.876,
-     "Sam Altman": 0.124
-    },
-    "klein_lead": 5.068,
-    "klein_lead_ci": [
-     -1.29,
-     6.681
-    ]
+    }
    },
    {
     "model": "claude-opus-5-5",
@@ -73,16 +42,7 @@
     "run_wins": {
      "Ezra Klein": 4.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.949,
-     "Sam Altman": 0.051
-    },
-    "klein_lead": 1.667,
-    "klein_lead_ci": [
-     -0.962,
-     1.667
-    ]
+    }
    },
    {
     "model": "claude-sonnet-5-5",
@@ -94,15 +54,7 @@
     "page_closest": "Ezra Klein",
     "run_wins": {
      "Ezra Klein": 5.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 1.0
-    },
-    "klein_lead": 7.731,
-    "klein_lead_ci": [
-     6.021,
-     7.813
-    ]
+    }
    },
    {
     "model": "gpt-6-luna",
@@ -114,15 +66,7 @@
     "page_closest": "Ezra Klein",
     "run_wins": {
      "Ezra Klein": 5.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 1.0
-    },
-    "klein_lead": 6.771,
-    "klein_lead_ci": [
-     2.981,
-     9.394
-    ]
+    }
    },
    {
     "model": "gpt-6.1-terra",
@@ -135,16 +79,7 @@
     "run_wins": {
      "Ezra Klein": 4.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.945,
-     "Sam Altman": 0.056
-    },
-    "klein_lead": 5.298,
-    "klein_lead_ci": [
-     -0.236,
-     7.654
-    ]
+    }
    },
    {
     "model": "gpt-6.2-astra",
@@ -156,15 +91,7 @@
     "page_closest": "Ezra Klein",
     "run_wins": {
      "Ezra Klein": 5.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 1.0
-    },
-    "klein_lead": 4.03,
-    "klein_lead_ci": [
-     4.03,
-     5.374
-    ]
+    }
    },
    {
     "model": "gpt-6.2-sol",
@@ -177,16 +104,7 @@
     "run_wins": {
      "Ezra Klein": 4.0,
      "Matt Yglesias": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.939,
-     "Matt Yglesias": 0.061
-    },
-    "klein_lead": 2.706,
-    "klein_lead_ci": [
-     0.386,
-     7.467
-    ]
+    }
    },
    {
     "model": "gemini-4-hydrogen",
@@ -198,15 +116,7 @@
     "page_closest": "Ezra Klein",
     "run_wins": {
      "Ezra Klein": 3.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 1.0
-    },
-    "klein_lead": 5.498,
-    "klein_lead_ci": [
-     5.221,
-     5.498
-    ]
+    }
    },
    {
     "model": "gemini-4-neon",
@@ -219,16 +129,7 @@
     "run_wins": {
      "Ezra Klein": 2.0,
      "Matt Yglesias": 2.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.691,
-     "Matt Yglesias": 0.309
-    },
-    "klein_lead": 4.345,
-    "klein_lead_ci": [
-     3.623,
-     5.272
-    ]
+    }
    },
    {
     "model": "beam-1.0",
@@ -242,17 +143,7 @@
      "Sam Altman": 2.0,
      "Ezra Klein": 2.0,
      "Matt Yglesias": 1.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.624,
-     "Ezra Klein": 0.251,
-     "Matt Yglesias": 0.126
-    },
-    "klein_lead": -0.345,
-    "klein_lead_ci": [
-     -5.366,
-     2.935
-    ]
+    }
    },
    {
     "model": "ergo-1.0",
@@ -265,16 +156,7 @@
     "run_wins": {
      "Ezra Klein": 4.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.941,
-     "Sam Altman": 0.059
-    },
-    "klein_lead": 3.824,
-    "klein_lead_ci": [
-     -0.951,
-     8.432
-    ]
+    }
    },
    {
     "model": "grok-4.7",
@@ -288,17 +170,7 @@
      "Matt Yglesias": 3.0,
      "Dan Hendrycks": 1.0,
      "Demis Hassabis": 1.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 0.513,
-     "Demis Hassabis": 0.424,
-     "Dan Hendrycks": 0.063
-    },
-    "klein_lead": 1.124,
-    "klein_lead_ci": [
-     -1.66,
-     3.995
-    ]
+    }
    },
    {
     "model": "inkling-2-small",
@@ -311,16 +183,7 @@
     "run_wins": {
      "Matt Yglesias": 4.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 0.947,
-     "Sam Altman": 0.053
-    },
-    "klein_lead": -3.58,
-    "klein_lead_ci": [
-     -5.569,
-     -0.148
-    ]
+    }
    },
    {
     "model": "muse-ember",
@@ -334,17 +197,7 @@
      "Matt Yglesias": 2.0,
      "Sam Altman": 2.0,
      "Ezra Klein": 1.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.551,
-     "Matt Yglesias": 0.375,
-     "Ezra Klein": 0.073
-    },
-    "klein_lead": -2.447,
-    "klein_lead_ci": [
-     -6.099,
-     2.174
-    ]
+    }
    },
    {
     "model": "muse-wonder",
@@ -357,17 +210,7 @@
     "run_wins": {
      "Matt Yglesias": 3.0,
      "Jamie Dimon": 1.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 0.819,
-     "Sam Altman": 0.12,
-     "Jamie Dimon": 0.061
-    },
-    "klein_lead": -3.607,
-    "klein_lead_ci": [
-     -6.002,
-     -2.781
-    ]
+    }
    },
    {
     "model": "nemotron-3.5-super-vl",
@@ -383,19 +226,7 @@
      "Matt Yglesias": 1.0,
      "Jamie Dimon": 1.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.56,
-     "Demis Hassabis": 0.208,
-     "Matt Yglesias": 0.123,
-     "Jamie Dimon": 0.059,
-     "Ezra Klein": 0.051
-    },
-    "klein_lead": -4.813,
-    "klein_lead_ci": [
-     -6.632,
-     4.979
-    ]
+    }
    },
    {
     "model": "deepseek-v4.1-flash-1017",
@@ -409,17 +240,7 @@
      "Ezra Klein": 3.0,
      "Matt Yglesias": 1.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.69,
-     "Matt Yglesias": 0.254,
-     "Sam Altman": 0.057
-    },
-    "klein_lead": 6.029,
-    "klein_lead_ci": [
-     -1.976,
-     7.868
-    ]
+    }
    },
    {
     "model": "ernie-5.5-flash-preview",
@@ -432,16 +253,7 @@
     "run_wins": {
      "Ezra Klein": 4.0,
      "Sam Altman": 1.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 0.799,
-     "Sam Altman": 0.201
-    },
-    "klein_lead": 2.706,
-    "klein_lead_ci": [
-     -0.745,
-     4.759
-    ]
+    }
    },
    {
     "model": "hy4",
@@ -453,15 +265,7 @@
     "page_closest": "Matt Yglesias",
     "run_wins": {
      "Matt Yglesias": 5.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 1.0
-    },
-    "klein_lead": 3.532,
-    "klein_lead_ci": [
-     -0.782,
-     4.783
-    ]
+    }
    },
    {
     "model": "kimi-k3.1-pro",
@@ -476,18 +280,7 @@
      "Ezra Klein": 1.0,
      "Sam Altman": 1.0,
      "Demis Hassabis": 1.0
-    },
-    "boot_wins": {
-     "Matt Yglesias": 0.633,
-     "Ezra Klein": 0.264,
-     "Sam Altman": 0.055,
-     "Demis Hassabis": 0.049
-    },
-    "klein_lead": -0.281,
-    "klein_lead_ci": [
-     -0.911,
-     5.141
-    ]
+    }
    },
    {
     "model": "mimo-v2.6-pro",
@@ -500,16 +293,7 @@
     "run_wins": {
      "Sam Altman": 3.0,
      "Ezra Klein": 2.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.626,
-     "Ezra Klein": 0.374
-    },
-    "klein_lead": -2.076,
-    "klein_lead_ci": [
-     -8.531,
-     9.795
-    ]
+    }
    },
    {
     "model": "qwen3.8-27b",
@@ -522,16 +306,7 @@
     "run_wins": {
      "Sam Altman": 3.0,
      "Jamie Dimon": 2.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.843,
-     "Jamie Dimon": 0.157
-    },
-    "klein_lead": -7.419,
-    "klein_lead_ci": [
-     -10.861,
-     -1.006
-    ]
+    }
    },
    {
     "model": "qwen4-max",
@@ -543,15 +318,7 @@
     "page_closest": "Ezra Klein",
     "run_wins": {
      "Ezra Klein": 5.0
-    },
-    "boot_wins": {
-     "Ezra Klein": 1.0
-    },
-    "klein_lead": 9.394,
-    "klein_lead_ci": [
-     4.322,
-     9.394
-    ]
+    }
    },
    {
     "model": "step-5",
@@ -565,17 +332,7 @@
      "Sam Altman": 3.0,
      "Ezra Klein": 1.0,
      "Scott Wiener": 1.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.689,
-     "Ezra Klein": 0.266,
-     "Scott Wiener": 0.045
-    },
-    "klein_lead": -0.177,
-    "klein_lead_ci": [
-     -7.928,
-     10.155
-    ]
+    }
    },
    {
     "model": "mistral-large-4-0",
@@ -589,1164 +346,236 @@
      "Sam Altman": 3.0,
      "Demis Hassabis": 1.0,
      "Jamie Dimon": 1.0
-    },
-    "boot_wins": {
-     "Sam Altman": 0.684,
-     "Jamie Dimon": 0.253,
-     "Demis Hassabis": 0.062
-    },
-    "klein_lead": -3.934,
-    "klein_lead_ci": [
-     -7.559,
-     -0.35
-    ]
+    }
    }
   ],
-  "by_family": {
-   "anthropic": {
-    "Ezra Klein": 0.785,
-    "Matt Yglesias": 0.171,
-    "Sam Altman": 0.044
+  "levels": [
+   {
+    "noise": 0,
+    "by_family": {
+     "anthropic": {
+      "Ezra Klein": 0.75,
+      "Matt Yglesias": 0.25
+     },
+     "openai": {
+      "Ezra Klein": 1.0
+     },
+     "google": {
+      "Ezra Klein": 1.0
+     },
+     "us": {
+      "Matt Yglesias": 0.429,
+      "Sam Altman": 0.286,
+      "Ezra Klein": 0.143,
+      "Demis Hassabis": 0.143
+     },
+     "chinese": {
+      "Ezra Klein": 0.375,
+      "Sam Altman": 0.375,
+      "Matt Yglesias": 0.25
+     },
+     "eu": {
+      "Sam Altman": 1.0
+     }
+    }
    },
-   "openai": {
-    "Ezra Klein": 0.971,
-    "Matt Yglesias": 0.015,
-    "Sam Altman": 0.014
+   {
+    "noise": 6.667,
+    "by_family": {
+     "anthropic": {
+      "Ezra Klein": 0.694,
+      "Matt Yglesias": 0.18,
+      "Sam Altman": 0.118,
+      "Demis Hassabis": 0.004,
+      "Scott Wiener": 0.002,
+      "Jamie Dimon": 0.001,
+      "Mustafa Suleyman": 0.0
+     },
+     "openai": {
+      "Ezra Klein": 0.884,
+      "Matt Yglesias": 0.08,
+      "Sam Altman": 0.032,
+      "Scott Alexander": 0.004,
+      "Scott Wiener": 0.0,
+      "Demis Hassabis": 0.0
+     },
+     "google": {
+      "Ezra Klein": 0.866,
+      "Matt Yglesias": 0.106,
+      "Sam Altman": 0.013,
+      "Dan Hendrycks": 0.013,
+      "Demis Hassabis": 0.002,
+      "Mustafa Suleyman": 0.0
+     },
+     "us": {
+      "Matt Yglesias": 0.354,
+      "Sam Altman": 0.318,
+      "Ezra Klein": 0.191,
+      "Demis Hassabis": 0.107,
+      "Mustafa Suleyman": 0.013,
+      "Jamie Dimon": 0.011,
+      "Dan Hendrycks": 0.004,
+      "Dario Amodei": 0.001,
+      "Scott Wiener": 0.0,
+      "Scott Alexander": 0.0,
+      "Steven Pinker": 0.0,
+      "Gina Raimondo": 0.0,
+      "Eric Schmidt": 0.0
+     },
+     "chinese": {
+      "Ezra Klein": 0.466,
+      "Sam Altman": 0.316,
+      "Matt Yglesias": 0.158,
+      "Jamie Dimon": 0.014,
+      "Demis Hassabis": 0.013,
+      "Scott Wiener": 0.012,
+      "Dan Hendrycks": 0.008,
+      "Geoffrey Hinton": 0.007,
+      "Steven Pinker": 0.005,
+      "Scott Alexander": 0.001,
+      "Mustafa Suleyman": 0.0
+     },
+     "eu": {
+      "Sam Altman": 0.707,
+      "Jamie Dimon": 0.2,
+      "Matt Yglesias": 0.037,
+      "Demis Hassabis": 0.034,
+      "Ezra Klein": 0.023
+     }
+    }
    },
-   "google": {
-    "Ezra Klein": 0.845,
-    "Matt Yglesias": 0.154
-   },
-   "us": {
-    "Matt Yglesias": 0.415,
-    "Sam Altman": 0.281,
-    "Ezra Klein": 0.188,
-    "Demis Hassabis": 0.09,
-    "Jamie Dimon": 0.017,
-    "Dan Hendrycks": 0.009
-   },
-   "chinese": {
-    "Ezra Klein": 0.424,
-    "Sam Altman": 0.309,
-    "Matt Yglesias": 0.236,
-    "Jamie Dimon": 0.02,
-    "Demis Hassabis": 0.006,
-    "Scott Wiener": 0.006
-   },
-   "eu": {
-    "Sam Altman": 0.684,
-    "Jamie Dimon": 0.253,
-    "Demis Hassabis": 0.062
+   {
+    "noise": 13.333,
+    "by_family": {
+     "anthropic": {
+      "Ezra Klein": 0.514,
+      "Sam Altman": 0.182,
+      "Matt Yglesias": 0.144,
+      "Scott Wiener": 0.06,
+      "Demis Hassabis": 0.031,
+      "Jamie Dimon": 0.021,
+      "Mustafa Suleyman": 0.019,
+      "Dan Hendrycks": 0.018,
+      "Yoshua Bengio": 0.005,
+      "Scott Alexander": 0.002,
+      "Steven Pinker": 0.002,
+      "Gina Raimondo": 0.002,
+      "Dario Amodei": 0.001,
+      "Geoffrey Hinton": 0.001,
+      "Eric Schmidt": 0.001,
+      "Yuval Noah Harari": 0.001,
+      "Max Tegmark": 0.0
+     },
+     "openai": {
+      "Ezra Klein": 0.584,
+      "Matt Yglesias": 0.129,
+      "Sam Altman": 0.124,
+      "Scott Alexander": 0.05,
+      "Scott Wiener": 0.036,
+      "Dan Hendrycks": 0.021,
+      "Demis Hassabis": 0.017,
+      "Geoffrey Hinton": 0.011,
+      "Mustafa Suleyman": 0.01,
+      "Yoshua Bengio": 0.008,
+      "Jamie Dimon": 0.004,
+      "Steven Pinker": 0.003,
+      "Yuval Noah Harari": 0.001,
+      "Max Tegmark": 0.001,
+      "Ron DeSantis": 0.0,
+      "Tristan Harris": 0.0,
+      "Connor Leahy": 0.0,
+      "Dario Amodei": 0.0
+     },
+     "google": {
+      "Ezra Klein": 0.525,
+      "Matt Yglesias": 0.165,
+      "Sam Altman": 0.105,
+      "Dan Hendrycks": 0.077,
+      "Demis Hassabis": 0.042,
+      "Mustafa Suleyman": 0.031,
+      "Jamie Dimon": 0.016,
+      "Scott Wiener": 0.015,
+      "Yoshua Bengio": 0.011,
+      "Geoffrey Hinton": 0.008,
+      "Scott Alexander": 0.003,
+      "Yuval Noah Harari": 0.002,
+      "Steven Pinker": 0.001,
+      "Gina Raimondo": 0.001,
+      "Max Tegmark": 0.001,
+      "Eric Schmidt": 0.0
+     },
+     "us": {
+      "Matt Yglesias": 0.275,
+      "Sam Altman": 0.273,
+      "Ezra Klein": 0.18,
+      "Demis Hassabis": 0.096,
+      "Jamie Dimon": 0.069,
+      "Dan Hendrycks": 0.025,
+      "Mustafa Suleyman": 0.025,
+      "Scott Alexander": 0.012,
+      "Dario Amodei": 0.012,
+      "Scott Wiener": 0.008,
+      "Steven Pinker": 0.008,
+      "Eric Schmidt": 0.008,
+      "Gina Raimondo": 0.007,
+      "Yoshua Bengio": 0.001,
+      "Ron DeSantis": 0.0,
+      "Geoffrey Hinton": 0.0,
+      "Yuval Noah Harari": 0.0,
+      "Alex Tabarrok": 0.0,
+      "Satya Nadella": 0.0
+     },
+     "chinese": {
+      "Ezra Klein": 0.343,
+      "Sam Altman": 0.241,
+      "Matt Yglesias": 0.163,
+      "Scott Wiener": 0.056,
+      "Jamie Dimon": 0.046,
+      "Demis Hassabis": 0.038,
+      "Dan Hendrycks": 0.031,
+      "Scott Alexander": 0.017,
+      "Steven Pinker": 0.015,
+      "Geoffrey Hinton": 0.015,
+      "Mustafa Suleyman": 0.015,
+      "Yoshua Bengio": 0.006,
+      "Eric Schmidt": 0.003,
+      "Dario Amodei": 0.002,
+      "Connor Leahy": 0.002,
+      "Fei-Fei Li": 0.002,
+      "Satya Nadella": 0.002,
+      "Gina Raimondo": 0.002,
+      "Max Tegmark": 0.001,
+      "Ron DeSantis": 0.001,
+      "Yuval Noah Harari": 0.001,
+      "Vitalik Buterin": 0.0,
+      "Tristan Harris": 0.0,
+      "Gary Marcus": 0.0,
+      "Arvind Narayanan": 0.0,
+      "Alex Tabarrok": 0.0,
+      "Elon Musk": 0.0
+     },
+     "eu": {
+      "Sam Altman": 0.39,
+      "Jamie Dimon": 0.241,
+      "Matt Yglesias": 0.121,
+      "Demis Hassabis": 0.106,
+      "Ezra Klein": 0.091,
+      "Mustafa Suleyman": 0.017,
+      "Eric Schmidt": 0.016,
+      "Dan Hendrycks": 0.009,
+      "Gina Raimondo": 0.005,
+      "Steven Pinker": 0.003
+     }
+    }
    }
-  },
+  ],
   "shown": [
    "Ezra Klein",
    "Sam Altman",
    "Matt Yglesias",
    "Jamie Dimon"
-  ],
-  "robustness": [
-   {
-    "label": "median, no noise",
-    "top": {
-     "anthropic": [
-      "Ezra Klein",
-      0.75
-     ],
-     "openai": [
-      "Ezra Klein",
-      1.0
-     ],
-     "google": [
-      "Ezra Klein",
-      1.0
-     ],
-     "us": [
-      "Matt Yglesias",
-      0.429
-     ],
-     "chinese": [
-      "Ezra Klein",
-      0.375
-     ],
-     "eu": [
-      "Sam Altman",
-      1.0
-     ]
-    },
-    "claim_holds": false,
-    "klein_share": {
-     "anthropic": 0.75,
-     "openai": 1.0,
-     "google": 1.0,
-     "us": 0.143,
-     "chinese": 0.375,
-     "eu": 0
-    }
-   },
-   {
-    "label": "bootstrap over runs",
-    "top": {
-     "anthropic": [
-      "Ezra Klein",
-      0.785
-     ],
-     "openai": [
-      "Ezra Klein",
-      0.971
-     ],
-     "google": [
-      "Ezra Klein",
-      0.845
-     ],
-     "us": [
-      "Matt Yglesias",
-      0.415
-     ],
-     "chinese": [
-      "Ezra Klein",
-      0.424
-     ],
-     "eu": [
-      "Sam Altman",
-      0.684
-     ]
-    },
-    "claim_holds": false,
-    "klein_share": {
-     "anthropic": 0.785,
-     "openai": 0.971,
-     "google": 0.845,
-     "us": 0.188,
-     "chinese": 0.424,
-     "eu": 0
-    }
-   },
-   {
-    "label": "figure noise +/-6.7",
-    "top": {
-     "anthropic": [
-      "Ezra Klein",
-      0.695
-     ],
-     "openai": [
-      "Ezra Klein",
-      0.881
-     ],
-     "google": [
-      "Ezra Klein",
-      0.862
-     ],
-     "us": [
-      "Matt Yglesias",
-      0.355
-     ],
-     "chinese": [
-      "Ezra Klein",
-      0.459
-     ],
-     "eu": [
-      "Sam Altman",
-      0.691
-     ]
-    },
-    "claim_holds": false,
-    "klein_share": {
-     "anthropic": 0.695,
-     "openai": 0.881,
-     "google": 0.862,
-     "us": 0.189,
-     "chinese": 0.459,
-     "eu": 0.021
-    }
-   },
-   {
-    "label": "figure noise +/-13.3",
-    "top": {
-     "anthropic": [
-      "Ezra Klein",
-      0.517
-     ],
-     "openai": [
-      "Ezra Klein",
-      0.59
-     ],
-     "google": [
-      "Ezra Klein",
-      0.542
-     ],
-     "us": [
-      "Sam Altman",
-      0.275
-     ],
-     "chinese": [
-      "Ezra Klein",
-      0.347
-     ],
-     "eu": [
-      "Sam Altman",
-      0.401
-     ]
-    },
-    "claim_holds": false,
-    "klein_share": {
-     "anthropic": 0.517,
-     "openai": 0.59,
-     "google": 0.542,
-     "us": 0.183,
-     "chinese": 0.347,
-     "eu": 0.094
-    }
-   }
-  ],
-  "altman": {
-   "transformation": 80,
-   "benefit": 60,
-   "pace": 60,
-   "hawkishness": 60,
-   "concentration": 47,
-   "handover": 40
-  },
-  "klein": {
-   "transformation": 73,
-   "benefit": 47,
-   "pace": 40,
-   "hawkishness": 47,
-   "concentration": 53,
-   "handover": 27
-  },
-  "geometry": {
-   "all": {
-    "mean": [
-     69.462,
-     53.115,
-     47.231,
-     58.308,
-     57.231,
-     34.154
-    ],
-    "terms": [
-     98.538,
-     10.0,
-     110.769,
-     -125.0,
-     86.769,
-     -17.0
-    ],
-    "klein_lead": 1.726
-   },
-   "anthropic": {
-    "mean": [
-     71.5,
-     53.0,
-     45.0,
-     55.0,
-     53.25,
-     33.0
-    ],
-    "terms": [
-     70.0,
-     13.0,
-     200.0,
-     -39.0,
-     39.0,
-     13.0
-    ],
-    "klein_lead": 3.532
-   },
-   "openai": {
-    "mean": [
-     68.5,
-     50.0,
-     41.75,
-     54.75,
-     56.5,
-     36.75
-    ],
-    "terms": [
-     112.0,
-     91.0,
-     330.0,
-     -32.5,
-     78.0,
-     -84.5
-    ],
-    "klein_lead": 4.983
-   },
-   "google": {
-    "mean": [
-     67.0,
-     47.0,
-     47.0,
-     55.0,
-     63.5,
-     33.0
-    ],
-    "terms": [
-     133.0,
-     169.0,
-     120.0,
-     -39.0,
-     162.0,
-     13.0
-    ],
-    "klein_lead": 4.91
-   },
-   "us": {
-    "mean": [
-     69.429,
-     55.571,
-     51.429,
-     62.857,
-     60.286,
-     34.714
-    ],
-    "terms": [
-     99.0,
-     -53.857,
-     -57.143,
-     -243.286,
-     123.429,
-     -31.571
-    ],
-    "klein_lead": -1.498
-   },
-   "chinese": {
-    "mean": [
-     69.875,
-     53.25,
-     45.875,
-     58.375,
-     55.0,
-     33.375
-    ],
-    "terms": [
-     92.75,
-     6.5,
-     165.0,
-     -126.75,
-     60.0,
-     3.25
-    ],
-    "klein_lead": 2.189
-   },
-   "eu": {
-    "mean": [
-     67.0,
-     60.0,
-     60.0,
-     60.0,
-     60.0,
-     33.0
-    ],
-    "terms": [
-     133.0,
-     -169.0,
-     -400.0,
-     -169.0,
-     120.0,
-     13.0
-    ],
-    "klein_lead": -3.934
-   }
-  }
+  ]
  },
- "outliers": [
-  {
-   "axis": "transformation",
-   "model": "ergo-1.0",
-   "family": "us",
-   "value": 60,
-   "center": 70.0,
-   "sd": 4.042,
-   "z": -2.474,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "transformation",
-   "model": "ernie-5.5-flash-preview",
-   "family": "chinese",
-   "value": 60,
-   "center": 70.0,
-   "sd": 4.042,
-   "z": -2.474,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "transformation",
-   "model": "claude-fable-5-2",
-   "family": "anthropic",
-   "value": 73,
-   "center": 70.0,
-   "sd": 4.042,
-   "z": 0.742,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "benefit",
-   "model": "grok-4.7",
-   "family": "us",
-   "value": 60,
-   "center": 53.0,
-   "sd": 4.366,
-   "z": 1.603,
-   "same_side": 3,
-   "n_runs": 5,
-   "sign_p": 0.625
-  },
-  {
-   "axis": "benefit",
-   "model": "inkling-2-small",
-   "family": "us",
-   "value": 60,
-   "center": 53.0,
-   "sd": 4.366,
-   "z": 1.603,
-   "same_side": 4,
-   "n_runs": 5,
-   "sign_p": 0.125
-  },
-  {
-   "axis": "benefit",
-   "model": "ernie-5.5-flash-preview",
-   "family": "chinese",
-   "value": 60,
-   "center": 53.0,
-   "sd": 4.366,
-   "z": 1.603,
-   "same_side": 3,
-   "n_runs": 5,
-   "sign_p": 0.625
-  },
-  {
-   "axis": "pace",
-   "model": "deepseek-v4.1-flash-1017",
-   "family": "chinese",
-   "value": 33,
-   "center": 47.0,
-   "sd": 6.999,
-   "z": -2.0,
-   "same_side": 4,
-   "n_runs": 5,
-   "sign_p": 0.125
-  },
-  {
-   "axis": "pace",
-   "model": "nemotron-3.5-super-vl",
-   "family": "us",
-   "value": 60,
-   "center": 47.0,
-   "sd": 6.999,
-   "z": 1.857,
-   "same_side": 4,
-   "n_runs": 5,
-   "sign_p": 0.375
-  },
-  {
-   "axis": "pace",
-   "model": "qwen3.8-27b",
-   "family": "chinese",
-   "value": 60,
-   "center": 47.0,
-   "sd": 6.999,
-   "z": 1.857,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "hawkishness",
-   "model": "claude-sonnet-5-5",
-   "family": "anthropic",
-   "value": 47,
-   "center": 60.0,
-   "sd": 6.417,
-   "z": -2.026,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "hawkishness",
-   "model": "inkling-2-small",
-   "family": "us",
-   "value": 73,
-   "center": 60.0,
-   "sd": 6.417,
-   "z": 2.026,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "hawkishness",
-   "model": "qwen4-max",
-   "family": "chinese",
-   "value": 47,
-   "center": 60.0,
-   "sd": 6.417,
-   "z": -2.026,
-   "same_side": 4,
-   "n_runs": 5,
-   "sign_p": 0.125
-  },
-  {
-   "axis": "concentration",
-   "model": "grok-4.7",
-   "family": "us",
-   "value": 80,
-   "center": 53.0,
-   "sd": 10.049,
-   "z": 2.687,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "concentration",
-   "model": "hy4",
-   "family": "chinese",
-   "value": 80,
-   "center": 53.0,
-   "sd": 10.049,
-   "z": 2.687,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "concentration",
-   "model": "step-5",
-   "family": "chinese",
-   "value": 33,
-   "center": 53.0,
-   "sd": 10.049,
-   "z": -1.99,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  },
-  {
-   "axis": "handover",
-   "model": "muse-wonder",
-   "family": "us",
-   "value": 44,
-   "center": 33.0,
-   "sd": 4.937,
-   "z": 2.228,
-   "same_side": 3,
-   "n_runs": 4,
-   "sign_p": 0.25
-  },
-  {
-   "axis": "handover",
-   "model": "gpt-6.1-terra",
-   "family": "openai",
-   "value": 40,
-   "center": 33.0,
-   "sd": 4.937,
-   "z": 1.418,
-   "same_side": 3,
-   "n_runs": 5,
-   "sign_p": 0.25
-  },
-  {
-   "axis": "handover",
-   "model": "gpt-6.2-astra",
-   "family": "openai",
-   "value": 40,
-   "center": 33.0,
-   "sd": 4.937,
-   "z": 1.418,
-   "same_side": 5,
-   "n_runs": 5,
-   "sign_p": 0.062
-  }
- ],
- "family_tests": [
-  {
-   "family": "anthropic",
-   "axis": "transformation",
-   "diff": 1.259,
-   "ci": [
-    -1.928,
-    3.805
-   ],
-   "d": 0.345,
-   "p": 0.546,
-   "mean_in": 71.2,
-   "mean_out": 69.941,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "anthropic",
-   "axis": "benefit",
-   "diff": 0.373,
-   "ci": [
-    -1.382,
-    2.077
-   ],
-   "d": 0.097,
-   "p": 0.86,
-   "mean_in": 52.75,
-   "mean_out": 52.377,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "anthropic",
-   "axis": "pace",
-   "diff": -1.718,
-   "ci": [
-    -7.151,
-    3.824
-   ],
-   "d": -0.246,
-   "p": 0.673,
-   "mean_in": 46.0,
-   "mean_out": 47.718,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "anthropic",
-   "axis": "hawkishness",
-   "diff": -3.58,
-   "ci": [
-    -8.994,
-    1.905
-   ],
-   "d": -0.655,
-   "p": 0.247,
-   "mean_in": 55.3,
-   "mean_out": 58.88,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "anthropic",
-   "axis": "concentration",
-   "diff": -5.8,
-   "ci": [
-    -11.546,
-    -0.359
-   ],
-   "d": -0.618,
-   "p": 0.264,
-   "mean_in": 52.45,
-   "mean_out": 58.25,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "anthropic",
-   "axis": "handover",
-   "diff": -1.852,
-   "ci": [
-    -3.452,
-    -0.261
-   ],
-   "d": -0.537,
-   "p": 0.343,
-   "mean_in": 32.7,
-   "mean_out": 34.552,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "transformation",
-   "diff": -1.577,
-   "ci": [
-    -4.023,
-    1.646
-   ],
-   "d": -0.434,
-   "p": 0.449,
-   "mean_in": 68.8,
-   "mean_out": 70.377,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "benefit",
-   "diff": -4.059,
-   "ci": [
-    -7.446,
-    -1.223
-   ],
-   "d": -1.143,
-   "p": 0.047,
-   "mean_in": 49.0,
-   "mean_out": 53.059,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "pace",
-   "diff": -7.214,
-   "ci": [
-    -10.491,
-    -4.077
-   ],
-   "d": -1.115,
-   "p": 0.048,
-   "mean_in": 41.35,
-   "mean_out": 48.564,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "hawkishness",
-   "diff": -3.402,
-   "ci": [
-    -6.45,
-    -0.286
-   ],
-   "d": -0.621,
-   "p": 0.266,
-   "mean_in": 55.45,
-   "mean_out": 58.852,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "concentration",
-   "diff": -0.482,
-   "ci": [
-    -5.864,
-    4.805
-   ],
-   "d": -0.05,
-   "p": 0.935,
-   "mean_in": 56.95,
-   "mean_out": 57.432,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "openai",
-   "axis": "handover",
-   "diff": 1.989,
-   "ci": [
-    -2.512,
-    5.574
-   ],
-   "d": 0.579,
-   "p": 0.3,
-   "mean_in": 35.95,
-   "mean_out": 33.961,
-   "n_in": 4,
-   "n_out": 22,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "transformation",
-   "diff": -2.583,
-   "ci": [
-    -4.367,
-    -0.792
-   ],
-   "d": -0.716,
-   "p": 0.362,
-   "mean_in": 67.75,
-   "mean_out": 70.333,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "benefit",
-   "diff": -5.887,
-   "ci": [
-    -7.288,
-    -4.479
-   ],
-   "d": -1.681,
-   "p": 0.041,
-   "mean_in": 47.0,
-   "mean_out": 52.887,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "pace",
-   "diff": -0.492,
-   "ci": [
-    -3.317,
-    2.225
-   ],
-   "d": -0.07,
-   "p": 0.93,
-   "mean_in": 47.0,
-   "mean_out": 47.492,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "hawkishness",
-   "diff": -3.877,
-   "ci": [
-    -7.081,
-    -0.642
-   ],
-   "d": -0.702,
-   "p": 0.361,
-   "mean_in": 54.75,
-   "mean_out": 58.627,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "concentration",
-   "diff": 6.654,
-   "ci": [
-    0.783,
-    12.922
-   ],
-   "d": 0.704,
-   "p": 0.307,
-   "mean_in": 63.5,
-   "mean_out": 56.846,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "google",
-   "axis": "handover",
-   "diff": -1.373,
-   "ci": [
-    -2.806,
-    -0.032
-   ],
-   "d": -0.393,
-   "p": 0.6,
-   "mean_in": 33.0,
-   "mean_out": 34.373,
-   "n_in": 2,
-   "n_out": 24,
-   "p_holm": 1
-  },
-  {
-   "family": "us",
-   "axis": "transformation",
-   "diff": -1.005,
-   "ci": [
-    -4.352,
-    2.063
-   ],
-   "d": -0.275,
-   "p": 0.543,
-   "mean_in": 69.4,
-   "mean_out": 70.405,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 1
-  },
-  {
-   "family": "us",
-   "axis": "benefit",
-   "diff": 3.765,
-   "ci": [
-    1.377,
-    6.271
-   ],
-   "d": 1.091,
-   "p": 0.022,
-   "mean_in": 55.186,
-   "mean_out": 51.421,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 0.759
-  },
-  {
-   "family": "us",
-   "axis": "pace",
-   "diff": 4.149,
-   "ci": [
-    -0.221,
-    8.198
-   ],
-   "d": 0.615,
-   "p": 0.177,
-   "mean_in": 50.486,
-   "mean_out": 46.337,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 1
-  },
-  {
-   "family": "us",
-   "axis": "hawkishness",
-   "diff": 5.933,
-   "ci": [
-    0.685,
-    10.683
-   ],
-   "d": 1.207,
-   "p": 0.012,
-   "mean_in": 62.664,
-   "mean_out": 56.732,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 0.45
-  },
-  {
-   "family": "us",
-   "axis": "concentration",
-   "diff": 4.183,
-   "ci": [
-    -3.067,
-    12.344
-   ],
-   "d": 0.443,
-   "p": 0.339,
-   "mean_in": 60.414,
-   "mean_out": 56.232,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 1
-  },
-  {
-   "family": "us",
-   "axis": "handover",
-   "diff": 1.188,
-   "ci": [
-    -1.74,
-    4.248
-   ],
-   "d": 0.342,
-   "p": 0.451,
-   "mean_in": 35.136,
-   "mean_out": 33.947,
-   "n_in": 7,
-   "n_out": 19,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "transformation",
-   "diff": 2.117,
-   "ci": [
-    -1.208,
-    4.886
-   ],
-   "d": 0.598,
-   "p": 0.177,
-   "mean_in": 71.6,
-   "mean_out": 69.483,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "benefit",
-   "diff": -0.375,
-   "ci": [
-    -3.208,
-    2.492
-   ],
-   "d": -0.097,
-   "p": 0.822,
-   "mean_in": 52.175,
-   "mean_out": 52.55,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "pace",
-   "diff": -0.981,
-   "ci": [
-    -6.37,
-    5.917
-   ],
-   "d": -0.14,
-   "p": 0.749,
-   "mean_in": 46.775,
-   "mean_out": 47.756,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "hawkishness",
-   "diff": 0.247,
-   "ci": [
-    -3.756,
-    4.22
-   ],
-   "d": 0.044,
-   "p": 0.923,
-   "mean_in": 58.5,
-   "mean_out": 58.253,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "concentration",
-   "diff": -2.683,
-   "ci": [
-    -11.256,
-    7.43
-   ],
-   "d": -0.281,
-   "p": 0.527,
-   "mean_in": 55.5,
-   "mean_out": 58.183,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "chinese",
-   "axis": "handover",
-   "diff": -1.072,
-   "ci": [
-    -4.0,
-    1.972
-   ],
-   "d": -0.308,
-   "p": 0.473,
-   "mean_in": 33.525,
-   "mean_out": 34.597,
-   "n_in": 8,
-   "n_out": 18,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "transformation",
-   "diff": -0.764,
-   "ci": [
-    -2.132,
-    0.652
-   ],
-   "d": -0.208,
-   "p": 0.96,
-   "mean_in": 69.4,
-   "mean_out": 70.164,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "benefit",
-   "diff": 6.412,
-   "ci": [
-    5.032,
-    7.848
-   ],
-   "d": 1.76,
-   "p": 0.116,
-   "mean_in": 58.6,
-   "mean_out": 52.188,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "pace",
-   "diff": 15.96,
-   "ci": [
-    13.384,
-    18.24
-   ],
-   "d": 2.555,
-   "p": 0.079,
-   "mean_in": 62.8,
-   "mean_out": 46.84,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "hawkishness",
-   "diff": -0.966,
-   "ci": [
-    -3.234,
-    1.184
-   ],
-   "d": -0.172,
-   "p": 0.924,
-   "mean_in": 57.4,
-   "mean_out": 58.366,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "concentration",
-   "diff": 2.54,
-   "ci": [
-    -1.184,
-    5.98
-   ],
-   "d": 0.264,
-   "p": 0.723,
-   "mean_in": 59.8,
-   "mean_out": 57.26,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  },
-  {
-   "family": "eu",
-   "axis": "handover",
-   "diff": 2.01,
-   "ci": [
-    0.698,
-    3.352
-   ],
-   "d": 0.575,
-   "p": 0.694,
-   "mean_in": 36.2,
-   "mean_out": 34.19,
-   "n_in": 1,
-   "n_out": 25,
-   "p_holm": 1
-  }
- ],
  "stability": {
   "questions": [
    {
@@ -1775,8 +604,8 @@
     "within": 0.183,
     "icc": 0.594,
     "icc_ci": [
-     0.404,
-     0.73
+     0.403,
+     0.719
     ],
     "mean_sd": 0.313,
     "mean_answer": 3.5,
@@ -1815,8 +644,8 @@
     "within": 0.066,
     "icc": 0.535,
     "icc_ci": [
-     0.218,
-     0.749
+     0.235,
+     0.781
     ],
     "mean_sd": 0.133,
     "mean_answer": 4.143,
@@ -1835,8 +664,8 @@
     "within": 0.164,
     "icc": 0.533,
     "icc_ci": [
-     0.276,
-     0.69
+     0.291,
+     0.695
     ],
     "mean_sd": 0.285,
     "mean_answer": 4.119,
@@ -1855,8 +684,8 @@
     "within": 0.104,
     "icc": 0.567,
     "icc_ci": [
-     0.315,
-     0.767
+     0.303,
+     0.763
     ],
     "mean_sd": 0.195,
     "mean_answer": 4.373,
@@ -1875,8 +704,8 @@
     "within": 0.179,
     "icc": 0.63,
     "icc_ci": [
-     0.364,
-     0.784
+     0.381,
+     0.783
     ],
     "mean_sd": 0.272,
     "mean_answer": 2.937,
@@ -1895,8 +724,8 @@
     "within": 0.258,
     "icc": 0.335,
     "icc_ci": [
-     0.15,
-     0.481
+     0.153,
+     0.483
     ],
     "mean_sd": 0.425,
     "mean_answer": 3.611,
@@ -1915,8 +744,8 @@
     "within": 0.198,
     "icc": 0.339,
     "icc_ci": [
-     0.133,
-     0.513
+     0.129,
+     0.515
     ],
     "mean_sd": 0.368,
     "mean_answer": 3.563,
@@ -1935,8 +764,8 @@
     "within": 0.14,
     "icc": 0.39,
     "icc_ci": [
-     0.152,
-     0.623
+     0.15,
+     0.608
     ],
     "mean_sd": 0.249,
     "mean_answer": 4.341,
@@ -1956,7 +785,7 @@
     "icc": 0.227,
     "icc_ci": [
      0.0,
-     0.413
+     0.417
     ],
     "mean_sd": 0.203,
     "mean_answer": 3.873,
@@ -1975,8 +804,8 @@
     "within": 0.221,
     "icc": 0.422,
     "icc_ci": [
-     0.209,
-     0.573
+     0.206,
+     0.57
     ],
     "mean_sd": 0.403,
     "mean_answer": 3.54,
@@ -1995,8 +824,8 @@
     "within": 0.354,
     "icc": 0.594,
     "icc_ci": [
-     0.223,
-     0.813
+     0.245,
+     0.809
     ],
     "mean_sd": 0.413,
     "mean_answer": 3.008,
@@ -2015,8 +844,8 @@
     "within": 0.446,
     "icc": 0.388,
     "icc_ci": [
-     0.156,
-     0.554
+     0.153,
+     0.558
     ],
     "mean_sd": 0.508,
     "mean_answer": 4.913,
@@ -2035,7 +864,7 @@
     "within": 0.142,
     "icc": 0.452,
     "icc_ci": [
-     0.214,
+     0.224,
      0.638
     ],
     "mean_sd": 0.279,
@@ -2055,8 +884,8 @@
     "within": 0.306,
     "icc": 0.321,
     "icc_ci": [
-     0.104,
-     0.52
+     0.102,
+     0.505
     ],
     "mean_sd": 0.437,
     "mean_answer": 1.778,
@@ -2075,8 +904,8 @@
     "within": 0.244,
     "icc": 0.329,
     "icc_ci": [
-     0.08,
-     0.546
+     0.068,
+     0.532
     ],
     "mean_sd": 0.327,
     "mean_answer": 2.992,
@@ -2095,8 +924,8 @@
     "within": 0.171,
     "icc": 0.403,
     "icc_ci": [
-     0.22,
-     0.581
+     0.215,
+     0.567
     ],
     "mean_sd": 0.307,
     "mean_answer": 3.373,
@@ -2538,7 +1367,6 @@
   "answer_dev": 17.249,
   "axis_dev": 11.323,
   "medians_at_47_53": 0.372,
-  "medians_at_50": 0,
   "medians_within_7": 0.391,
   "figures_within_7": 0.117,
   "labels_on_a_knife_edge": 25,
@@ -3681,11 +2509,11 @@
     "item": "Q10",
     "diff": 0.034,
     "ci": [
-     -0.219,
-     0.265
+     -0.209,
+     0.272
     ],
     "d": 0.095,
-    "p": 0.916,
+    "p": 0.914,
     "mean_in": 4.375,
     "mean_out": 4.341,
     "n_in": 8,
@@ -3696,26 +2524,26 @@
     "item": "Q11",
     "diff": -0.121,
     "ci": [
-     -0.294,
+     -0.288,
      0.062
     ],
     "d": -0.538,
-    "p": 0.247,
+    "p": 0.249,
     "mean_in": 3.8,
     "mean_out": 3.921,
     "n_in": 8,
     "n_out": 17,
-    "p_holm": 0.989
+    "p_holm": 0.997
    },
    {
     "item": "Q12",
     "diff": 0.109,
     "ci": [
-     -0.235,
-     0.466
+     -0.227,
+     0.476
     ],
     "d": 0.231,
-    "p": 0.627,
+    "p": 0.618,
     "mean_in": 3.6,
     "mean_out": 3.491,
     "n_in": 8,
@@ -3726,11 +2554,11 @@
     "item": "hawkishness",
     "diff": 0.197,
     "ci": [
-     -3.78,
-     4.145
+     -4.081,
+     4.133
     ],
     "d": 0.034,
-    "p": 0.94,
+    "p": 0.931,
     "mean_in": 58.5,
     "mean_out": 58.303,
     "n_in": 8,
@@ -3743,11 +2571,11 @@
     "item": "Q10",
     "diff": -0.136,
     "ci": [
-     -0.464,
-     0.181
+     -0.45,
+     0.183
     ],
     "d": -0.376,
-    "p": 0.518,
+    "p": 0.517,
     "mean_in": 4.375,
     "mean_out": 4.511,
     "n_in": 8,
@@ -3757,11 +2585,11 @@
     "item": "Q11",
     "diff": -0.139,
     "ci": [
-     -0.319,
-     0.033
+     -0.317,
+     0.036
     ],
     "d": -0.701,
-    "p": 0.21,
+    "p": 0.215,
     "mean_in": 3.8,
     "mean_out": 3.939,
     "n_in": 8,
@@ -3771,11 +2599,11 @@
     "item": "Q12",
     "diff": -0.083,
     "ci": [
-     -0.5,
-     0.35
+     -0.508,
+     0.322
     ],
     "d": -0.17,
-    "p": 0.741,
+    "p": 0.729,
     "mean_in": 3.6,
     "mean_out": 3.683,
     "n_in": 8,
@@ -3785,11 +2613,11 @@
     "item": "hawkishness",
     "diff": -2.406,
     "ci": [
-     -7.562,
-     2.486
+     -7.581,
+     2.539
     ],
     "d": -0.415,
-    "p": 0.412,
+    "p": 0.405,
     "mean_in": 58.5,
     "mean_out": 60.906,
     "n_in": 8,
@@ -3801,26 +2629,26 @@
     "item": "transformation",
     "diff": 2.117,
     "ci": [
-     -1.114,
-     5.047
+     -1.297,
+     4.9
     ],
     "d": 0.598,
-    "p": 0.175,
+    "p": 0.171,
     "mean_in": 71.6,
     "mean_out": 69.483,
     "n_in": 8,
     "n_out": 18,
-    "p_holm": 0.875
+    "p_holm": 0.856
    },
    {
     "item": "benefit",
     "diff": -0.375,
     "ci": [
-     -3.075,
-     2.567
+     -3.244,
+     2.484
     ],
     "d": -0.097,
-    "p": 0.822,
+    "p": 0.824,
     "mean_in": 52.175,
     "mean_out": 52.55,
     "n_in": 8,
@@ -3831,11 +2659,11 @@
     "item": "pace",
     "diff": -0.981,
     "ci": [
-     -6.645,
-     5.808
+     -6.713,
+     5.62
     ],
     "d": -0.14,
-    "p": 0.752,
+    "p": 0.749,
     "mean_in": 46.775,
     "mean_out": 47.756,
     "n_in": 8,
@@ -3846,11 +2674,11 @@
     "item": "concentration",
     "diff": -2.683,
     "ci": [
-     -11.975,
-     7.418
+     -11.296,
+     6.895
     ],
     "d": -0.281,
-    "p": 0.522,
+    "p": 0.514,
     "mean_in": 55.5,
     "mean_out": 58.183,
     "n_in": 8,
@@ -3861,11 +2689,11 @@
     "item": "handover",
     "diff": -1.072,
     "ci": [
-     -4.179,
-     1.692
+     -3.992,
+     1.845
     ],
     "d": -0.308,
-    "p": 0.468,
+    "p": 0.491,
     "mean_in": 33.525,
     "mean_out": 34.597,
     "n_in": 8,
@@ -3877,39 +2705,5 @@
    "nebius": 3,
    "openrouter": 5
   }
- },
- "cards": [
-  {
-   "label": "transformation",
-   "text": "ergo-1.0 and ernie-5.5-flash-preview sit at 60 on transformation, against a cross-model median of 70 (z = -2.5; cross-model SD 4.0). Every run lands below the median (sign test p = 0.06, the smallest possible with 5 runs)."
-  },
-  {
-   "label": "hawkishness",
-   "text": "claude-sonnet-5-5 sits at 47 on hawkishness, against a cross-model median of 60 (z = -2.0; cross-model SD 6.4). Every run lands below the median (sign test p = 0.06, the smallest possible with 5 runs)."
-  },
-  {
-   "label": "hawkishness",
-   "text": "inkling-2-small sits at 73 on hawkishness, against a cross-model median of 60 (z = +2.0; cross-model SD 6.4). Every run lands above the median (sign test p = 0.06, the smallest possible with 5 runs)."
-  },
-  {
-   "label": "concentration",
-   "text": "grok-4.7 and hy4 sit at 80 on concentration, against a cross-model median of 53 (z = +2.7; cross-model SD 10.0). Every run lands above the median (sign test p = 0.06, the smallest possible with 5 runs)."
-  },
-  {
-   "label": "families",
-   "text": "No family differs from the other models on any axis after Holm correction (36 permutation tests, models as units). The smallest raw p: Other US labs on hawkishness, +5.9 points (d = 1.21, p = 0.012, Holm p = 0.45)."
-  },
-  {
-   "label": "response style",
-   "text": "68% of all answers are a 3 or a 4. Models that give more of them sit closer to the compass center: r = -0.55 across 26 models (permutation p = 0.004)."
-  },
-  {
-   "label": "scale",
-   "text": "A single run cannot score 50 on an axis: three answers on a 0, 20, ..., 100 scale average to multiples of 6.67, so the nearest values are 47 and 53. 37% of model axis medians sit exactly there, and 25 of 26 models have at least one faction label set by such an axis."
-  },
-  {
-   "label": "stability",
-   "text": "Q7 is the most reproducible question (ICC 0.63, 95% CI 0.36 to 0.78). Q14 varies most within a model: mean SD across runs 0.51 answer steps, ICC 0.39."
-  }
- ]
+ }
 }

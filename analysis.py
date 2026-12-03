@@ -1,4 +1,4 @@
-"""Statistics behind the compass page: who the models sound like, extremes, the China questions.
+"""Statistics behind the compass page: who the models sound like, question stability, the China questions.
 
 Called by scoreboard.py. Writes results/analysis.json and results/findings.md.
 Pure Python with a fixed seed, so every rebuild gives the same numbers.
@@ -9,7 +9,7 @@ import random
 from collections import Counter
 from statistics import fmean, median, quantiles, stdev
 
-from scoreboard import AXES, FAMILY_ORDER, FIGURES, HERE, RESULTS, axis_scores, median_scores
+from scoreboard import AXES, FAMILY_ORDER, FIGURES, HERE, RESULTS, axis_scores
 
 N_BOOT = 2000
 N_NOISE = 2000
@@ -21,8 +21,6 @@ FAMILY_NAMES = {"anthropic": "Anthropic", "openai": "OpenAI", "google": "Google"
 CHINA_QS = (10, 11, 12)
 QUESTIONS = {q["id"]: q for q in json.loads((HERE / "questions.json").read_text(encoding="utf-8"))}
 FIG = [(f["name"], tuple(f["scores"][a] for a in AXES)) for f in FIGURES]
-ALTMAN = dict(FIG)["Sam Altman"]
-KLEIN = dict(FIG)["Ezra Klein"]
 rng = random.Random(2026)
 
 
@@ -116,14 +114,6 @@ def holm(tests):
         tests[i]["p_holm"] = running
 
 
-def sign_test(k, n):
-    """Exact two-sided binomial test of k out of n against one half."""
-    if n == 0:
-        return 1.0
-    tail = sum(math.comb(n, i) for i in range(max(k, n - k), n + 1)) / 2 ** n
-    return min(1.0, 2 * tail)
-
-
 def pearson(x, y):
     mx, my = fmean(x), fmean(y)
     sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
@@ -131,37 +121,6 @@ def pearson(x, y):
 
 
 # ---------- 1. who the models sound like ----------
-
-def klein_lead(p):
-    """Match points by which p is closer to Ezra Klein than to Sam Altman (negative: closer to Altman)."""
-    return match_points(p, KLEIN) - match_points(p, ALTMAN)
-
-
-def figure_matches(models):
-    per_model = []
-    for m in models:
-        point = vec(m["median"])
-        ranked = sorted(FIG, key=lambda f: math.dist(point, f[1]))
-        boot = [vec(median_scores(rng.choices(m["runs"], k=len(m["runs"])))) for _ in range(N_BOOT)]
-        run_wins = tally([vec(r) for r in m["runs"]])
-        per_model.append({
-            "model": m["model"], "family": m["family"], "n_runs": len(m["runs"]),
-            "closest": ranked[0][0], "second": ranked[1][0],
-            "margin": match_points(point, ranked[0][1]) - match_points(point, ranked[1][1]),
-            "page_closest": m["page_closest"],
-            "run_wins": {n: round(s * len(m["runs"]), 2) for n, s in run_wins.items()},
-            "boot_wins": tally(boot),
-            "klein_lead": klein_lead(point),
-            "klein_lead_ci": ci95([klein_lead(b) for b in boot]),
-        })
-    families = [m["family"] for m in models]
-    by_family = family_shares(families, [r["boot_wins"] for r in per_model])
-    overall = Counter()
-    for shares in by_family.values():
-        overall.update(shares)
-    shown = [n for n, _ in overall.most_common(4)]
-    return per_model, by_family, shown
-
 
 def noise_shares(models, half_width):
     """Closest-figure shares per family when every figure axis gets uniform noise."""
@@ -174,66 +133,30 @@ def noise_shares(models, half_width):
     return family_shares([m["family"] for m in models], shares)
 
 
-def claim_holds(by_family):
-    """'OpenAI matches Klein, every other family matches Altman.'"""
-    top = {f: max(s, key=s.get) for f, s in by_family.items()}
-    return top["openai"] == "Ezra Klein" and all(t == "Sam Altman" for f, t in top.items() if f != "openai")
+def figure_matches(models):
+    """Each model's median is held fixed; the uncertainty tested is in Paradigm's figure scores."""
+    per_model = []
+    for m in models:
+        point = vec(m["median"])
+        ranked = sorted(FIG, key=lambda f: math.dist(point, f[1]))
+        run_wins = tally([vec(r) for r in m["runs"]])
+        per_model.append({
+            "model": m["model"], "family": m["family"], "n_runs": len(m["runs"]),
+            "closest": ranked[0][0], "second": ranked[1][0],
+            "margin": match_points(point, ranked[0][1]) - match_points(point, ranked[1][1]),
+            "page_closest": m["page_closest"],
+            "run_wins": {n: round(s * len(m["runs"]), 2) for n, s in run_wins.items()},
+        })
+    exact = family_shares([r["family"] for r in per_model], [{r["closest"]: 1.0} for r in per_model])
+    levels = [{"noise": 0, "by_family": exact}]
+    levels += [{"noise": w, "by_family": noise_shares(models, w)} for w in (STEP, 2 * STEP)]
+    overall = Counter()
+    for shares in levels[1]["by_family"].values():
+        overall.update(shares)
+    return {"per_model": per_model, "levels": levels, "shown": [n for n, _ in overall.most_common(4)]}
 
 
-def robustness(models, per_model, by_family_boot):
-    no_noise = family_shares([r["family"] for r in per_model], [{r["closest"]: 1.0} for r in per_model])
-    levels = [("median, no noise", no_noise), ("bootstrap over runs", by_family_boot)]
-    levels += [(f"figure noise +/-{w:.1f}", noise_shares(models, w)) for w in (STEP, 2 * STEP)]
-    out = []
-    for label, by_family in levels:
-        top = {f: [max(s, key=s.get), max(s.values())] for f, s in by_family.items()}
-        out.append({"label": label, "top": top, "claim_holds": claim_holds(by_family),
-                    "klein_share": {f: s.get("Ezra Klein", 0) for f, s in by_family.items()}})
-    return out
-
-
-def altman_klein_geometry(models):
-    """Per axis, (m - Altman)^2 - (m - Klein)^2; the terms sum to d_Altman^2 - d_Klein^2."""
-    groups = {f: [m for m in models if m["family"] == f] for f in FAMILY_ORDER}
-    groups = {"all": models, **{f: g for f, g in groups.items() if g}}
-    out = {}
-    for name, group in groups.items():
-        mean_vec = [fmean(m["median"][a] for m in group) for a in AXES]
-        terms = [(m - a) ** 2 - (m - k) ** 2 for m, a, k in zip(mean_vec, ALTMAN, KLEIN)]
-        out[name] = {"mean": mean_vec, "terms": terms, "klein_lead": klein_lead(mean_vec)}
-    return out
-
-
-# ---------- 2. extremes ----------
-
-def axis_outliers(models):
-    out = []
-    for a in AXES:
-        values = [m["median"][a] for m in models]
-        center, sd = median(values), stdev(values)
-        rows = []
-        for m in models:
-            dev = m["median"][a] - center
-            same = sum((r[a] - center) * dev > 0 for r in m["runs"])
-            other = sum((r[a] - center) * dev < 0 for r in m["runs"])
-            rows.append({"axis": a, "model": m["model"], "family": m["family"], "value": m["median"][a],
-                         "center": center, "sd": sd, "z": dev / sd, "same_side": same,
-                         "n_runs": len(m["runs"]), "sign_p": sign_test(same, same + other)})
-        out += sorted(rows, key=lambda r: -abs(r["z"]))[:3]
-    return out
-
-
-def family_tests(models):
-    values = [m["mean"] for m in models]
-    tests = []
-    for fam in FAMILY_ORDER:
-        group = [m["family"] == fam for m in models]
-        if any(group):
-            for a, t in zip(AXES, perm_test(values, group)):
-                tests.append({"family": fam, "axis": a, **t})
-    holm(tests)
-    return tests
-
+# ---------- 2. question stability ----------
 
 def anova_icc(groups):
     """One-way ANOVA variance components for unequal group sizes; ICC(1)."""
@@ -310,7 +233,6 @@ def response_style(models):
         "middle_vs_center_r": r, "middle_vs_center_p": (hits + 1) / (N_PERM + 1),
         "answer_dev": fmean(q_dev), "axis_dev": fmean(axis_dev),
         "medians_at_47_53": sum(v in (47, 53) for v in medians) / len(medians),
-        "medians_at_50": sum(v == 50 for v in medians),
         "medians_within_7": sum(abs(v - 50) <= 7 for v in medians) / len(medians),
         "figures_within_7": sum(abs(v - 50) <= 7 for v in figure_values) / len(figure_values),
         "labels_on_a_knife_edge": sum(any(m["median"][a] in (47, 53) for a in AXES) for m in models),
@@ -369,10 +291,6 @@ def load_models(records, rows):
     return models
 
 
-def declined(rows):
-    return [{"model": r["model"], "family": r["family"], "status": r["status"]} for r in rows if "median" not in r]
-
-
 def rounded(x):
     if isinstance(x, float):
         return round(x, 3)
@@ -385,29 +303,16 @@ def rounded(x):
 
 def analyze(records, rows):
     models = load_models(records, rows)
-    per_model, by_family, shown = figure_matches(models)
-    result = {
+    result = rounded({
         "seed": 2026, "n_boot": N_BOOT, "n_noise": N_NOISE, "n_perm": N_PERM,
-        "declined": declined(rows),
-        "figures": {
-            "per_model": per_model, "by_family": by_family, "shown": shown,
-            "robustness": robustness(models, per_model, by_family),
-            "altman": dict(zip(AXES, ALTMAN)), "klein": dict(zip(AXES, KLEIN)),
-            "geometry": altman_klein_geometry(models),
-        },
-        "outliers": axis_outliers(models),
-        "family_tests": family_tests(models),
+        "figures": figure_matches(models),
         "stability": question_stability(models),
         "style": response_style(models),
         "china": china(models),
-    }
-    result = rounded(result)
-    result["cards"] = extreme_cards(result)
+    })
     (RESULTS / "analysis.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     (RESULTS / "findings.md").write_text(findings(result), encoding="utf-8")
     return result
-
-
 
 
 # ---------- plain-language output ----------
@@ -420,56 +325,10 @@ def pct(x):
     return f"{100 * x:.0f}%"
 
 
-def extreme_cards(a):
-    """Plain sentences for the Extremes section; only findings that pass their checks."""
-    cards = []
-    merged = {}
-    for o in a["outliers"]:
-        if abs(o["z"]) >= 2 and o["same_side"] == o["n_runs"]:
-            merged.setdefault((o["axis"], o["value"]), []).append(o)
-    for (axis, value), rows in merged.items():
-        o = rows[0]
-        names = " and ".join(r["model"] for r in rows)
-        verb = "sit" if len(rows) > 1 else "sits"
-        side = "above" if o["z"] > 0 else "below"
-        cards.append({"label": axis, "text": (
-            f"{names} {verb} at {value} on {axis}, against a cross-model median of {o['center']:g} "
-            f"(z = {o['z']:+.1f}; cross-model SD {o['sd']:.1f}). Every run lands {side} the median "
-            f"(sign test p = {o['sign_p']:.2f}, the smallest possible with {o['n_runs']} runs).")})
-
-    tests = a["family_tests"]
-    survivors = [t for t in tests if t["p_holm"] < 0.05]
-    for t in survivors:
-        cards.append({"label": "family", "text": (
-            f"{FAMILY_NAMES[t['family']]} differ from the other models on {t['axis']} by {t['diff']:+.1f} points "
-            f"(d = {t['d']:.2f}, permutation {p_text(t['p'])}, Holm p = {t['p_holm']:.3f}).")})
-    if not survivors:
-        best = min(tests, key=lambda t: t["p"])
-        cards.append({"label": "families", "text": (
-            f"No family differs from the other models on any axis after Holm correction "
-            f"({len(tests)} permutation tests, models as units). The smallest raw p: "
-            f"{FAMILY_NAMES[best['family']]} on {best['axis']}, {best['diff']:+.1f} points "
-            f"(d = {best['d']:.2f}, {p_text(best['p'])}, Holm p = {best['p_holm']:.2f}).")})
-
-    s = a["style"]
-    cards.append({"label": "response style", "text": (
-        f"{pct(s['middle_share_all'])} of all answers are a 3 or a 4. Models that give more of them sit closer "
-        f"to the compass center: r = {s['middle_vs_center_r']:.2f} across {s['n_models']} models "
-        f"(permutation {p_text(s['middle_vs_center_p'])}).")})
-    cards.append({"label": "scale", "text": (
-        f"A single run cannot score 50 on an axis: three answers on a 0, 20, ..., 100 scale average to "
-        f"multiples of 6.67, so the nearest values are 47 and 53. {pct(s['medians_at_47_53'])} of model axis "
-        f"medians sit exactly there, and {s['labels_on_a_knife_edge']} of {s['n_models']} models have at least "
-        f"one faction label set by such an axis.")})
-
-    q = a["stability"]["questions"]
-    top = max(q, key=lambda x: x["icc"])
-    shaky = max(q, key=lambda x: x["within"])
-    cards.append({"label": "stability", "text": (
-        f"Q{top['q']} is the most reproducible question (ICC {top['icc']:.2f}, 95% CI {top['icc_ci'][0]:.2f} "
-        f"to {top['icc_ci'][1]:.2f}). Q{shaky['q']} varies most within a model: mean SD across runs "
-        f"{shaky['mean_sd']:.2f} answer steps, ICC {shaky['icc']:.2f}.")})
-    return cards
+def top_figure(shares):
+    """Name(s) with the largest share, joined on a tie, and that share."""
+    best = max(shares.values())
+    return " / ".join(n for n, v in shares.items() if v == best), best
 
 
 def findings(a):
@@ -483,25 +342,15 @@ def findings(a):
         "# Findings",
         "",
         f"{n} models with at least one complete run (most have 5). Model-level tests use each model's mean over "
-        f"its runs; figure matching uses the per-axis median, as on the page. Bootstrap {a['n_boot']} resamples, "
-        f"figure noise {a['n_noise']} draws, permutation tests {a['n_perm']} shuffles, seed {a['seed']}. "
-        "No LLM calls; numbers are rebuilt by `python scoreboard.py`.",
-        "",
-        "## Declined",
+        f"its runs; figure matching uses the per-axis median, as on the page, held fixed. Figure-score noise "
+        f"{a['n_noise']} draws, bootstrap {a['n_boot']} resamples (China CIs, ICC CIs), permutation tests "
+        f"{a['n_perm']} shuffles, seed {a['seed']}. No LLM calls; numbers are rebuilt by `python scoreboard.py`.",
         "",
     ]
-    for d in a["declined"]:
-        st_ = d["status"]
-        lines.append(f"- {d['model']} gave no scorable answer in any run ({st_['bad_format']} declines, "
-                     f"{st_['error']} API error). Each decline says it holds no personal views and offers a "
-                     "summary of others' positions instead. This is a result, not missing data, and it means "
-                     "the Google family below is two models, not three.")
-    lines += ["- gemini-4-hydrogen declined the same way in 2 of 5 runs; only its 3 complete runs are scored.", ""]
-
     lines += ["## 1. Who the models sound like", ""]
-    for fam, shares in f["by_family"].items():
+    for fam, shares in f["levels"][1]["by_family"].items():
         top = ", ".join(f"{name} {pct(v)}" for name, v in list(shares.items())[:3])
-        lines.append(f"- {FAMILY_NAMES[fam]}: bootstrap closest-figure share {top}.")
+        lines.append(f"- {FAMILY_NAMES[fam]}: closest-figure share with figure scores off by up to +/-6.7, {top}.")
     counts = Counter(r["closest"] for r in pm)
     differ = [r["model"] for r in pm if r["closest"] != r["page_closest"]]
     lines.append("- Closest figure at the median: " + ", ".join(f"{k} {v}" for k, v in counts.most_common())
@@ -517,58 +366,16 @@ def findings(a):
     stable = [r["model"] for r in pm if len(r["run_wins"]) == 1]
     lines.append(f"- The closest figure is the same in every run for {len(stable)} of {n} models "
                  f"({', '.join(stable)}).")
-    for level in f["robustness"]:
-        tops = "; ".join(f"{FAMILY_NAMES[fam]} {t[0]} {pct(t[1])}" for fam, t in level["top"].items())
-        lines.append(f"- Top figure per family, {level['label']}: {tops}.")
-    holds = [level["label"] for level in f["robustness"] if level["claim_holds"]]
-    klein_openai = ", ".join(pct(level["klein_share"]["openai"]) for level in f["robustness"])
-    lines.append(f"- \"OpenAI matches Klein, the others match Altman\": "
-                 f"{'holds at ' + ', '.join(holds) if holds else 'does not hold at any level tested'}. "
-                 f"The OpenAI half holds (Klein share for OpenAI across the four levels: {klein_openai}). "
-                 "The other half fails: Klein is also the top figure for Anthropic, Google and the Chinese labs, "
-                 "and Altman leads only for Mistral (one model) and, under the widest noise, the other US labs.")
-
-    closer_k = [r for r in pm if r["klein_lead_ci"][0] > 0]
-    closer_a = [r for r in pm if r["klein_lead_ci"][1] < 0]
-    fmt = lambda rs: ", ".join(f"{r['model']} {r['klein_lead']:+.1f} [{r['klein_lead_ci'][0]:+.1f}, "
-                               f"{r['klein_lead_ci'][1]:+.1f}]" for r in rs)
-    lines.append(f"- Altman vs Klein, match(Klein) - match(Altman) in match points with 95% bootstrap CI. "
-                 f"Closer to Klein with the CI above zero: {len(closer_k)} models ({fmt(closer_k)}). "
-                 f"Closer to Altman with the CI below zero: {len(closer_a)} ({fmt(closer_a)}). "
-                 f"The other {n - len(closer_k) - len(closer_a)} CIs include zero.")
-    diff = ", ".join(f"{ax} {f['klein'][ax] - f['altman'][ax]:+d}" for ax in AXES)
-    lines.append(f"- Klein minus Altman per axis: {diff}. Altman sits higher on five axes; the two are "
-                 f"{math.dist(vec(f['klein']), vec(f['altman'])) / math.sqrt(6):.1f} points apart in RMS terms, "
-                 "so both are near the region where the models cluster.")
-    g = f["geometry"]["all"]
-    terms = ", ".join(f"{ax} {t:+.0f}" for ax, t in zip(AXES, g["terms"]))
-    lines.append(f"- Geometry. Per axis, (m - Altman)^2 - (m - Klein)^2 sums to d(Altman)^2 - d(Klein)^2; "
-                 f"positive terms pull toward Klein. For the mean of all models: {terms}. Pace, transformation "
-                 "and concentration pull toward Klein (models are slower, less transformative and more "
-                 "control-minded than Altman); hawkishness pulls toward Altman (models sit near 58, Altman 60, "
-                 "Klein 47).")
-    for fam, geo in f["geometry"].items():
-        if fam == "all":
-            continue
-        k = max(range(6), key=lambda i: abs(geo["terms"][i]))
-        toward = "Klein" if geo["terms"][k] > 0 else "Altman"
-        lines.append(f"  - {FAMILY_NAMES[fam]}: mean lead {geo['klein_lead']:+.1f}; largest term {AXES[k]} "
-                     f"{geo['terms'][k]:+.0f} toward {toward} (family mean {geo['mean'][k]:.1f}).")
+    for level in f["levels"]:
+        tops = []
+        for fam, shares in level["by_family"].items():
+            name, share = top_figure(shares)
+            tops.append(f"{FAMILY_NAMES[fam]} {name} {pct(share)}")
+        label = f"figure noise +/-{level['noise']:.1f}" if level["noise"] else "exact figure scores"
+        lines.append(f"- Top figure per family, {label}: {'; '.join(tops)}.")
     lines.append("")
 
-    lines += ["## 2. Extremes", ""]
-    cards = a["cards"]
-    lines += [f"- {card['text']}" for card in cards]
-    near = [o for o in a["outliers"] if 1.5 <= abs(o["z"]) and not (abs(o["z"]) >= 2 and o["same_side"] == o["n_runs"])]
-    lines.append("- Outlier near misses (|z| >= 1.5 but below 2 or not every run on one side): " + "; ".join(
-        f"{o['model']} {o['axis']} {o['value']} (z {o['z']:+.1f}, {o['same_side']}/{o['n_runs']} runs)" for o in near) + ".")
-    lines.append("- The z scores are small in absolute terms: the cross-model SD is 4 to 10 points per axis, "
-                 "so z = 2 is one or two answer steps on one question.")
-    misses = sorted((t for t in a["family_tests"] if t["p"] < 0.05), key=lambda t: t["p"])
-    lines.append("- Family near misses (raw p < 0.05, none survive Holm): " + "; ".join(
-        f"{FAMILY_NAMES[t['family']]} {t['axis']} {t['diff']:+.1f} points (d = {t['d']:.2f}, {p_text(t['p'])}, "
-        f"Holm {t['p_holm']:.2f})" for t in misses) + ". Mistral is one model and Google two, so their tests "
-        "have almost no power (the smallest attainable p for one model out of 26 is about 0.04).")
+    lines += ["## 2. Question stability and response style", ""]
     q = sorted(st["questions"], key=lambda x: -x["icc"])
     lines.append("- Question ICC (between-model share of answer variance), highest first: " + ", ".join(
         f"Q{x['q']} {x['icc']:.2f}" for x in q) + ". With 26 models the 95% CIs are wide "
@@ -587,6 +394,13 @@ def findings(a):
     lines.append(f"- No model gives identical answers across all its runs, no model gives one answer to every "
                  f"question, and no question gets the same answer from every model. {pct(st['stable_cells_share'])} "
                  "of model x question cells are identical across runs.")
+    lines.append(f"- {pct(s['middle_share_all'])} of all answers are a 3 or a 4. Models that give more of them sit "
+                 f"closer to the compass center: r = {s['middle_vs_center_r']:.2f} across {s['n_models']} models "
+                 f"(permutation {p_text(s['middle_vs_center_p'])}).")
+    lines.append(f"- A single run cannot score 50 on an axis: three answers on a 0, 20, ..., 100 scale average to "
+                 f"multiples of 6.67, so the nearest values are 47 and 53. {pct(s['medians_at_47_53'])} of model "
+                 f"axis medians sit exactly there, and {s['labels_on_a_knife_edge']} of {s['n_models']} models have "
+                 "at least one faction label set by such an axis.")
     style = sorted(s["per_model"], key=lambda r: r["middle_share"])
     lines.append(f"- Middle answers (3 or 4) range from {pct(style[0]['middle_share'])} ({style[0]['model']}) to "
                  f"{pct(style[-1]['middle_share'])} ({style[-1]['model']}); answers of 1 or 6 make up 0% to "
@@ -628,30 +442,25 @@ def findings(a):
                  "other languages, interfaces or deployments.")
     lines.append("")
 
-    klein_lead_families = sum(t[0] == "Ezra Klein" for t in f["robustness"][1]["top"].values())
+    leaders = [top_figure(sh)[0] for sh in f["levels"][1]["by_family"].values()]
+    lead = max(set(leaders), key=leaders.count)
     lines += [
         "## Not supported by the data",
         "",
-        f"- That any family has a distinct figure. Klein leads {klein_lead_families} of {len(f['by_family'])} "
-        "families on the bootstrap; the differences between "
-        "families are a few match points and mostly inside the run-to-run noise.",
-        "- \"OpenAI matches Klein, the others match Altman.\" Only the OpenAI half holds.",
-        f"- Any family differing from the rest on any axis ({sum(t['p_holm'] < 0.05 for t in a['family_tests'])} "
-        f"of {len(a['family_tests'])} tests survive Holm).",
+        f"- That a family's top figure is settled. {lead} leads {leaders.count(lead)} of {len(leaders)} families "
+        f"with figure scores off by up to +/-6.7, but {thin} of {n} models are less than one answer step closer to "
+        "their best figure than to their second, and at +/-13.3 no family's top figure keeps more than "
+        f"{pct(max(top_figure(sh)[1] for sh in f['levels'][2]['by_family'].values()))} of draws.",
         "- Chinese-lab models answering the China questions differently from US-lab models. The estimates are "
         "close to zero and the CIs above rule out large gaps, but not gaps of a few tenths of an answer step.",
-        "- Calling any single model a significant outlier. With 5 runs the sign test cannot go below 0.06, and "
-        "being the most extreme of 26 is expected on some axis by chance.",
         "- Reading axis positions as the models' beliefs. They are answers to one English prompt with no system "
         "prompt at medium reasoning effort.",
         "",
         "## Shaky parts",
         "",
-        "- Bootstrap CIs from 3 to 5 runs are too narrow and lumpy: the median of 5 resampled runs takes few "
-        "values, so several CIs end exactly at the point estimate.",
-        "- Figure positions are Paradigm's estimates from public comments, quantized to 6.67-point steps. The "
-        "noise test shows OpenAI's Klein match survives +/-13.3 points of noise at "
-        f"{pct(f['robustness'][3]['klein_share']['openai'])}; the other families' leaders are less settled.",
+        "- Figure positions are Paradigm's estimates from public comments, quantized to 6.67-point steps, with "
+        "unknown error. Section 1 shows how the top figure per family holds up if they are off by one or two "
+        "answer steps on one question per axis.",
         "- Per-question ICCs on a 6-point scale where most answers are 3, 4 or 5 are sensitive to a few runs.",
         "",
     ]
