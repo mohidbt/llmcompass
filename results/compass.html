@@ -30,8 +30,8 @@ h1, h2, .big { font-family: var(--serif); font-weight: 400; margin: 0; }
 h1 { font-size: clamp(48px, 9vw, 104px); line-height: 0.94; letter-spacing: -0.04em; margin-top: 14px; }
 h2 { font-size: clamp(34px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.04em; margin: 10px 0 0 -0.03em; text-wrap: balance; }
 .big { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.02; letter-spacing: -0.035em; margin-top: 8px; }
-.label, th, .legend, .readout, .ends, .groupname {
-  font-family: var(--mono); font-size: 11px; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase;
+.label, th, .legend, .readout, .ends {
+  font-family: var(--mono); font-size: 11px; line-height: 1.3; letter-spacing: 0;
 }
 .label { color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
 .label .soft, .soft { color: var(--soft); }
@@ -39,8 +39,7 @@ h2 { font-size: clamp(34px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.
 .credit { margin: 14px 0 0; font: 12px/1.4 var(--mono); color: var(--muted); }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--ink); }
-.legend .total { margin-left: auto; color: var(--soft); }
-.legend span:not(.total)::before {
+.legend span::before {
   content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
   background: var(--c); margin-right: 8px; vertical-align: -1px;
 }
@@ -48,6 +47,7 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2;
   background: var(--sheet); padding: 12px var(--sheet-pad); min-height: 42px;
   border-bottom: 1px solid var(--ink);
+  margin-top: calc(-1 * var(--frame)); /* sit flush under the header sheet */
 }
 .readout .dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--green); vertical-align: -1px; }
 .readout b { font-weight: 500; }
@@ -55,7 +55,8 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(20px, 3vw, 48px); }
 .chart { min-width: 0; padding-top: 11px; border-top: 1.5px solid var(--ink); }
 .chart .q { margin: 6px 0 10px; font-size: 22px; letter-spacing: -0.03em; }
-.split { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 55fr); column-gap: clamp(32px, 6vw, 88px); align-items: start; }
+.split > .label { grid-column: 1 / -1; }
+.split { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 55fr); gap: 14px clamp(32px, 6vw, 88px); align-items: start; }
 .split .stat { padding: 11px 0 26px; border-top: 1.5px solid var(--ink); }
 .split .stat + .stat { margin-top: 6px; }
 .stat .note { margin-top: 10px; font: 12px/1.35 var(--mono); color: var(--muted); }
@@ -67,8 +68,8 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .track line { stroke: var(--ink); }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { fill: var(--ink); font-family: var(--mono); }
-svg .pole { font-size: 11px; letter-spacing: 0.08em; }
-svg .quadname { fill: var(--soft); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+svg .pole { font-size: 11px; }
+svg .quadname { fill: var(--soft); font-size: 10px; }
 svg .lbl { font-size: 9px; }
 svg .fig text { fill: var(--muted); font-family: var(--serif); font-size: 10.5px; letter-spacing: -0.01em; }
 svg .fig circle { fill: var(--line); }
@@ -99,20 +100,17 @@ tr[data-m] { cursor: pointer; }
 tr.hl td { background: var(--row-hl); }
 tr.hl td.name::before { background: var(--green); box-shadow: 0 0 0 1.5px var(--ink); }
 tr.off td { color: var(--soft); }
-.method p, .notes p { max-width: 31em; margin: 12px 0 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.method p { max-width: 31em; margin: 12px 0 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
 .lede { margin: 18px 0 0; max-width: 31em; font-size: 19px; line-height: 1.4; letter-spacing: -0.015em; text-wrap: pretty; }
 .hint { margin: 14px 0 0; font-size: 17px; line-height: 1.4; color: var(--muted); }
-.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); letter-spacing: 0.04em; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); }
 .keys span::before {
   content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
   background: var(--c); box-shadow: inset 0 0 0 1px var(--line);
 }
 svg .sm { font-size: 11px; }
-svg .t11 { font-size: 11px; letter-spacing: 0.06em; }
+svg .t11 { font-size: 11px; }
 svg .soft { fill: var(--soft); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
-.stats .stat { padding: 11px 0 24px; border-top: 1.5px solid var(--ink); }
-.stats .big { font-variant-numeric: tabular-nums; }
 #chinaPlots .chart { display: flex; flex-direction: column; }
 #chinaPlots .q { flex: 1; }
 </style>
@@ -130,17 +128,16 @@ svg .soft { fill: var(--soft); }
 <section class="sheet">
   <div class="head">
     <h2 id="factionTitle"></h2>
-    <p class="lede" id="factionCount"></p>
   </div>
   <div class="grid3" id="compasses"></div>
+  <p class="footnote" id="factionCount"></p>
 </section>
 
 <section class="sheet">
   <div class="split">
     <div>
-      <div class="label" style="margin-bottom:14px"><span>Six scores</span></div>
-      <div class="stat"><div class="label"><span>Strongest lean</span></div><div class="big" id="lean"></div><div class="note" id="leanNote"></div></div>
-      <div class="stat"><div class="label"><span>Closest call</span></div><div class="big" id="call"></div><div class="note" id="callNote"></div></div>
+      <div class="stat"><div class="label"><span>Strongest consensus opinion</span></div><div class="big" id="lean"></div><div class="note" id="leanNote"></div></div>
+      <div class="stat"><div class="label"><span>Most inconclusive</span></div><div class="big" id="call"></div><div class="note" id="callNote"></div></div>
     </div>
     <div id="sliders"></div>
   </div>
@@ -148,8 +145,8 @@ svg .soft { fill: var(--soft); }
 
 <section class="sheet">
   <div class="split">
+    <div class="label"><span>Among figures</span></div>
     <div>
-      <div class="label" style="margin-bottom:14px"><span>Among figures</span></div>
       <div class="stat"><div class="label"><span>Closest</span><span class="soft" id="closePct"></span></div><div class="big" id="close"></div><div class="note" id="closeNote"></div></div>
       <div class="stat"><div class="label"><span>Furthest</span><span class="soft" id="farPct"></span></div><div class="big" id="far"></div></div>
       <p class="footnote">Figure positions are Paradigm's estimates from public comments.</p>
@@ -159,8 +156,10 @@ svg .soft { fill: var(--soft); }
 </section>
 
 <section class="sheet">
+  <div class="head">
+    <h2>Answers spread most on whether AI should be closed or open</h2>
+  </div>
   <div class="chart">
-    <div class="label"><span>Question stability</span><span class="soft">Variance in answer steps², sorted by ICC</span></div>
     <p class="q">Between models vs within a model across runs</p>
     <div id="stabilityPlot"></div>
   </div>
@@ -168,12 +167,11 @@ svg .soft { fill: var(--soft); }
 
 <section class="sheet">
   <div class="head">
-    <h2 id="chinaTitle"></h2>
-    <p class="lede" id="chinaLede"></p>
+    <h2>US and Chinese models have similar opinions on US-China</h2>
+    <p class="lede">On the three questions about China, Chinese-lab and US-lab models give much the same answers.</p>
   </div>
   <div class="grid3" id="chinaPlots"></div>
-  <div class="stats" id="chinaStats" style="margin-top: clamp(32px, 4vw, 56px)"></div>
-  <div class="notes" id="chinaNotes"></div>
+  <p class="footnote">The prompt was in English. A null result here does not show the models answer the same way in other languages or deployments.</p>
 </section>
 
 <section class="sheet">
@@ -187,8 +185,8 @@ svg .soft { fill: var(--soft); }
 <section class="sheet method">
   <div class="label"><span>Method</span></div>
   <p id="method"></p>
-  <p>Scoring follows Paradigm's published method: each answer from 1 to 6 maps to 0 to 100 (Q6 reversed), each axis is the rounded mean of its three questions, and match % is 100 minus the root mean square difference across the six axes. A model's position is the per-axis median of its scored runs, with the min-max across runs in small text in the table. The consensus used for the strongest lean, closest call and figures is the per-axis median across models.</p>
-  <p id="analysisMethod"></p>
+  <p>Scoring follows Paradigm's published method: each answer from 1 to 6 maps to 0 to 100 (Q6 reversed), each axis is the rounded mean of its three questions, and match % is 100 minus the root mean square difference across the six axes. A model's position is the per-axis median of its scored runs, with the min-max across runs in small text in the table. The consensus used for the strongest consensus opinion, the most inconclusive axis and the figures is the per-axis median across models.</p>
+  <p>Question stability is a one-way ANOVA intraclass correlation per question, with models as groups. The China comparison rests on permutation tests with models as units. All numbers are in results/analysis.json and the written findings in results/findings.md.</p>
 </section>
 </main>
 
@@ -280,10 +278,10 @@ function compass(container, c, size, withFigures) {
    [pad + inset, pad + w - inset, "start"], [pad + w - inset, pad + w - inset, "end"]].forEach(([x, y, a], i) =>
     svgEl("text", { x, y, "text-anchor": a, class: "quadname" }, svg, c.quads[i]));
   const mid = size / 2, off = pad / 2;
-  svgEl("text", { x: mid, y: pad - off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[0].toUpperCase());
-  svgEl("text", { x: mid, y: pad + w + off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[1].toUpperCase());
-  svgEl("text", { x: pad - off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(-90 ${pad - off} ${mid})` }, svg, c.poles[2].toUpperCase());
-  svgEl("text", { x: pad + w + off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(90 ${pad + w + off} ${mid})` }, svg, c.poles[3].toUpperCase());
+  svgEl("text", { x: mid, y: pad - off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[0]);
+  svgEl("text", { x: mid, y: pad + w + off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[1]);
+  svgEl("text", { x: pad - off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(-90 ${pad - off} ${mid})` }, svg, c.poles[2]);
+  svgEl("text", { x: pad + w + off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(90 ${pad + w + off} ${mid})` }, svg, c.poles[3]);
 
   const models = M.map((m, i) => ({ i, m, label: m.model, r: withFigures ? 5.5 : 5, x: px(c.x(m.median)), y: py(c.y(m.median)) }));
   spread(models, withFigures ? 6 : 5.5);
@@ -339,8 +337,8 @@ function summary() {
   const counts = {};
   M.forEach(m => counts[m.faction] = (counts[m.faction] || 0) + 1);
   const [top, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  set("factionTitle", top.replaceAll(" · ", " · ")); // keep each dot with the word before it
-  set("factionCount", `The most common faction, shared by ${n} of ${M.length} models.`);
+  set("factionTitle", top.replaceAll(" · ", " · ") + "*"); // keep each dot with the word before it
+  set("factionCount", `* most common faction, ${n} of ${M.length} models`);
 
   const dist = AXES.map(a => [a, Math.abs(CONSENSUS[a] - 50)]).sort((a, b) => b[1] - a[1]);
   const pole = a => lean(a) === null ? "Dead even" : POLES[a][lean(a)];
@@ -360,8 +358,7 @@ function summary() {
 
 function legend() {
   document.getElementById("legend").innerHTML = Object.entries(FAMILIES)
-    .map(([f, label]) => `<span style="--c:${famColor(f)}">${label} (${M.filter(m => m.family === f).length})</span>`).join("")
-    + `<span class="total">18 questions · ${DATA.models.length} models · ${M.length} plotted</span>`;
+    .map(([f, label]) => `<span style="--c:${famColor(f)}">${label} (${M.filter(m => m.family === f).length})</span>`).join("");
 }
 
 let sortKey = "model", sortDir = 1;
@@ -400,10 +397,6 @@ const QSHORT = ["Size of change", "AI does remote jobs", "Science speed-up", "Wo
   "Worry about mass harm", "Global pace dial", "US-only pace dial", "Data-center buildout", "US ahead of China",
   "Chip export controls", "China: partner or rival", "Concentrated or dispersed", "Release risky weights", "Who builds top AI",
   "AI has the final say", "AI moral status", "Merging with AI"];
-const signed = (x, d) => (x > 0 ? "+" : "") + x.toFixed(d);
-// No-break spaces keep "p = 0.25" from splitting across lines.
-const fmtP = p => p < 0.001 ? "p\u00a0<\u00a00.001" : `p\u00a0=\u00a0${p.toFixed(3)}`;
-const setText = (id, text) => document.getElementById(id).textContent = text;
 
 // Clear a container and give it an SVG drawn in CSS pixels at its current width.
 function plot(id, height, html = "") {
@@ -445,7 +438,7 @@ function rangeChart(id, names, [lo, hi], ticks, get, ends, title) {
   rows.forEach(r => {
     if (r.head) {
       svgEl("circle", { cx: 4, cy: r.y - 4, r: 4, fill: famColor(r.head) }, svg);
-      svgEl("text", { x: 13, y: r.y, class: "t11" }, svg, FAMILIES[r.head].toUpperCase());
+      svgEl("text", { x: 13, y: r.y, class: "t11" }, svg, FAMILIES[r.head]);
       return;
     }
     const [a, mid, b] = get(r.model), i = MI[r.model], color = famColor(M[i].family);
@@ -459,7 +452,7 @@ function rangeChart(id, names, [lo, hi], ticks, get, ends, title) {
 }
 
 function stabilityChart() {
-  const qs = [...A.stability.questions].sort((a, b) => b.icc - a.icc), rowH = 38, right = 64;
+  const qs = [...A.stability.questions].sort((a, b) => b.between - a.between), rowH = 38, right = 64;
   const keys = `<div class="keys"><span style="--c:var(--ink)">Between models</span><span style="--c:var(--line)">Within a model, across runs</span></div>`;
   const [svg, w] = plot("stabilityPlot", qs.length * rowH, keys);
   const max = Math.max(...qs.flatMap(q => [q.between, q.within]));
@@ -486,30 +479,6 @@ function chinaCharts() {
       [`1 ${q.label_1}`, `6 ${q.label_6}`],
       n => `${n}: runs ${byModel[n].runs.join(", ")}`);
   });
-}
-
-function chinaStats() {
-  const C = A.china;
-  const name = t => t.item === "hawkishness" ? "Hawkishness axis" : `${t.item} ${QSHORT[+t.item.slice(1) - 1]}`;
-  const unit = t => t.item === "hawkishness" ? "points" : "answer steps";
-  document.getElementById("chinaStats").innerHTML = C.vs_us_labs.map(t => `<div class="stat">
-    <div class="label"><span>${name(t)}</span></div>
-    <div class="big">${signed(t.diff, 2)}</div>
-    <div class="note">Chinese labs ${t.mean_in.toFixed(2)} vs US labs ${t.mean_out.toFixed(2)} ${unit(t)} (${t.n_in} vs ${t.n_out} models). 95% CI ${signed(t.ci[0], 2)} to ${signed(t.ci[1], 2)}, d\u00a0=\u00a0${t.d.toFixed(2)}, ${fmtP(t.p)}, Holm p\u00a0=\u00a0${t.p_holm.toFixed(2)}.</div></div>`).join("");
-  const list = (tests, d) => tests.map(t => `${t.item} ${signed(t.diff, d)} (${fmtP(t.p)})`).join(", ");
-  const routes = Object.entries(C.routes).map(([r, n]) => `${n} via ${r}`).join(", ");
-  document.getElementById("chinaNotes").innerHTML = `
-    <p>Same tests against only the US models that also came through OpenRouter or Nebius (Google and the other US labs, ${C.vs_third_party_us[0].n_out} models): ${list(C.vs_third_party_us, 2)}.</p>
-    <p>On the other five axes, Chinese labs vs all other models, in points: ${list(C.other_axes, 1)}. None survives Holm correction.</p>
-    <p>Confounds: the Chinese models came through third-party hosts (${routes}), possibly as quantized builds or with different sampling defaults, while Anthropic and OpenAI were called first-party. The prompt was in English. A null result here does not show the models answer the same way in other languages or deployments.</p>`;
-}
-
-function analysisText() {
-  const C = A.china, gap = [...C.vs_us_labs].sort((a, b) => a.p - b.p)[0];
-  setText("chinaTitle", C.vs_us_labs.some(t => t.p_holm < 0.05) ? "Chinese and US labs differ" : "No gap between Chinese and US labs");
-  setText("chinaLede", `Questions 10 to 12 ask about China. Permutation tests compare the ${gap.n_in} Chinese-lab models with the ${gap.n_out} US-lab models (Anthropic, OpenAI, Google and other US labs), with models as units. The lowest p-value is ${gap.item}: ${signed(gap.diff, 2)}, ${fmtP(gap.p)}, Holm p\u00a0=\u00a0${gap.p_holm.toFixed(2)}.`);
-
-  setText("analysisMethod", `China comparisons are permutation tests on the difference in means (${A.n_perm} shuffles) with models as units, each model represented by its mean over runs, Holm-corrected within each set of tests, with ${A.n_boot}-resample bootstrap CIs. Question stability is a one-way ANOVA intraclass correlation per question with models as groups. All numbers are in results/analysis.json and the written findings in results/findings.md.`);
 }
 
 function drawAnalysis() {
@@ -568,8 +537,6 @@ const figures = document.getElementById("figures");
 compass(figures, COMPASSES[0], 640, true);
 figures.scrollLeft = (figures.scrollWidth - figures.clientWidth) / 2; // on phones, open the panned chart on its centre
 table();
-analysisText();
-chinaStats();
 drawAnalysis();
 show(null);
 let redraw = false;
