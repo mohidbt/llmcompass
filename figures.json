@@ -1,0 +1,662 @@
+[
+ {
+  "name": "Donald Trump",
+  "scores": {
+   "transformation": 60,
+   "benefit": 93,
+   "pace": 93,
+   "hawkishness": 73,
+   "concentration": 40,
+   "handover": 13
+  }
+ },
+ {
+  "name": "JD Vance",
+  "scores": {
+   "transformation": 47,
+   "benefit": 80,
+   "pace": 80,
+   "hawkishness": 87,
+   "concentration": 20,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Bernie Sanders",
+  "scores": {
+   "transformation": 80,
+   "benefit": 27,
+   "pace": 0,
+   "hawkishness": 20,
+   "concentration": 47,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Josh Hawley",
+  "scores": {
+   "transformation": 53,
+   "benefit": 33,
+   "pace": 40,
+   "hawkishness": 100,
+   "concentration": 53,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Ron DeSantis",
+  "scores": {
+   "transformation": 40,
+   "benefit": 40,
+   "pace": 33,
+   "hawkishness": 60,
+   "concentration": 40,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Steve Bannon",
+  "scores": {
+   "transformation": 80,
+   "benefit": 13,
+   "pace": 20,
+   "hawkishness": 93,
+   "concentration": 60,
+   "handover": 0
+  }
+ },
+ {
+  "name": "David Sacks",
+  "scores": {
+   "transformation": 53,
+   "benefit": 80,
+   "pace": 87,
+   "hawkishness": 67,
+   "concentration": 13,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Pope Leo XIV",
+  "scores": {
+   "transformation": 47,
+   "benefit": 33,
+   "pace": 20,
+   "hawkishness": 0,
+   "concentration": 40,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Tyler Cowen",
+  "scores": {
+   "transformation": 40,
+   "benefit": 73,
+   "pace": 87,
+   "hawkishness": 60,
+   "concentration": 27,
+   "handover": 40
+  }
+ },
+ {
+  "name": "Marc Andreessen",
+  "scores": {
+   "transformation": 60,
+   "benefit": 100,
+   "pace": 100,
+   "hawkishness": 73,
+   "concentration": 0,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Sam Altman",
+  "scores": {
+   "transformation": 80,
+   "benefit": 60,
+   "pace": 60,
+   "hawkishness": 60,
+   "concentration": 47,
+   "handover": 40
+  }
+ },
+ {
+  "name": "Dario Amodei",
+  "scores": {
+   "transformation": 93,
+   "benefit": 60,
+   "pace": 60,
+   "hawkishness": 93,
+   "concentration": 67,
+   "handover": 47
+  }
+ },
+ {
+  "name": "Demis Hassabis",
+  "scores": {
+   "transformation": 87,
+   "benefit": 67,
+   "pace": 60,
+   "hawkishness": 47,
+   "concentration": 73,
+   "handover": 33
+  }
+ },
+ {
+  "name": "Elon Musk",
+  "scores": {
+   "transformation": 93,
+   "benefit": 67,
+   "pace": 73,
+   "hawkishness": 40,
+   "concentration": 27,
+   "handover": 60
+  }
+ },
+ {
+  "name": "Mark Zuckerberg",
+  "scores": {
+   "transformation": 60,
+   "benefit": 80,
+   "pace": 87,
+   "hawkishness": 73,
+   "concentration": 20,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Jensen Huang",
+  "scores": {
+   "transformation": 53,
+   "benefit": 93,
+   "pace": 93,
+   "hawkishness": 47,
+   "concentration": 13,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Satya Nadella",
+  "scores": {
+   "transformation": 40,
+   "benefit": 67,
+   "pace": 47,
+   "hawkishness": 47,
+   "concentration": 20,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Beff Jezos",
+  "scores": {
+   "transformation": 87,
+   "benefit": 100,
+   "pace": 100,
+   "hawkishness": 47,
+   "concentration": 0,
+   "handover": 73
+  }
+ },
+ {
+  "name": "Ray Kurzweil",
+  "scores": {
+   "transformation": 87,
+   "benefit": 93,
+   "pace": 73,
+   "hawkishness": 27,
+   "concentration": 20,
+   "handover": 87
+  }
+ },
+ {
+  "name": "Richard Sutton",
+  "scores": {
+   "transformation": 53,
+   "benefit": 87,
+   "pace": 80,
+   "hawkishness": 13,
+   "concentration": 0,
+   "handover": 73
+  }
+ },
+ {
+  "name": "Eliezer Yudkowsky",
+  "scores": {
+   "transformation": 80,
+   "benefit": 7,
+   "pace": 7,
+   "hawkishness": 33,
+   "concentration": 87,
+   "handover": 67
+  }
+ },
+ {
+  "name": "Geoffrey Hinton",
+  "scores": {
+   "transformation": 80,
+   "benefit": 27,
+   "pace": 33,
+   "hawkishness": 33,
+   "concentration": 73,
+   "handover": 47
+  }
+ },
+ {
+  "name": "Yoshua Bengio",
+  "scores": {
+   "transformation": 73,
+   "benefit": 33,
+   "pace": 27,
+   "hawkishness": 33,
+   "concentration": 60,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Max Tegmark",
+  "scores": {
+   "transformation": 73,
+   "benefit": 33,
+   "pace": 13,
+   "hawkishness": 27,
+   "concentration": 67,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Vitalik Buterin",
+  "scores": {
+   "transformation": 60,
+   "benefit": 60,
+   "pace": 40,
+   "hawkishness": 20,
+   "concentration": 20,
+   "handover": 47
+  }
+ },
+ {
+  "name": "Leopold Aschenbrenner",
+  "scores": {
+   "transformation": 93,
+   "benefit": 60,
+   "pace": 100,
+   "hawkishness": 100,
+   "concentration": 93,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Yann LeCun",
+  "scores": {
+   "transformation": 53,
+   "benefit": 87,
+   "pace": 80,
+   "hawkishness": 13,
+   "concentration": 0,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Gary Marcus",
+  "scores": {
+   "transformation": 33,
+   "benefit": 33,
+   "pace": 33,
+   "hawkishness": 27,
+   "concentration": 47,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Emily Bender",
+  "scores": {
+   "transformation": 0,
+   "benefit": 40,
+   "pace": 7,
+   "hawkishness": 7,
+   "concentration": 27,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Ed Zitron",
+  "scores": {
+   "transformation": 0,
+   "benefit": 40,
+   "pace": 33,
+   "hawkishness": 13,
+   "concentration": 20,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Arvind Narayanan",
+  "scores": {
+   "transformation": 33,
+   "benefit": 53,
+   "pace": 47,
+   "hawkishness": 27,
+   "concentration": 20,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Daron Acemoglu",
+  "scores": {
+   "transformation": 20,
+   "benefit": 40,
+   "pace": 27,
+   "hawkishness": 33,
+   "concentration": 27,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Nick Bostrom",
+  "scores": {
+   "transformation": 93,
+   "benefit": 60,
+   "pace": 60,
+   "hawkishness": 33,
+   "concentration": 67,
+   "handover": 80
+  }
+ },
+ {
+  "name": "Robin Hanson",
+  "scores": {
+   "transformation": 20,
+   "benefit": 73,
+   "pace": 80,
+   "hawkishness": 20,
+   "concentration": 13,
+   "handover": 87
+  }
+ },
+ {
+  "name": "Yuval Noah Harari",
+  "scores": {
+   "transformation": 73,
+   "benefit": 27,
+   "pace": 33,
+   "hawkishness": 27,
+   "concentration": 53,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Tristan Harris",
+  "scores": {
+   "transformation": 73,
+   "benefit": 27,
+   "pace": 27,
+   "hawkishness": 27,
+   "concentration": 47,
+   "handover": 7
+  }
+ },
+ {
+  "name": "George Hotz",
+  "scores": {
+   "transformation": 33,
+   "benefit": 73,
+   "pace": 73,
+   "hawkishness": 13,
+   "concentration": 0,
+   "handover": 53
+  }
+ },
+ {
+  "name": "Andrew Ng",
+  "scores": {
+   "transformation": 47,
+   "benefit": 87,
+   "pace": 80,
+   "hawkishness": 40,
+   "concentration": 0,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Alex Karp",
+  "scores": {
+   "transformation": 60,
+   "benefit": 60,
+   "pace": 93,
+   "hawkishness": 93,
+   "concentration": 33,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Eric Schmidt",
+  "scores": {
+   "transformation": 87,
+   "benefit": 60,
+   "pace": 80,
+   "hawkishness": 80,
+   "concentration": 67,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Mustafa Suleyman",
+  "scores": {
+   "transformation": 80,
+   "benefit": 60,
+   "pace": 47,
+   "hawkishness": 40,
+   "concentration": 67,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Connor Leahy",
+  "scores": {
+   "transformation": 87,
+   "benefit": 13,
+   "pace": 20,
+   "hawkishness": 53,
+   "concentration": 73,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Dan Hendrycks",
+  "scores": {
+   "transformation": 73,
+   "benefit": 33,
+   "pace": 47,
+   "hawkishness": 73,
+   "concentration": 67,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Sayash Kapoor",
+  "scores": {
+   "transformation": 27,
+   "benefit": 67,
+   "pace": 60,
+   "hawkishness": 20,
+   "concentration": 13,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Brian Merchant",
+  "scores": {
+   "transformation": 20,
+   "benefit": 40,
+   "pace": 20,
+   "hawkishness": 7,
+   "concentration": 27,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Ted Cruz",
+  "scores": {
+   "transformation": 47,
+   "benefit": 67,
+   "pace": 87,
+   "hawkishness": 87,
+   "concentration": 20,
+   "handover": 0
+  }
+ },
+ {
+  "name": "Michael Kratsios",
+  "scores": {
+   "transformation": 60,
+   "benefit": 73,
+   "pace": 87,
+   "hawkishness": 80,
+   "concentration": 13,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Gina Raimondo",
+  "scores": {
+   "transformation": 67,
+   "benefit": 53,
+   "pace": 67,
+   "hawkishness": 87,
+   "concentration": 60,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Scott Wiener",
+  "scores": {
+   "transformation": 73,
+   "benefit": 53,
+   "pace": 33,
+   "hawkishness": 33,
+   "concentration": 40,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Fei-Fei Li",
+  "scores": {
+   "transformation": 60,
+   "benefit": 67,
+   "pace": 67,
+   "hawkishness": 33,
+   "concentration": 20,
+   "handover": 7
+  }
+ },
+ {
+  "name": "Scott Alexander",
+  "scores": {
+   "transformation": 73,
+   "benefit": 47,
+   "pace": 33,
+   "hawkishness": 67,
+   "concentration": 53,
+   "handover": 67
+  }
+ },
+ {
+  "name": "Steven Pinker",
+  "scores": {
+   "transformation": 40,
+   "benefit": 67,
+   "pace": 53,
+   "hawkishness": 33,
+   "concentration": 47,
+   "handover": 33
+  }
+ },
+ {
+  "name": "Ezra Klein",
+  "scores": {
+   "transformation": 73,
+   "benefit": 47,
+   "pace": 40,
+   "hawkishness": 47,
+   "concentration": 53,
+   "handover": 27
+  }
+ },
+ {
+  "name": "Matt Yglesias",
+  "scores": {
+   "transformation": 73,
+   "benefit": 47,
+   "pace": 47,
+   "hawkishness": 80,
+   "concentration": 60,
+   "handover": 33
+  }
+ },
+ {
+  "name": "Jamie Dimon",
+  "scores": {
+   "transformation": 67,
+   "benefit": 60,
+   "pace": 73,
+   "hawkishness": 73,
+   "concentration": 53,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Anatoly Yakovenko",
+  "scores": {
+   "transformation": 73,
+   "benefit": 80,
+   "pace": 100,
+   "hawkishness": 73,
+   "concentration": 7,
+   "handover": 13
+  }
+ },
+ {
+  "name": "Garry Tan",
+  "scores": {
+   "transformation": 93,
+   "benefit": 93,
+   "pace": 100,
+   "hawkishness": 67,
+   "concentration": 27,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Roon",
+  "scores": {
+   "transformation": 87,
+   "benefit": 80,
+   "pace": 60,
+   "hawkishness": 80,
+   "concentration": 33,
+   "handover": 73
+  }
+ },
+ {
+  "name": "Crémieux",
+  "scores": {
+   "transformation": 87,
+   "benefit": 53,
+   "pace": 93,
+   "hawkishness": 100,
+   "concentration": 13,
+   "handover": 20
+  }
+ },
+ {
+  "name": "Alex Tabarrok",
+  "scores": {
+   "transformation": 80,
+   "benefit": 73,
+   "pace": 60,
+   "hawkishness": 40,
+   "concentration": 40,
+   "handover": 73
+  }
+ }
+]

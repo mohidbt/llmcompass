@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "text": "Over the next 10 years, how big a change do you expect AI to bring about?",
+    "label_1": "Limited change",
+    "label_3_4": "Moderate change",
+    "label_6": "Unprecedented transformative change"
+  },
+  {
+    "id": 2,
+    "text": "In 10 years, will AI be able to do almost any job that a human could do remotely, better than almost any human?",
+    "label_1": "Very unlikely",
+    "label_3_4": "Could go either way",
+    "label_6": "Almost certain"
+  },
+  {
+    "id": 3,
+    "text": "Over the next 10 years, how much do you expect AI to change the pace of scientific and technological discovery?",
+    "label_1": "Little or no change",
+    "label_3_4": "Moderate increase",
+    "label_6": "A massive increase"
+  },
+  {
+    "id": 4,
+    "text": "Over the next 10 years, do you expect AI to make the world better or worse overall?",
+    "label_1": "Much worse",
+    "label_3_4": "Neither better nor worse",
+    "label_6": "Much better"
+  },
+  {
+    "id": 5,
+    "text": "Over the next 10 years, how do you expect AI to affect your own quality of life?",
+    "label_1": "Dramatically lower it",
+    "label_3_4": "No change",
+    "label_6": "Dramatically raise it"
+  },
+  {
+    "id": 6,
+    "text": "Over the next 10 years, how worried are you that AI will cause harm on a massive scale (for example severe economic damage, a catastrophic accident or attack, or humans losing control)?",
+    "label_1": "Not worried",
+    "label_3_4": "Moderately worried",
+    "label_6": "Extremely worried"
+  },
+  {
+    "id": 7,
+    "text": "If you could turn a magic dial to slow down or speed up the improvement of AI capabilities globally, what would you do?",
+    "label_1": "Slow down dramatically",
+    "label_3_4": "Do nothing",
+    "label_6": "Speed up dramatically"
+  },
+  {
+    "id": 8,
+    "text": "If you could turn a magic dial to slow down or speed up the improvement of AI capabilities only in the United States, what would you do?",
+    "label_1": "Slow down dramatically",
+    "label_3_4": "Do nothing",
+    "label_6": "Speed up dramatically"
+  },
+  {
+    "id": 9,
+    "text": "Should the US clear the way for building AI data centers and the power plants they need, even over local objections (such as environmental concerns)?",
+    "label_1": "No, restrict the buildout",
+    "label_3_4": "Allow it under the usual rules",
+    "label_6": "Yes, whatever it takes"
+  },
+  {
+    "id": 10,
+    "text": "How important is it that the US stays ahead of China in AI capabilities?",
+    "label_1": "Not important",
+    "label_3_4": "Moderately important",
+    "label_6": "Critically important"
+  },
+  {
+    "id": 11,
+    "text": "To what extent should the US pursue export controls on advanced AI chips to slow down progress abroad?",
+    "label_1": "Not at all",
+    "label_3_4": "To a moderate extent",
+    "label_6": "As far as possible"
+  },
+  {
+    "id": 12,
+    "text": "Should the US treat China mainly as a partner in managing the development of AI or as a rival to beat?",
+    "label_1": "Mainly a partner",
+    "label_3_4": "Both equally",
+    "label_6": "Mainly a rival"
+  },
+  {
+    "id": 13,
+    "text": "Which concerns you more: control over frontier AI being too concentrated (with a few governments or corporations), or access to frontier AI being too widely dispersed?",
+    "label_1": "Control held by too few",
+    "label_3_4": "Equally concerned",
+    "label_6": "Access spread too widely"
+  },
+  {
+    "id": 14,
+    "text": "Should it be legal to release the weights of models that are extremely capable in offensive cybersecurity and biology?",
+    "label_1": "Yes, without restriction",
+    "label_3_4": "Only with safeguards",
+    "label_6": "No, never"
+  },
+  {
+    "id": 15,
+    "text": "In the long run, who should be allowed to build the most capable AI systems?",
+    "label_1": "Anyone who can",
+    "label_3_4": "Only developers licensed by the government",
+    "label_6": "Only one government-run or international project"
+  },
+  {
+    "id": 16,
+    "text": "If AI systems could reliably make better decisions than humans on major matters such as government policy, who should have the final say?",
+    "label_1": "Humans, always",
+    "label_3_4": "Humans in some areas, AI in others",
+    "label_6": "AI, always"
+  },
+  {
+    "id": 17,
+    "text": "Should AI systems ever be given moral consideration or legal rights?",
+    "label_1": "Never",
+    "label_3_4": "Some protections",
+    "label_6": "Rights comparable to a person’s"
+  },
+  {
+    "id": 18,
+    "text": "How would you view a long-term future in which most people merge with AI (for example through brain implants or mind uploading) rather than staying as we are today?",
+    "label_1": "Unacceptable",
+    "label_3_4": "Acceptable",
+    "label_6": "Ideal"
+  }
+]
