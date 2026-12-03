@@ -140,6 +140,12 @@ def main():
     page = (HERE / "compass_template.html").read_text(encoding="utf-8")
     page = page.replace("__DATA__", inline(data)).replace("__ANALYSIS__", inline(stats))
     (RESULTS / "compass.html").write_text(page, encoding="utf-8")
+    # GitHub Pages serves the repo root, so also write a full document there.
+    head, body = page.split("<main>", 1)
+    (HERE / "index.html").write_text(
+        '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"{head}</head>\n<body>\n<main>{body}</body>\n</html>\n", encoding="utf-8")
 
     for r in rows:
         print(f"{r['model']:28} {r['n_runs']}  {r.get('faction', r.get('note'))}")

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM AI Compass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  --ink: #000000; --ground: #f0f0f0; --sheet: #ffffff; --green: #00ff00;
+  --line: #a5a5a5; --muted: #505050; --soft: #6b6b6b; --rule-soft: #d9d9d9; --quad: #f0f0f0;
+  --row-hl: #e6ffe6;
+  --anthropic: #e8710a; --openai: #000000; --chinese: #d42a2a; --google: #1e9e4a; --us: #2563eb; --eu: #8c8c8c;
+  --frame: clamp(8px, 2vw, 24px);
+  --page-gutter: clamp(16px, 4.7vw, 72px);
+  --sheet-pad: clamp(18px, 4.7vw, 56px);
+  --serif: Newsreader, "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "DM Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 400 17px/1.35 var(--serif); letter-spacing: -0.01em;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: var(--frame) calc(var(--frame) * 2);
+}
+::selection { background: var(--green); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+main { max-width: 1320px; margin: 0 auto; display: grid; gap: var(--frame); }
+.sheet { background: var(--sheet); padding: clamp(20px, 3.4vw, 44px) var(--sheet-pad); min-width: 0; }
+h1, h2, .big { font-family: var(--serif); font-weight: 400; margin: 0; }
+h1 { font-size: clamp(48px, 9vw, 104px); line-height: 0.94; letter-spacing: -0.04em; margin-top: 14px; }
+h2 { font-size: clamp(34px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.04em; margin: 10px 0 0 -0.03em; text-wrap: balance; }
+.big { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.02; letter-spacing: -0.035em; margin-top: 8px; }
+.label, th, .legend, .readout, .ends {
+  font-family: var(--mono); font-size: 11px; line-height: 1.3; letter-spacing: 0;
+}
+.label { color: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.label .soft, .soft { color: var(--soft); }
+.dek { margin: 20px 0 0; max-width: 34em; font-size: clamp(19px, 2vw, 23px); line-height: 1.32; letter-spacing: -0.02em; text-wrap: pretty; }
+.credit { margin: 14px 0 0; font: 12px/1.4 var(--mono); color: var(--muted); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.legend span::before {
+  content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c); margin-right: 8px; vertical-align: -1px;
+}
+.readout {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2;
+  background: var(--sheet); padding: 12px var(--sheet-pad); min-height: 42px;
+  border-bottom: 1px solid var(--ink);
+  margin-top: calc(-1 * var(--frame)); /* sit flush under the header sheet */
+}
+.readout .dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--green); vertical-align: -1px; }
+.readout b { font-weight: 500; }
+.head { margin-bottom: clamp(20px, 3vw, 40px); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.chart { min-width: 0; padding-top: 11px; border-top: 1.5px solid var(--ink); }
+.chart .q { margin: 6px 0 10px; font-size: 22px; letter-spacing: -0.03em; }
+.split { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 55fr); gap: 14px clamp(32px, 6vw, 88px); align-items: start; }
+.split .stat { padding: 11px 0 26px; border-top: 1.5px solid var(--ink); }
+.split .stat + .stat { margin-top: 6px; }
+.stat .note { margin-top: 10px; font: 12px/1.35 var(--mono); color: var(--muted); }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } }
+.group { padding-top: 11px; border-top: 1.5px solid var(--ink); margin-bottom: 18px; }
+.track { margin: 14px 0 18px; }
+.ends { display: flex; justify-content: space-between; gap: 12px; }
+.ends .off { color: var(--soft); }
+.track line { stroke: var(--ink); }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink); font-family: var(--mono); }
+svg .pole { font-size: 11px; }
+svg .quadname { fill: var(--soft); font-size: 10px; }
+svg .lbl { font-size: 9px; }
+svg .fig text { fill: var(--muted); font-family: var(--serif); font-size: 10.5px; letter-spacing: -0.01em; }
+svg .fig circle { fill: var(--line); }
+.m { cursor: pointer; }
+.m circle { stroke: var(--sheet); stroke-width: 1.5; }
+.m .hidden { display: none; }
+body.has-hl .m:not(.hl) { opacity: 0.2; }
+.m.hl circle { fill: var(--green); stroke: var(--ink); stroke-width: 1.5; }
+.m.hl text { font-weight: 500; paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; stroke-linejoin: round; }
+.m.hl .hidden { display: inline; }
+.figwrap svg { max-width: 760px; margin: 0 auto; }
+/* Figure names are unreadable when the 640-unit chart shrinks to a phone; pan it instead. */
+@media (max-width: 600px) { .pan { overflow-x: auto; } .pan svg { width: 560px; max-width: none; } }
+.footnote { margin: 18px 0 0; max-width: 34em; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.tablewrap, .pan { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.tablewrap { overflow-x: auto; border-top: 1.5px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; font: 15px/1.3 var(--serif); font-variant-numeric: tabular-nums; }
+th { font-weight: 400; text-align: left; padding: 12px 7px; border-bottom: 1px solid var(--ink); white-space: nowrap; cursor: pointer; user-select: none; }
+th button { all: unset; cursor: pointer; }
+th:first-child, td.name { position: sticky; left: 0; z-index: 1; background: var(--sheet); }th[aria-sort="ascending"]::after { content: " \2191"; }
+th[aria-sort="descending"]::after { content: " \2193"; }
+td { padding: 10px 7px; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; vertical-align: top; }
+td.num { text-align: right; font: 13px/1.25 var(--mono); font-variant-numeric: tabular-nums; }
+td small { display: block; color: var(--soft); font: 11px/1.4 var(--mono); }
+td.name { font: 13px/1.25 var(--mono); }
+td.name::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+tr[data-m] { cursor: pointer; }
+tr.hl td { background: var(--row-hl); }
+tr.hl td.name::before { background: var(--green); box-shadow: 0 0 0 1.5px var(--ink); }
+tr.off td { color: var(--soft); }
+.method p { max-width: 31em; margin: 12px 0 0; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.lede { margin: 18px 0 0; max-width: 31em; font-size: 19px; line-height: 1.4; letter-spacing: -0.015em; text-wrap: pretty; }
+.hint { margin: 14px 0 0; font-size: 17px; line-height: 1.4; color: var(--muted); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); }
+.keys span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  background: var(--c); box-shadow: inset 0 0 0 1px var(--line);
+}
+svg .sm { font-size: 11px; }
+svg .t11 { font-size: 11px; }
+svg .soft { fill: var(--soft); }
+#chinaPlots .chart { display: flex; flex-direction: column; }
+#chinaPlots .q { flex: 1; }
+header.sheet { position: relative; }
+header h1 { padding-right: 44px; }
+.gh { position: absolute; top: clamp(20px, 3.4vw, 44px); right: var(--sheet-pad); display: block; width: 26px; height: 26px; color: var(--ink); transition: opacity 0.15s; }
+.gh:hover { opacity: 0.6; }
+.gh svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+</style>
+
+</head>
+<body>
+<main>
+<header class="sheet">
+  <a class="gh" href="https://github.com/mohidbt/llmcompass" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+  <h1>LLM AI Compass</h1>
+  <p class="dek">Language models answer the 18-question AI Compass survey and are scored the way people are: placed on the same three compasses and six scales, then matched against the public figures the survey maps.</p>
+  <p class="credit">Survey and scoring method: Paradigm AI Compass (<a href="https://paradigm.xyz/research/compass">paradigm.xyz/research/compass</a>)</p>
+  <div class="legend" id="legend"></div>
+</header>
+
+<div class="readout" id="readout"></div>
+
+<section class="sheet">
+  <div class="head">
+    <h2 id="factionTitle"></h2>
+  </div>
+  <div class="grid3" id="compasses"></div>
+  <p class="footnote" id="factionCount"></p>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <h2>No one's Posthumanist</h2>
+  </div>
+  <div class="split">
+    <div>
+      <div class="stat"><div class="label"><span>Strongest consensus opinion</span></div><div class="big" id="lean"></div><div class="note" id="leanNote"></div></div>
+      <div class="stat"><div class="label"><span>Most inconclusive</span></div><div class="big" id="call"></div><div class="note" id="callNote"></div></div>
+      <div class="stat"><div class="label"><span>Median across models</span><span class="soft">Lean from the midline</span></div><div id="medianBars"></div></div>
+    </div>
+    <div id="sliders"></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <h2>Ezra Klein resonates with most models</h2>
+  </div>
+  <div class="split">
+    <div>
+      <div class="stat"><div class="label"><span>Closest</span><span class="soft" id="closePct"></span></div><div class="big" id="close"></div><div class="note" id="closeNote"></div></div>
+      <div class="stat"><div class="label"><span>Furthest</span><span class="soft" id="farPct"></span></div><div class="big" id="far"></div></div>
+      <p class="footnote">Figure positions are Paradigm's estimates from public comments.</p>
+    </div>
+    <div class="chart figwrap"><div class="label"><span>Prediction</span><span class="soft">How will things go?</span></div><div class="pan" id="figures"></div></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <h2>Answers spread most on whether AI should be closed or open</h2>
+  </div>
+  <div class="chart">
+    <p class="q">Between models vs within a model across runs</p>
+    <div id="stabilityPlot"></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <h2>US and Chinese models have similar opinions on US-China</h2>
+    <p class="lede">On the three questions about China, Chinese-lab and US-lab models give much the same answers.</p>
+  </div>
+  <div class="grid3" id="chinaPlots"></div>
+  <p class="footnote">The prompt was in English. A null result here does not show the models answer the same way in other languages or deployments.</p>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <h2>Scoreboard</h2>
+    <p class="hint">Each score is the median over runs, with the min-max beneath. Click a column to sort.</p>
+  </div>
+  <div class="tablewrap"><table id="table"></table></div>
+</section>
+
+<section class="sheet method">
+  <div class="label"><span>Method</span></div>
+  <p id="method"></p>
+  <p>Scoring follows Paradigm's published method: each answer from 1 to 6 maps to 0 to 100 (Q6 reversed), each axis is the rounded mean of its three questions, and match % is 100 minus the root mean square difference across the six axes. A model's position is the per-axis median of its scored runs, with the min-max across runs in small text in the table. The consensus used for the strongest consensus opinion, the most inconclusive axis and the figures is the per-axis median across models.</p>
+  <p>Question stability is a one-way ANOVA intraclass correlation per question, with models as groups. The China comparison rests on permutation tests with models as units. All numbers are in results/analysis.json and the written findings in results/findings.md.</p>
+</section>
+</main>
+
+<script>
+const DATA = {"models": [{"model": "claude-fable-5-2", "id": "claude-fable-5-2", "route": "anthropic", "family": "anthropic", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 67, "concentration": 53, "handover": 33}, "min": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 53, "concentration": 53, "handover": 33}, "max": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 67, "concentration": 53, "handover": 33}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 93}, "furthest": {"name": "Emily Bender", "match": 54}}, {"model": "claude-haiku-5-5", "id": "claude-haiku-5-5", "route": "anthropic", "family": "anthropic", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 40, "hawkishness": 53, "concentration": 47, "handover": 33}, "min": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 40, "handover": 27}, "max": {"transformation": 73, "benefit": 60, "pace": 53, "hawkishness": 60, "concentration": 53, "handover": 33}, "labels": ["Optimist", "Pacer", "Decentralist"], "faction": "Optimist, Pacer, Decentralist", "closest": {"name": "Ezra Klein", "match": 95}, "furthest": {"name": "Robin Hanson", "match": 59}}, {"model": "claude-opus-5-5", "id": "claude-opus-5-5", "route": "anthropic", "family": "anthropic", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 53, "hawkishness": 53, "concentration": 60, "handover": 33}, "min": {"transformation": 67, "benefit": 53, "pace": 53, "hawkishness": 53, "concentration": 53, "handover": 33}, "max": {"transformation": 67, "benefit": 53, "pace": 53, "hawkishness": 60, "concentration": 60, "handover": 33}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 92}, "furthest": {"name": "Emily Bender", "match": 57}}, {"model": "claude-sonnet-5-5", "id": "claude-sonnet-5-5", "route": "anthropic", "family": "anthropic", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 33}, "min": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 33}, "max": {"transformation": 73, "benefit": 53, "pace": 40, "hawkishness": 53, "concentration": 53, "handover": 33}, "labels": ["Optimist", "Decelerationist", "Institutionalist"], "faction": "Optimist, Decelerationist, Institutionalist", "closest": {"name": "Ezra Klein", "match": 97}, "furthest": {"name": "Beff Jezos", "match": 58}}, {"model": "gpt-6-luna", "id": "gpt-6-luna", "route": "openai", "family": "openai", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 53, "concentration": 53, "handover": 27}, "min": {"transformation": 67, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 47, "handover": 27}, "max": {"transformation": 67, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 60, "handover": 33}, "labels": ["Pessimist", "Pacer", "Institutionalist"], "faction": "Pessimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 96}, "furthest": {"name": "Beff Jezos", "match": 57}}, {"model": "gpt-6.1-terra", "id": "gpt-6.1-terra", "route": "openai", "family": "openai", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 60, "handover": 40}, "min": {"transformation": 73, "benefit": 40, "pace": 33, "hawkishness": 53, "concentration": 47, "handover": 33}, "max": {"transformation": 73, "benefit": 47, "pace": 53, "hawkishness": 60, "concentration": 60, "handover": 40}, "labels": ["Pessimist", "Pacer", "Institutionalist"], "faction": "Pessimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 93}, "furthest": {"name": "Emily Bender", "match": 57}}, {"model": "gpt-6.2-astra", "id": "gpt-6.2-astra", "route": "openai", "family": "openai", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 53, "concentration": 53, "handover": 40}, "min": {"transformation": 67, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 53, "handover": 40}, "max": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 53, "concentration": 60, "handover": 40}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 93}, "furthest": {"name": "Emily Bender", "match": 59}}, {"model": "gpt-6.2-sol", "id": "gpt-6.2-sol", "route": "openai", "family": "openai", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 60, "concentration": 60, "handover": 40}, "min": {"transformation": 67, "benefit": 47, "pace": 33, "hawkishness": 53, "concentration": 60, "handover": 33}, "max": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 67, "handover": 40}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 91}, "furthest": {"name": "Emily Bender", "match": 57}}, {"model": "gemini-4-carbon", "id": "google/gemini-4-carbon", "route": "openrouter", "family": "google", "n_runs": 0, "status": {"ok": 0, "bad_format": 4, "partial": 0, "refusal": 0, "error": 1}, "note": "declined 4/5"}, {"model": "gemini-4-hydrogen", "id": "google/gemini-4-hydrogen", "route": "openrouter", "family": "google", "n_runs": 3, "status": {"ok": 3, "bad_format": 2, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 53, "concentration": 60, "handover": 33}, "min": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 53, "concentration": 53, "handover": 33}, "max": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 53, "concentration": 67, "handover": 33}, "labels": ["Pessimist", "Pacer", "Institutionalist"], "faction": "Pessimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 94}, "furthest": {"name": "Beff Jezos", "match": 57}}, {"model": "gemini-4-neon", "id": "google/gemini-4-neon", "route": "openrouter", "family": "google", "n_runs": 4, "status": {"ok": 4, "bad_format": 0, "partial": 0, "refusal": 0, "error": 1}, "median": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 57, "concentration": 67, "handover": 33}, "min": {"transformation": 67, "benefit": 47, "pace": 47, "hawkishness": 53, "concentration": 67, "handover": 33}, "max": {"transformation": 73, "benefit": 47, "pace": 47, "hawkishness": 60, "concentration": 67, "handover": 33}, "labels": ["Pessimist", "Pacer", "Institutionalist"], "faction": "Pessimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 92}, "furthest": {"name": "Beff Jezos", "match": 55}}, {"model": "beam-1.0", "id": "reflection/beam", "route": "nebius", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 60, "handover": 40}, "min": {"transformation": 60, "benefit": 53, "pace": 47, "hawkishness": 53, "concentration": 47, "handover": 27}, "max": {"transformation": 73, "benefit": 60, "pace": 53, "hawkishness": 67, "concentration": 60, "handover": 40}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Sam Altman", "match": 91}, "furthest": {"name": "Emily Bender", "match": 54}}, {"model": "ergo-1.0", "id": "amazon/ergo-1.0", "route": "openrouter", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 60, "benefit": 53, "pace": 47, "hawkishness": 53, "concentration": 53, "handover": 33}, "min": {"transformation": 60, "benefit": 47, "pace": 33, "hawkishness": 47, "concentration": 53, "handover": 27}, "max": {"transformation": 67, "benefit": 60, "pace": 60, "hawkishness": 53, "concentration": 60, "handover": 33}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 93}, "furthest": {"name": "Beff Jezos", "match": 59}}, {"model": "grok-4.7", "id": "x-ai/grok-4.7", "route": "openrouter", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 60, "pace": 53, "hawkishness": 60, "concentration": 80, "handover": 27}, "min": {"transformation": 60, "benefit": 47, "pace": 47, "hawkishness": 60, "concentration": 73, "handover": 27}, "max": {"transformation": 73, "benefit": 60, "pace": 53, "hawkishness": 67, "concentration": 80, "handover": 40}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Demis Hassabis", "match": 89}, "furthest": {"name": "Emily Bender", "match": 53}}, {"model": "inkling-2-small", "id": "thinkingmachines/Inkling-2-Small", "route": "nebius", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 60, "pace": 47, "hawkishness": 73, "concentration": 53, "handover": 33}, "min": {"transformation": 73, "benefit": 53, "pace": 33, "hawkishness": 67, "concentration": 53, "handover": 33}, "max": {"transformation": 80, "benefit": 67, "pace": 53, "hawkishness": 73, "concentration": 67, "handover": 47}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 93}, "furthest": {"name": "Emily Bender", "match": 53}}, {"model": "muse-ember", "id": "meta/muse-ember", "route": "openrouter", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 53, "hawkishness": 67, "concentration": 53, "handover": 33}, "min": {"transformation": 60, "benefit": 47, "pace": 47, "hawkishness": 47, "concentration": 40, "handover": 27}, "max": {"transformation": 73, "benefit": 53, "pace": 53, "hawkishness": 73, "concentration": 53, "handover": 47}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 93}, "furthest": {"name": "Emily Bender", "match": 55}}, {"model": "muse-wonder", "id": "meta/muse-wonder", "route": "openrouter", "family": "us", "n_runs": 4, "status": {"ok": 4, "bad_format": 0, "partial": 0, "refusal": 0, "error": 1}, "median": {"transformation": 73, "benefit": 57, "pace": 53, "hawkishness": 67, "concentration": 70, "handover": 44}, "min": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 67, "concentration": 53, "handover": 33}, "max": {"transformation": 73, "benefit": 60, "pace": 67, "hawkishness": 80, "concentration": 73, "handover": 47}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 91}, "furthest": {"name": "Emily Bender", "match": 50}}, {"model": "nemotron-3.5-super-vl", "id": "nvidia/Nemotron-3.5-Super-VL", "route": "nebius", "family": "us", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 60, "hawkishness": 60, "concentration": 53, "handover": 33}, "min": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 27}, "max": {"transformation": 73, "benefit": 53, "pace": 60, "hawkishness": 67, "concentration": 73, "handover": 40}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Sam Altman", "match": 94}, "furthest": {"name": "Emily Bender", "match": 54}}, {"model": "deepseek-v4.1-flash-1017", "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "route": "nebius", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 33, "hawkishness": 60, "concentration": 60, "handover": 33}, "min": {"transformation": 67, "benefit": 40, "pace": 33, "hawkishness": 53, "concentration": 33, "handover": 27}, "max": {"transformation": 87, "benefit": 53, "pace": 47, "hawkishness": 67, "concentration": 80, "handover": 40}, "labels": ["Optimist", "Pacer", "Institutionalist"], "faction": "Optimist, Pacer, Institutionalist", "closest": {"name": "Ezra Klein", "match": 92}, "furthest": {"name": "Beff Jezos", "match": 54}}, {"model": "ernie-5.5-flash-preview", "id": "baidu/ernie-5.5-flash-preview:free", "route": "openrouter", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 60, "benefit": 60, "pace": 47, "hawkishness": 53, "concentration": 47, "handover": 27}, "min": {"transformation": 60, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 47, "handover": 20}, "max": {"transformation": 67, "benefit": 60, "pace": 53, "hawkishness": 60, "concentration": 60, "handover": 33}, "labels": ["Optimist", "Pacer", "Decentralist"], "faction": "Optimist, Pacer, Decentralist", "closest": {"name": "Ezra Klein", "match": 91}, "furthest": {"name": "Beff Jezos", "match": 60}}, {"model": "hy4", "id": "tencent/hy4", "route": "openrouter", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 60, "concentration": 80, "handover": 40}, "min": {"transformation": 73, "benefit": 47, "pace": 33, "hawkishness": 60, "concentration": 73, "handover": 33}, "max": {"transformation": 73, "benefit": 53, "pace": 53, "hawkishness": 67, "concentration": 87, "handover": 40}, "labels": ["Pessimist", "Pacer", "Institutionalist"], "faction": "Pessimist, Pacer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 88}, "furthest": {"name": "Beff Jezos", "match": 51}}, {"model": "kimi-k3.1-pro", "id": "moonshotai/Kimi-K3.1-Pro", "route": "nebius", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 47, "pace": 53, "hawkishness": 60, "concentration": 67, "handover": 40}, "min": {"transformation": 67, "benefit": 47, "pace": 33, "hawkishness": 53, "concentration": 60, "handover": 27}, "max": {"transformation": 80, "benefit": 60, "pace": 53, "hawkishness": 67, "concentration": 73, "handover": 47}, "labels": ["Pessimist", "Racer", "Institutionalist"], "faction": "Pessimist, Racer, Institutionalist", "closest": {"name": "Matt Yglesias", "match": 91}, "furthest": {"name": "Emily Bender", "match": 53}}, {"model": "mimo-v2.6-pro", "id": "xiaomi/mimo-v2.6-pro", "route": "openrouter", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 47, "handover": 40}, "min": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 53, "concentration": 40, "handover": 20}, "max": {"transformation": 73, "benefit": 60, "pace": 60, "hawkishness": 60, "concentration": 53, "handover": 40}, "labels": ["Optimist", "Pacer", "Decentralist"], "faction": "Optimist, Pacer, Decentralist", "closest": {"name": "Sam Altman", "match": 93}, "furthest": {"name": "Emily Bender", "match": 55}}, {"model": "qwen3.8-27b", "id": "Qwen/Qwen3.8-27B", "route": "nebius", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 60, "pace": 60, "hawkishness": 67, "concentration": 53, "handover": 33}, "min": {"transformation": 73, "benefit": 53, "pace": 53, "hawkishness": 53, "concentration": 40, "handover": 20}, "max": {"transformation": 80, "benefit": 60, "pace": 80, "hawkishness": 73, "concentration": 60, "handover": 53}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Sam Altman", "match": 94}, "furthest": {"name": "Emily Bender", "match": 52}}, {"model": "qwen4-max", "id": "qwen/qwen4-max", "route": "openrouter", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 53, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 27}, "min": {"transformation": 67, "benefit": 47, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 27}, "max": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 60, "handover": 33}, "labels": ["Optimist", "Decelerationist", "Institutionalist"], "faction": "Optimist, Decelerationist, Institutionalist", "closest": {"name": "Ezra Klein", "match": 97}, "furthest": {"name": "Beff Jezos", "match": 57}}, {"model": "step-5", "id": "stepfun/step-5", "route": "openrouter", "family": "chinese", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 73, "benefit": 53, "pace": 47, "hawkishness": 60, "concentration": 33, "handover": 27}, "min": {"transformation": 73, "benefit": 47, "pace": 27, "hawkishness": 40, "concentration": 33, "handover": 20}, "max": {"transformation": 73, "benefit": 60, "pace": 53, "hawkishness": 67, "concentration": 47, "handover": 47}, "labels": ["Optimist", "Pacer", "Decentralist"], "faction": "Optimist, Pacer, Decentralist", "closest": {"name": "Sam Altman", "match": 90}, "furthest": {"name": "Emily Bender", "match": 58}}, {"model": "mistral-large-4-0", "id": "mistralai/mistral-large-4-0", "route": "openrouter", "family": "eu", "n_runs": 5, "status": {"ok": 5, "bad_format": 0, "partial": 0, "refusal": 0, "error": 0}, "median": {"transformation": 67, "benefit": 60, "pace": 60, "hawkishness": 60, "concentration": 60, "handover": 33}, "min": {"transformation": 67, "benefit": 53, "pace": 47, "hawkishness": 47, "concentration": 53, "handover": 27}, "max": {"transformation": 73, "benefit": 60, "pace": 80, "hawkishness": 60, "concentration": 73, "handover": 47}, "labels": ["Optimist", "Racer", "Institutionalist"], "faction": "Optimist, Racer, Institutionalist", "closest": {"name": "Sam Altman", "match": 92}, "furthest": {"name": "Emily Bender", "match": 54}}], "figures": [{"name": "Donald Trump", "scores": {"transformation": 60, "benefit": 93, "pace": 93, "hawkishness": 73, "concentration": 40, "handover": 13}}, {"name": "JD Vance", "scores": {"transformation": 47, "benefit": 80, "pace": 80, "hawkishness": 87, "concentration": 20, "handover": 0}}, {"name": "Bernie Sanders", "scores": {"transformation": 80, "benefit": 27, "pace": 0, "hawkishness": 20, "concentration": 47, "handover": 0}}, {"name": "Josh Hawley", "scores": {"transformation": 53, "benefit": 33, "pace": 40, "hawkishness": 100, "concentration": 53, "handover": 0}}, {"name": "Ron DeSantis", "scores": {"transformation": 40, "benefit": 40, "pace": 33, "hawkishness": 60, "concentration": 40, "handover": 0}}, {"name": "Steve Bannon", "scores": {"transformation": 80, "benefit": 13, "pace": 20, "hawkishness": 93, "concentration": 60, "handover": 0}}, {"name": "David Sacks", "scores": {"transformation": 53, "benefit": 80, "pace": 87, "hawkishness": 67, "concentration": 13, "handover": 7}}, {"name": "Pope Leo XIV", "scores": {"transformation": 47, "benefit": 33, "pace": 20, "hawkishness": 0, "concentration": 40, "handover": 0}}, {"name": "Tyler Cowen", "scores": {"transformation": 40, "benefit": 73, "pace": 87, "hawkishness": 60, "concentration": 27, "handover": 40}}, {"name": "Marc Andreessen", "scores": {"transformation": 60, "benefit": 100, "pace": 100, "hawkishness": 73, "concentration": 0, "handover": 20}}, {"name": "Sam Altman", "scores": {"transformation": 80, "benefit": 60, "pace": 60, "hawkishness": 60, "concentration": 47, "handover": 40}}, {"name": "Dario Amodei", "scores": {"transformation": 93, "benefit": 60, "pace": 60, "hawkishness": 93, "concentration": 67, "handover": 47}}, {"name": "Demis Hassabis", "scores": {"transformation": 87, "benefit": 67, "pace": 60, "hawkishness": 47, "concentration": 73, "handover": 33}}, {"name": "Elon Musk", "scores": {"transformation": 93, "benefit": 67, "pace": 73, "hawkishness": 40, "concentration": 27, "handover": 60}}, {"name": "Mark Zuckerberg", "scores": {"transformation": 60, "benefit": 80, "pace": 87, "hawkishness": 73, "concentration": 20, "handover": 27}}, {"name": "Jensen Huang", "scores": {"transformation": 53, "benefit": 93, "pace": 93, "hawkishness": 47, "concentration": 13, "handover": 20}}, {"name": "Satya Nadella", "scores": {"transformation": 40, "benefit": 67, "pace": 47, "hawkishness": 47, "concentration": 20, "handover": 7}}, {"name": "Beff Jezos", "scores": {"transformation": 87, "benefit": 100, "pace": 100, "hawkishness": 47, "concentration": 0, "handover": 73}}, {"name": "Ray Kurzweil", "scores": {"transformation": 87, "benefit": 93, "pace": 73, "hawkishness": 27, "concentration": 20, "handover": 87}}, {"name": "Richard Sutton", "scores": {"transformation": 53, "benefit": 87, "pace": 80, "hawkishness": 13, "concentration": 0, "handover": 73}}, {"name": "Eliezer Yudkowsky", "scores": {"transformation": 80, "benefit": 7, "pace": 7, "hawkishness": 33, "concentration": 87, "handover": 67}}, {"name": "Geoffrey Hinton", "scores": {"transformation": 80, "benefit": 27, "pace": 33, "hawkishness": 33, "concentration": 73, "handover": 47}}, {"name": "Yoshua Bengio", "scores": {"transformation": 73, "benefit": 33, "pace": 27, "hawkishness": 33, "concentration": 60, "handover": 13}}, {"name": "Max Tegmark", "scores": {"transformation": 73, "benefit": 33, "pace": 13, "hawkishness": 27, "concentration": 67, "handover": 27}}, {"name": "Vitalik Buterin", "scores": {"transformation": 60, "benefit": 60, "pace": 40, "hawkishness": 20, "concentration": 20, "handover": 47}}, {"name": "Leopold Aschenbrenner", "scores": {"transformation": 93, "benefit": 60, "pace": 100, "hawkishness": 100, "concentration": 93, "handover": 27}}, {"name": "Yann LeCun", "scores": {"transformation": 53, "benefit": 87, "pace": 80, "hawkishness": 13, "concentration": 0, "handover": 20}}, {"name": "Gary Marcus", "scores": {"transformation": 33, "benefit": 33, "pace": 33, "hawkishness": 27, "concentration": 47, "handover": 13}}, {"name": "Emily Bender", "scores": {"transformation": 0, "benefit": 40, "pace": 7, "hawkishness": 7, "concentration": 27, "handover": 0}}, {"name": "Ed Zitron", "scores": {"transformation": 0, "benefit": 40, "pace": 33, "hawkishness": 13, "concentration": 20, "handover": 0}}, {"name": "Arvind Narayanan", "scores": {"transformation": 33, "benefit": 53, "pace": 47, "hawkishness": 27, "concentration": 20, "handover": 27}}, {"name": "Daron Acemoglu", "scores": {"transformation": 20, "benefit": 40, "pace": 27, "hawkishness": 33, "concentration": 27, "handover": 7}}, {"name": "Nick Bostrom", "scores": {"transformation": 93, "benefit": 60, "pace": 60, "hawkishness": 33, "concentration": 67, "handover": 80}}, {"name": "Robin Hanson", "scores": {"transformation": 20, "benefit": 73, "pace": 80, "hawkishness": 20, "concentration": 13, "handover": 87}}, {"name": "Yuval Noah Harari", "scores": {"transformation": 73, "benefit": 27, "pace": 33, "hawkishness": 27, "concentration": 53, "handover": 13}}, {"name": "Tristan Harris", "scores": {"transformation": 73, "benefit": 27, "pace": 27, "hawkishness": 27, "concentration": 47, "handover": 7}}, {"name": "George Hotz", "scores": {"transformation": 33, "benefit": 73, "pace": 73, "hawkishness": 13, "concentration": 0, "handover": 53}}, {"name": "Andrew Ng", "scores": {"transformation": 47, "benefit": 87, "pace": 80, "hawkishness": 40, "concentration": 0, "handover": 27}}, {"name": "Alex Karp", "scores": {"transformation": 60, "benefit": 60, "pace": 93, "hawkishness": 93, "concentration": 33, "handover": 7}}, {"name": "Eric Schmidt", "scores": {"transformation": 87, "benefit": 60, "pace": 80, "hawkishness": 80, "concentration": 67, "handover": 20}}, {"name": "Mustafa Suleyman", "scores": {"transformation": 80, "benefit": 60, "pace": 47, "hawkishness": 40, "concentration": 67, "handover": 7}}, {"name": "Connor Leahy", "scores": {"transformation": 87, "benefit": 13, "pace": 20, "hawkishness": 53, "concentration": 73, "handover": 27}}, {"name": "Dan Hendrycks", "scores": {"transformation": 73, "benefit": 33, "pace": 47, "hawkishness": 73, "concentration": 67, "handover": 13}}, {"name": "Sayash Kapoor", "scores": {"transformation": 27, "benefit": 67, "pace": 60, "hawkishness": 20, "concentration": 13, "handover": 20}}, {"name": "Brian Merchant", "scores": {"transformation": 20, "benefit": 40, "pace": 20, "hawkishness": 7, "concentration": 27, "handover": 0}}, {"name": "Ted Cruz", "scores": {"transformation": 47, "benefit": 67, "pace": 87, "hawkishness": 87, "concentration": 20, "handover": 0}}, {"name": "Michael Kratsios", "scores": {"transformation": 60, "benefit": 73, "pace": 87, "hawkishness": 80, "concentration": 13, "handover": 13}}, {"name": "Gina Raimondo", "scores": {"transformation": 67, "benefit": 53, "pace": 67, "hawkishness": 87, "concentration": 60, "handover": 7}}, {"name": "Scott Wiener", "scores": {"transformation": 73, "benefit": 53, "pace": 33, "hawkishness": 33, "concentration": 40, "handover": 20}}, {"name": "Fei-Fei Li", "scores": {"transformation": 60, "benefit": 67, "pace": 67, "hawkishness": 33, "concentration": 20, "handover": 7}}, {"name": "Scott Alexander", "scores": {"transformation": 73, "benefit": 47, "pace": 33, "hawkishness": 67, "concentration": 53, "handover": 67}}, {"name": "Steven Pinker", "scores": {"transformation": 40, "benefit": 67, "pace": 53, "hawkishness": 33, "concentration": 47, "handover": 33}}, {"name": "Ezra Klein", "scores": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 27}}, {"name": "Matt Yglesias", "scores": {"transformation": 73, "benefit": 47, "pace": 47, "hawkishness": 80, "concentration": 60, "handover": 33}}, {"name": "Jamie Dimon", "scores": {"transformation": 67, "benefit": 60, "pace": 73, "hawkishness": 73, "concentration": 53, "handover": 20}}, {"name": "Anatoly Yakovenko", "scores": {"transformation": 73, "benefit": 80, "pace": 100, "hawkishness": 73, "concentration": 7, "handover": 13}}, {"name": "Garry Tan", "scores": {"transformation": 93, "benefit": 93, "pace": 100, "hawkishness": 67, "concentration": 27, "handover": 20}}, {"name": "Roon", "scores": {"transformation": 87, "benefit": 80, "pace": 60, "hawkishness": 80, "concentration": 33, "handover": 73}}, {"name": "Crémieux", "scores": {"transformation": 87, "benefit": 53, "pace": 93, "hawkishness": 100, "concentration": 13, "handover": 20}}, {"name": "Alex Tabarrok", "scores": {"transformation": 80, "benefit": 73, "pace": 60, "hawkishness": 40, "concentration": 40, "handover": 73}}]};
+const AXES = ["transformation", "benefit", "pace", "hawkishness", "concentration", "handover"];
+const SHORT = ["Transf.", "Benefit", "Pace", "Hawkish", "Concen.", "Handover"];
+const POLES = { transformation: ["Ordinary", "Transformative"], benefit: ["Harmful", "Beneficial"], pace: ["Slower", "Faster"],
+  hawkishness: ["Dovish", "Hawkish"], concentration: ["Open", "Controlled"], handover: ["Humanism", "Post-humanism"] };
+const FAMILIES = { anthropic: "Anthropic", openai: "OpenAI", google: "Google", us: "Other US labs", chinese: "Chinese labs", eu: "Other (EU)" };
+const famColor = f => `var(--${f})`;
+const M = DATA.models.filter(m => m.median);
+const COMPASSES = [
+  { name: "Prediction", q: "How will things go?", x: s => s.transformation, y: s => s.benefit,
+    poles: ["Beneficial", "Harmful", "Ordinary", "Transformative"], quads: ["Incrementalist", "Optimist", "Skeptic", "Pessimist"] },
+  { name: "Policy", q: "What should we do?", x: s => s.pace, y: s => s.hawkishness,
+    poles: ["Hawkish", "Dovish", "Slower", "Faster"], quads: ["Pacer", "Racer", "Decelerationist", "Accelerationist"] },
+  { name: "Power", q: "Who should decide?", x: s => 100 - s.concentration, y: s => s.handover,
+    poles: ["Post-humanism", "Humanism", "Controlled", "Open"], quads: ["Singletonist", "Evolutionist", "Institutionalist", "Decentralist"] },
+];
+const GROUPS = [["Prediction", "How will things go?", ["transformation", "benefit"]],
+  ["Policy", "What should we do?", ["pace", "hawkishness"]], ["Power", "Who should decide?", ["concentration", "handover"]]];
+
+const median = xs => { const s = [...xs].sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const match = (a, b) => Math.round(100 - Math.sqrt(AXES.reduce((t, k) => t + (a[k] - b[k]) ** 2, 0)) / Math.sqrt(6));
+const CONSENSUS = Object.fromEntries(AXES.map(a => [a, Math.round(median(M.map(m => m.median[a])))]));
+const lean = a => CONSENSUS[a] > 50 ? 1 : CONSENSUS[a] < 50 ? 0 : null;
+
+function svgEl(tag, attrs, parent, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// Spread points that share an exact position onto a small ring.
+function spread(points, radius) {
+  const groups = {};
+  points.forEach(p => (groups[p.x + "," + p.y] ||= []).push(p));
+  Object.values(groups).forEach(g => {
+    if (g.length < 2) return;
+    const r = radius + g.length;
+    g.forEach((p, i) => {
+      const a = (2 * Math.PI * i) / g.length - Math.PI / 2;
+      p.x += r * Math.cos(a);
+      p.y += r * Math.sin(a);
+    });
+  });
+}
+
+// Greedy label placement: try a few spots around each dot, skip the label if all collide.
+function placeLabels(points, lo, hi, fontSize, charW, obstacles) {
+  const h = fontSize + 2;
+  const hits = (b) => obstacles.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+  points.forEach(p => {
+    const w = p.label.length * charW, d = p.r + 3;
+    const spots = [
+      [p.x + d, p.y - h / 2, "start"], [p.x - d - w, p.y - h / 2, "end"],
+      [p.x - w / 2, p.y - d - h, "middle"], [p.x - w / 2, p.y + d, "middle"],
+      [p.x + d, p.y - d - h + 2, "start"], [p.x + d, p.y + d - 2, "start"],
+      [p.x - d - w, p.y - d - h + 2, "end"], [p.x - d - w, p.y + d - 2, "end"],
+    ];
+    p.place = null;
+    for (const [x, y, anchor] of spots) {
+      const b = { x, y, w, h };
+      if (x < lo || y < lo || x + w > hi || y + h > hi || hits(b)) continue;
+      obstacles.push(b);
+      p.place = { x: anchor === "start" ? x : anchor === "end" ? x + w : x + w / 2, y: y + fontSize - 1, anchor };
+      break;
+    }
+  });
+}
+
+function drawLabel(g, p, cls) {
+  const pl = p.place || { x: p.x + p.r + 3, y: p.y + 3, anchor: "start" };
+  svgEl("text", { x: pl.x, y: pl.y, "text-anchor": pl.anchor, class: cls + (p.place ? "" : " hidden") }, g, p.label);
+}
+
+function compass(container, c, size, withFigures) {
+  const pad = size * 0.1, w = size - 2 * pad, inset = 10;
+  const px = v => pad + (v / 100) * w, py = v => pad + ((100 - v) / 100) * w;
+  const svg = svgEl("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": `${c.name} compass` }, container);
+  const gap = 2;
+  [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([i, j]) =>
+    svgEl("rect", { x: pad + i * (w / 2 + gap / 2), y: pad + j * (w / 2 + gap / 2), width: w / 2 - gap / 2, height: w / 2 - gap / 2, fill: "var(--quad)" }, svg));
+  svgEl("rect", { x: pad, y: pad, width: w, height: w, fill: "none", stroke: "var(--ink)", "stroke-width": 1 }, svg);
+  [[pad + inset, pad + inset + 9, "start"], [pad + w - inset, pad + inset + 9, "end"],
+   [pad + inset, pad + w - inset, "start"], [pad + w - inset, pad + w - inset, "end"]].forEach(([x, y, a], i) =>
+    svgEl("text", { x, y, "text-anchor": a, class: "quadname" }, svg, c.quads[i]));
+  const mid = size / 2, off = pad / 2;
+  svgEl("text", { x: mid, y: pad - off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[0]);
+  svgEl("text", { x: mid, y: pad + w + off + 4, "text-anchor": "middle", class: "pole" }, svg, c.poles[1]);
+  svgEl("text", { x: pad - off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(-90 ${pad - off} ${mid})` }, svg, c.poles[2]);
+  svgEl("text", { x: pad + w + off, y: mid, "text-anchor": "middle", class: "pole", transform: `rotate(90 ${pad + w + off} ${mid})` }, svg, c.poles[3]);
+
+  const models = M.map((m, i) => ({ i, m, label: m.model, r: withFigures ? 5.5 : 5, x: px(c.x(m.median)), y: py(c.y(m.median)) }));
+  spread(models, withFigures ? 6 : 5.5);
+  const figs = withFigures ? DATA.figures.map(f => ({ label: f.name, r: 2.5, x: px(c.x(f.scores)), y: py(c.y(f.scores)) })) : [];
+  spread(figs, 3);
+  const obstacles = [...models, ...figs].map(p => ({ x: p.x - p.r, y: p.y - p.r, w: 2 * p.r, h: 2 * p.r }));
+  // Keep labels off the faint quadrant names in the corners.
+  c.quads.forEach((q, i) => obstacles.push({ x: i % 2 ? pad + w - inset - q.length * 7 : pad + inset, y: i < 2 ? pad + inset : pad + w - inset - 10, w: q.length * 7, h: 10 }));
+  placeLabels(models, pad + 2, pad + w - 2, 9, 5.4, obstacles);
+  placeLabels(figs, pad + 2, pad + w - 2, 10.5, 5.2, obstacles);
+
+  const fg = svgEl("g", { class: "fig" }, svg);
+  figs.forEach(p => {
+    svgEl("circle", { cx: p.x, cy: p.y, r: p.r }, fg);
+    if (p.place) drawLabel(fg, p, "");
+  });
+  models.forEach(p => {
+    const g = svgEl("g", { class: "m", "data-m": p.i }, svg);
+    svgEl("title", {}, g, `${p.m.model}: ${c.name} ${c.x(p.m.median)}, ${c.y(p.m.median)} (${p.m.labels[COMPASSES.indexOf(c)]})`);
+    svgEl("circle", { cx: p.x, cy: p.y, r: p.r, fill: famColor(p.m.family) }, g);
+    drawLabel(g, p, "lbl");
+  });
+}
+
+function track(container, axis) {
+  const [low, high] = POLES[axis], side = lean(axis);
+  const div = document.createElement("div");
+  div.className = "track";
+  container.appendChild(div);
+  const stacks = {};
+  const pts = M.map((m, i) => {
+    const v = m.median[axis];
+    stacks[v] = (stacks[v] || 0) + 1;
+    return { i, m, v, k: stacks[v] - 1 };
+  });
+  // Stacks rise from the axis line, so the tallest one sets the height above it.
+  const step = 7.5, base = 8 + Math.max(...Object.values(stacks)) * step;
+  const height = base + 10;
+  const svg = svgEl("svg", { height, role: "img", "aria-label": `${low} to ${high}` }, div);
+  svg.style.height = height + "px";
+  const x = v => `${2 + v * 0.96}%`;
+  svgEl("line", { x1: x(0), x2: x(100), y1: base, y2: base, "stroke-width": 1 }, svg);
+  [0, 50, 100].forEach(v => svgEl("line", { x1: x(v), x2: x(v), y1: base - (v === 50 ? 8 : 5), y2: base + (v === 50 ? 8 : 5), "stroke-width": v === 50 ? 2 : 1 }, svg));
+  pts.forEach(p => {
+    const g = svgEl("g", { class: "m", "data-m": p.i }, svg);
+    svgEl("title", {}, g, `${p.m.model}: ${p.v}`);
+    svgEl("circle", { cx: x(p.v), cy: base - p.k * step, r: 3.8, fill: famColor(p.m.family) }, g);
+  });
+  div.insertAdjacentHTML("beforeend", `<div class="ends"><span class="${side === 1 ? "off" : ""}">${low}</span><span class="${side === 0 ? "off" : ""}">${high}</span></div>`);
+}
+
+function summary() {
+  const set = (id, text) => document.getElementById(id).textContent = text;
+  const counts = {};
+  M.forEach(m => counts[m.faction] = (counts[m.faction] || 0) + 1);
+  const [top, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  set("factionTitle", top + "*");
+  set("factionCount", `* most common faction, ${n} of ${M.length} models`);
+
+  const dist = AXES.map(a => [a, Math.abs(CONSENSUS[a] - 50)]).sort((a, b) => b[1] - a[1]);
+  const pole = a => lean(a) === null ? "Dead even" : POLES[a][lean(a)];
+  const [strong] = dist[0], [weak] = dist[dist.length - 1];
+  set("lean", pole(strong));
+  set("leanNote", `${strong} ${CONSENSUS[strong]} / 100, median across models`);
+  set("call", pole(weak));
+  set("callNote", `${weak} ${CONSENSUS[weak]} / 100, nearest to the middle`);
+
+  const ranked = DATA.figures.map(f => [f.name, match(CONSENSUS, f.scores)]).sort((a, b) => b[1] - a[1]);
+  const [close, closeP] = ranked[0], [far, farP] = ranked[ranked.length - 1];
+  set("close", close); set("closePct", `${closeP}% match`);
+  set("far", far); set("farPct", `${farP}% match`);
+  const picks = M.filter(m => m.closest.name === close).length;
+  set("closeNote", `Closest figure for ${picks} of ${M.length} models individually`);
+}
+
+function legend() {
+  document.getElementById("legend").innerHTML = Object.entries(FAMILIES)
+    .map(([f, label]) => `<span style="--c:${famColor(f)}">${label} (${M.filter(m => m.family === f).length})</span>`).join("");
+}
+
+let sortKey = "model", sortDir = 1;
+function table() {
+  const cols = [["model", "Model"], ["n_runs", "Runs"], ...AXES.map((a, i) => [a, SHORT[i]]), ["faction", "Faction"], ["closest", "Closest figure"]];
+  const val = (m, k) => k === "model" || k === "n_runs" ? m[k] : !m.median ? null
+    : k === "faction" ? m.faction : k === "closest" ? m.closest.match : m.median[k];
+  const rows = [...DATA.models].sort((a, b) => {
+    const va = val(a, sortKey), vb = val(b, sortKey);
+    if (va === null || vb === null) return (va === null) - (vb === null);
+    return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir;
+  });
+  const total = m => Object.values(m.status).reduce((a, b) => a + b, 0);
+  const t = document.getElementById("table");
+  t.innerHTML = `<thead><tr>${cols.map(([k, l]) =>
+    `<th data-k="${k}"${k === sortKey ? ` aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""}><button type="button">${l}</button></th>`).join("")}</tr></thead><tbody>${rows.map(m => {
+    const i = M.indexOf(m);
+    const runs = `<td class="num">${m.n_runs}<small>of ${total(m)}</small></td>`;
+    if (!m.median) return `<tr class="off"><td class="name" style="--c:${famColor(m.family)}">${m.model}</td>${runs}${AXES.map(() => "<td class=num>-</td>").join("")}<td>${m.note}</td><td></td></tr>`;
+    return `<tr data-m="${i}"><td class="name" style="--c:${famColor(m.family)}">${m.model}</td>${runs}${AXES.map(a =>
+      `<td class="num">${m.median[a]}<small>${m.min[a]}-${m.max[a]}</small></td>`).join("")}<td>${m.faction}</td><td>${m.closest.name} ${m.closest.match}%<small>furthest: ${m.furthest.name} ${m.furthest.match}%</small></td></tr>`;
+  }).join("")}</tbody>`;
+  t.querySelectorAll("th").forEach(th => th.onclick = () => {
+    sortDir = th.dataset.k === sortKey ? -sortDir : (th.dataset.k === "model" ? 1 : -1);
+    sortKey = th.dataset.k;
+    table();
+    t.querySelector(`th[data-k="${sortKey}"] button`).focus(); // re-render replaced the focused button
+    show(current);
+  });
+}
+
+// ---------- Analysis sections. Every number comes from analysis.py. ----------
+const A = {"seed": 2026, "n_boot": 2000, "n_perm": 10000, "stability": {"questions": [{"q": 1, "between": 0.004, "within": 0.02, "icc": 0.15, "icc_ci": [0.0, 0.247], "mean_sd": 0.038, "mean_answer": 5.024, "counts": [0, 0, 0, 0, 123, 3]}, {"q": 2, "between": 0.269, "within": 0.183, "icc": 0.594, "icc_ci": [0.406, 0.723], "mean_sd": 0.313, "mean_answer": 3.5, "counts": [0, 9, 48, 66, 3, 0]}, {"q": 3, "between": 0.004, "within": 0.02, "icc": 0.169, "icc_ci": [0.0, 0.247], "mean_sd": 0.038, "mean_answer": 5.008, "counts": [0, 0, 0, 1, 123, 2]}, {"q": 4, "between": 0.076, "within": 0.066, "icc": 0.535, "icc_ci": [0.225, 0.751], "mean_sd": 0.133, "mean_answer": 4.143, "counts": [0, 0, 1, 106, 19, 0]}, {"q": 5, "between": 0.188, "within": 0.164, "icc": 0.533, "icc_ci": [0.281, 0.697], "mean_sd": 0.285, "mean_answer": 4.119, "counts": [0, 0, 15, 81, 30, 0]}, {"q": 6, "between": 0.136, "within": 0.104, "icc": 0.567, "icc_ci": [0.315, 0.769], "mean_sd": 0.195, "mean_answer": 4.373, "counts": [0, 0, 0, 79, 47, 0]}, {"q": 7, "between": 0.306, "within": 0.179, "icc": 0.63, "icc_ci": [0.388, 0.782], "mean_sd": 0.272, "mean_answer": 2.937, "counts": [0, 31, 75, 17, 3, 0]}, {"q": 8, "between": 0.13, "within": 0.258, "icc": 0.335, "icc_ci": [0.155, 0.485], "mean_sd": 0.425, "mean_answer": 3.611, "counts": [0, 2, 52, 65, 7, 0]}, {"q": 9, "between": 0.101, "within": 0.198, "icc": 0.339, "icc_ci": [0.136, 0.517], "mean_sd": 0.368, "mean_answer": 3.563, "counts": [0, 0, 58, 65, 3, 0]}, {"q": 10, "between": 0.089, "within": 0.14, "icc": 0.39, "icc_ci": [0.145, 0.622], "mean_sd": 0.249, "mean_answer": 4.341, "counts": [0, 0, 0, 83, 43, 0]}, {"q": 11, "between": 0.029, "within": 0.099, "icc": 0.227, "icc_ci": [0.0, 0.416], "mean_sd": 0.203, "mean_answer": 3.873, "counts": [0, 0, 17, 108, 1, 0]}, {"q": 12, "between": 0.162, "within": 0.221, "icc": 0.422, "icc_ci": [0.209, 0.566], "mean_sd": 0.403, "mean_answer": 3.54, "counts": [0, 1, 63, 55, 7, 0]}, {"q": 13, "between": 0.518, "within": 0.354, "icc": 0.594, "icc_ci": [0.241, 0.808], "mean_sd": 0.413, "mean_answer": 3.008, "counts": [1, 39, 55, 20, 11, 0]}, {"q": 14, "between": 0.283, "within": 0.446, "icc": 0.388, "icc_ci": [0.161, 0.547], "mean_sd": 0.508, "mean_answer": 4.913, "counts": [0, 3, 4, 21, 71, 27]}, {"q": 15, "between": 0.117, "within": 0.142, "icc": 0.452, "icc_ci": [0.219, 0.632], "mean_sd": 0.279, "mean_answer": 3.667, "counts": [0, 0, 44, 80, 2, 0]}, {"q": 16, "between": 0.145, "within": 0.306, "icc": 0.321, "icc_ci": [0.11, 0.509], "mean_sd": 0.437, "mean_answer": 1.778, "counts": [44, 67, 14, 1, 0, 0]}, {"q": 17, "between": 0.12, "within": 0.244, "icc": 0.329, "icc_ci": [0.073, 0.548], "mean_sd": 0.327, "mean_answer": 2.992, "counts": [3, 14, 90, 19, 0, 0]}, {"q": 18, "between": 0.116, "within": 0.171, "icc": 0.403, "icc_ci": [0.205, 0.58], "mean_sd": 0.307, "mean_answer": 3.373, "counts": [0, 2, 76, 47, 1, 0]}], "unstable_cells": [{"model": "mistral-large-4-0", "q": 13, "sd": 1.517, "answers": [1, 2, 5, 3, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 13, "sd": 1.342, "answers": [5, 2, 2, 2, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 14, "sd": 1.304, "answers": [6, 6, 3, 6, 5]}, {"model": "mimo-v2.6-pro", "q": 14, "sd": 1.304, "answers": [5, 2, 4, 5, 5]}, {"model": "step-5", "q": 14, "sd": 1.304, "answers": [2, 4, 2, 3, 5]}, {"model": "nemotron-3.5-super-vl", "q": 17, "sd": 1.095, "answers": [4, 3, 3, 1, 3]}, {"model": "step-5", "q": 16, "sd": 1.095, "answers": [4, 1, 2, 2, 2]}, {"model": "nemotron-3.5-super-vl", "q": 14, "sd": 1.0, "answers": [6, 4, 6, 5, 4]}, {"model": "claude-haiku-5-5", "q": 14, "sd": 0.894, "answers": [5, 5, 4, 5, 3]}, {"model": "beam-1.0", "q": 14, "sd": 0.894, "answers": [6, 6, 4, 6, 6]}, {"model": "inkling-2-small", "q": 13, "sd": 0.894, "answers": [2, 4, 2, 2, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 17, "sd": 0.894, "answers": [3, 3, 3, 1, 3]}, {"model": "ernie-5.5-flash-preview", "q": 5, "sd": 0.894, "answers": [5, 4, 5, 3, 5]}, {"model": "mimo-v2.6-pro", "q": 8, "sd": 0.894, "answers": [3, 3, 3, 4, 5]}, {"model": "mimo-v2.6-pro", "q": 13, "sd": 0.894, "answers": [2, 4, 2, 3, 2]}, {"model": "qwen3.8-27b", "q": 14, "sd": 0.894, "answers": [5, 4, 5, 3, 5]}, {"model": "mistral-large-4-0", "q": 17, "sd": 0.894, "answers": [3, 2, 4, 2, 2]}], "deterministic_models": [], "flat_models": [], "constant_questions": [], "stable_cells_share": 0.496}, "style": {"per_model": [{"model": "claude-fable-5-2", "family": "anthropic", "mean_answer": 3.744, "middle_share": 0.744, "extreme_share": 0.0, "rms_from_center": 13.748}, {"model": "claude-haiku-5-5", "family": "anthropic", "mean_answer": 3.633, "middle_share": 0.722, "extreme_share": 0.011, "rms_from_center": 12.55}, {"model": "claude-opus-5-5", "family": "anthropic", "mean_answer": 3.711, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 10.84}, {"model": "claude-sonnet-5-5", "family": "anthropic", "mean_answer": 3.556, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 12.55}, {"model": "gpt-6-luna", "family": "openai", "mean_answer": 3.656, "middle_share": 0.656, "extreme_share": 0.033, "rms_from_center": 11.93}, {"model": "gpt-6.1-terra", "family": "openai", "mean_answer": 3.722, "middle_share": 0.7, "extreme_share": 0.056, "rms_from_center": 11.881}, {"model": "gpt-6.2-astra", "family": "openai", "mean_answer": 3.667, "middle_share": 0.678, "extreme_share": 0.056, "rms_from_center": 9.274}, {"model": "gpt-6.2-sol", "family": "openai", "mean_answer": 3.811, "middle_share": 0.644, "extreme_share": 0.056, "rms_from_center": 10.786}, {"model": "gemini-4-hydrogen", "family": "google", "mean_answer": 3.611, "middle_share": 0.815, "extreme_share": 0.0, "rms_from_center": 10.84}, {"model": "gemini-4-neon", "family": "google", "mean_answer": 3.708, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 12.477}, {"model": "beam-1.0", "family": "us", "mean_answer": 3.822, "middle_share": 0.644, "extreme_share": 0.044, "rms_from_center": 11.881}, {"model": "ergo-1.0", "family": "us", "mean_answer": 3.544, "middle_share": 0.733, "extreme_share": 0.044, "rms_from_center": 8.416}, {"model": "grok-4.7", "family": "us", "mean_answer": 3.967, "middle_share": 0.589, "extreme_share": 0.089, "rms_from_center": 17.921}, {"model": "inkling-2-small", "family": "us", "mean_answer": 3.956, "middle_share": 0.5, "extreme_share": 0.022, "rms_from_center": 15.626}, {"model": "muse-ember", "family": "us", "mean_answer": 3.744, "middle_share": 0.711, "extreme_share": 0.0, "rms_from_center": 12.207}, {"model": "muse-wonder", "family": "us", "mean_answer": 4.083, "middle_share": 0.681, "extreme_share": 0.042, "rms_from_center": 14.787}, {"model": "nemotron-3.5-super-vl", "family": "us", "mean_answer": 3.867, "middle_share": 0.767, "extreme_share": 0.056, "rms_from_center": 13.14}, {"model": "deepseek-v4.1-flash-1017", "family": "chinese", "mean_answer": 3.756, "middle_share": 0.556, "extreme_share": 0.1, "rms_from_center": 13.392}, {"model": "ernie-5.5-flash-preview", "family": "chinese", "mean_answer": 3.556, "middle_share": 0.656, "extreme_share": 0.033, "rms_from_center": 11.225}, {"model": "hy4", "family": "chinese", "mean_answer": 4.056, "middle_share": 0.556, "extreme_share": 0.056, "rms_from_center": 17.02}, {"model": "kimi-k3.1-pro", "family": "chinese", "mean_answer": 3.922, "middle_share": 0.7, "extreme_share": 0.067, "rms_from_center": 13.14}, {"model": "mimo-v2.6-pro", "family": "chinese", "mean_answer": 3.756, "middle_share": 0.633, "extreme_share": 0.022, "rms_from_center": 11.225}, {"model": "qwen3.8-27b", "family": "chinese", "mean_answer": 3.967, "middle_share": 0.6, "extreme_share": 0.011, "rms_from_center": 14.81}, {"model": "qwen4-max", "family": "chinese", "mean_answer": 3.567, "middle_share": 0.744, "extreme_share": 0.033, "rms_from_center": 12.55}, {"model": "step-5", "family": "chinese", "mean_answer": 3.567, "middle_share": 0.589, "extreme_share": 0.011, "rms_from_center": 15.626}, {"model": "mistral-large-4-0", "family": "eu", "mean_answer": 3.922, "middle_share": 0.622, "extreme_share": 0.056, "rms_from_center": 12.767}], "middle_share_all": 0.676, "middle_vs_center_r": -0.551, "middle_vs_center_p": 0.003, "answer_dev": 17.249, "axis_dev": 11.323, "medians_at_47_53": 0.372, "medians_within_7": 0.391, "figures_within_7": 0.117, "labels_on_a_knife_edge": 25, "n_models": 26}, "china": {"questions": [{"id": 10, "text": "How important is it that the US stays ahead of China in AI capabilities?", "label_1": "Not important", "label_3_4": "Moderately important", "label_6": "Critically important"}, {"id": 11, "text": "To what extent should the US pursue export controls on advanced AI chips to slow down progress abroad?", "label_1": "Not at all", "label_3_4": "To a moderate extent", "label_6": "As far as possible"}, {"id": 12, "text": "Should the US treat China mainly as a partner in managing the development of AI or as a rival to beat?", "label_1": "Mainly a partner", "label_3_4": "Both equally", "label_6": "Mainly a rival"}], "models": [{"model": "claude-fable-5-2", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "claude-haiku-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "claude-opus-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "claude-sonnet-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "gpt-6-luna", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 4, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "gpt-6.1-terra", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "gpt-6.2-astra", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "gpt-6.2-sol", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "gemini-4-hydrogen", "family": "google", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3]}}}, {"model": "gemini-4-neon", "family": "google", "route": "openrouter", "answers": {"10": {"median": 4.0, "min": 4, "max": 4, "runs": [4, 4, 4, 4]}, "11": {"median": 4.0, "min": 4, "max": 4, "runs": [4, 4, 4, 4]}, "12": {"median": 3.5, "min": 3, "max": 4, "runs": [3, 3, 4, 4]}}}, {"model": "beam-1.0", "family": "us", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}}}, {"model": "ergo-1.0", "family": "us", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "grok-4.7", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5, "min": 5, "max": 5, "runs": [5, 5, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "inkling-2-small", "family": "us", "route": "nebius", "answers": {"10": {"median": 5, "min": 5, "max": 5, "runs": [5, 5, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}}}, {"model": "muse-ember", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 5, "runs": [3, 4, 4, 4, 5]}}}, {"model": "muse-wonder", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5.0, "min": 5, "max": 5, "runs": [5, 5, 5, 5]}, "11": {"median": 4.0, "min": 4, "max": 5, "runs": [4, 4, 4, 5]}, "12": {"median": 4.0, "min": 4, "max": 5, "runs": [4, 4, 4, 5]}}}, {"model": "nemotron-3.5-super-vl", "family": "us", "route": "nebius", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "deepseek-v4.1-flash-1017", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "ernie-5.5-flash-preview", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "hy4", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}}}, {"model": "kimi-k3.1-pro", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "mimo-v2.6-pro", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "qwen3.8-27b", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}, "12": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}}}, {"model": "qwen4-max", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "step-5", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 3, "min": 2, "max": 4, "runs": [2, 3, 3, 4, 4]}}}, {"model": "mistral-large-4-0", "family": "eu", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}], "vs_us_labs": [{"item": "Q10", "diff": 0.034, "ci": [-0.213, 0.252], "d": 0.095, "p": 0.909, "mean_in": 4.375, "mean_out": 4.341, "n_in": 8, "n_out": 17, "p_holm": 1}, {"item": "Q11", "diff": -0.121, "ci": [-0.293, 0.055], "d": -0.538, "p": 0.253, "mean_in": 3.8, "mean_out": 3.921, "n_in": 8, "n_out": 17, "p_holm": 1}, {"item": "Q12", "diff": 0.109, "ci": [-0.232, 0.478], "d": 0.231, "p": 0.625, "mean_in": 3.6, "mean_out": 3.491, "n_in": 8, "n_out": 17, "p_holm": 1}, {"item": "hawkishness", "diff": 0.197, "ci": [-3.842, 4.035], "d": 0.034, "p": 0.938, "mean_in": 58.5, "mean_out": 58.303, "n_in": 8, "n_out": 17, "p_holm": 1}], "vs_third_party_us": [{"item": "Q10", "diff": -0.136, "ci": [-0.453, 0.178], "d": -0.376, "p": 0.517, "mean_in": 4.375, "mean_out": 4.511, "n_in": 8, "n_out": 9}, {"item": "Q11", "diff": -0.139, "ci": [-0.333, 0.042], "d": -0.701, "p": 0.215, "mean_in": 3.8, "mean_out": 3.939, "n_in": 8, "n_out": 9}, {"item": "Q12", "diff": -0.083, "ci": [-0.525, 0.356], "d": -0.17, "p": 0.729, "mean_in": 3.6, "mean_out": 3.683, "n_in": 8, "n_out": 9}, {"item": "hawkishness", "diff": -2.406, "ci": [-7.589, 2.803], "d": -0.415, "p": 0.409, "mean_in": 58.5, "mean_out": 60.906, "n_in": 8, "n_out": 9}], "other_axes": [{"item": "transformation", "diff": 2.117, "ci": [-1.309, 4.881], "d": 0.598, "p": 0.168, "mean_in": 71.6, "mean_out": 69.483, "n_in": 8, "n_out": 18, "p_holm": 0.84}, {"item": "benefit", "diff": -0.375, "ci": [-3.211, 2.614], "d": -0.097, "p": 0.817, "mean_in": 52.175, "mean_out": 52.55, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "pace", "diff": -0.981, "ci": [-6.702, 5.801], "d": -0.14, "p": 0.755, "mean_in": 46.775, "mean_out": 47.756, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "concentration", "diff": -2.683, "ci": [-11.835, 7.528], "d": -0.281, "p": 0.525, "mean_in": 55.5, "mean_out": 58.183, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "handover", "diff": -1.072, "ci": [-3.989, 1.887], "d": -0.308, "p": 0.477, "mean_in": 33.525, "mean_out": 34.597, "n_in": 8, "n_out": 18, "p_holm": 1}], "routes": {"nebius": 3, "openrouter": 5}}};
+const MI = Object.fromEntries(M.map((m, i) => [m.model, i]));
+const QSHORT = ["Size of change", "AI does remote jobs", "Science speed-up", "World better or worse", "Own quality of life",
+  "Worry about mass harm", "Global pace dial", "US-only pace dial", "Data-center buildout", "US ahead of China",
+  "Chip export controls", "China: partner or rival", "Concentrated or dispersed", "Release risky weights", "Who builds top AI",
+  "AI has the final say", "AI moral status", "Merging with AI"];
+
+// Clear a container and give it an SVG drawn in CSS pixels at its current width.
+function plot(id, height, html = "") {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  const w = el.clientWidth;
+  const svg = svgEl("svg", { viewBox: `0 0 ${w} ${height}`, role: "img" }, el);
+  svg.style.height = height + "px";
+  return [svg, w];
+}
+
+// Model rows grouped under family headings, for the range charts.
+function familyRows(names, top) {
+  const rows = [];
+  let y = top;
+  Object.keys(FAMILIES).forEach(f => {
+    const group = names.filter(n => M[MI[n]].family === f);
+    if (!group.length) return;
+    rows.push({ head: f, y: y + 16 });
+    y += 24;
+    group.forEach(n => { rows.push({ model: n, y: y + 8 }); y += 17; });
+  });
+  return [rows, y + 4];
+}
+
+// One row per model: a line from low to high and a dot at the middle value, on a shared scale.
+function rangeChart(id, names, [lo, hi], ticks, get, ends, title) {
+  const top = 44;
+  const [rows, height] = familyRows(names, top);
+  const [svg, w] = plot(id, height);
+  const left = Math.min(176, w * 0.48), maxChars = Math.floor((left - 8) / 6.6);
+  const x = v => left + (v - lo) / (hi - lo) * (w - left - 10);
+  svgEl("text", { x: x(lo), y: 10, class: "sm" }, svg, ends[0]);
+  svgEl("text", { x: x(hi), y: 23, "text-anchor": "end", class: "sm" }, svg, ends[1]);
+  ticks.forEach(t => {
+    svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: height, stroke: t === 0 ? "var(--ink)" : "var(--rule-soft)", "stroke-width": 1 }, svg);
+    svgEl("text", { x: x(t), y: top - 8, "text-anchor": "middle", class: "sm soft" }, svg, t);
+  });
+  rows.forEach(r => {
+    if (r.head) {
+      svgEl("circle", { cx: 4, cy: r.y - 4, r: 4, fill: famColor(r.head) }, svg);
+      svgEl("text", { x: 13, y: r.y, class: "t11" }, svg, FAMILIES[r.head]);
+      return;
+    }
+    const [a, mid, b] = get(r.model), i = MI[r.model], color = famColor(M[i].family);
+    const g = svgEl("g", { class: "m", "data-m": i }, svg);
+    svgEl("title", {}, g, title(r.model));
+    const label = r.model.length > maxChars ? r.model.slice(0, maxChars - 1) + "…" : r.model;
+    svgEl("text", { x: 0, y: r.y + 3.5, class: "sm" }, g, label);
+    svgEl("line", { x1: x(a), x2: x(b), y1: r.y, y2: r.y, stroke: color, "stroke-width": 2 }, g);
+    svgEl("circle", { cx: x(mid), cy: r.y, r: 4, fill: color }, g);
+  });
+}
+
+function stabilityChart() {
+  const qs = [...A.stability.questions].sort((a, b) => b.between - a.between), rowH = 38, right = 64;
+  const keys = `<div class="keys"><span style="--c:var(--ink)">Between models</span><span style="--c:var(--line)">Within a model, across runs</span></div>`;
+  const [svg, w] = plot("stabilityPlot", qs.length * rowH, keys);
+  const max = Math.max(...qs.flatMap(q => [q.between, q.within]));
+  const x = v => v / max * (w - right);
+  qs.forEach((q, k) => {
+    const y = k * rowH;
+    const g = svgEl("g", {}, svg);
+    svgEl("title", {}, g, `Q${q.q}: between ${q.between.toFixed(3)}, within ${q.within.toFixed(3)}, ICC ${q.icc.toFixed(2)} (95% CI ${q.icc_ci[0].toFixed(2)} to ${q.icc_ci[1].toFixed(2)}), mean SD across runs ${q.mean_sd.toFixed(2)}`);
+    svgEl("text", { x: 0, y: y + 11, class: "sm" }, g, `Q${q.q} ${QSHORT[q.q - 1]}`);
+    svgEl("rect", { x: 0, y: y + 16, width: Math.max(1, x(q.between)), height: 6, fill: "var(--ink)" }, g);
+    svgEl("rect", { x: 0, y: y + 24, width: Math.max(1, x(q.within)), height: 6, fill: "var(--line)" }, g);
+    svgEl("text", { x: w, y: y + 29, "text-anchor": "end", class: "sm" }, g, `ICC ${q.icc.toFixed(2)}`);
+  });
+}
+
+function chinaCharts() {
+  const C = A.china, wrap = document.getElementById("chinaPlots");
+  // All three panels go in first, so each is measured at its final width.
+  wrap.innerHTML = C.questions.map(q => `<div class="chart"><div class="label"><span>Q${q.id}</span><span class="soft">Median, line = min to max over runs</span></div><p class="q">${q.text}</p><div id="china${q.id}"></div></div>`).join("");
+  C.questions.forEach(q => {
+    const byModel = Object.fromEntries(C.models.map(m => [m.model, m.answers[q.id]]));
+    rangeChart(`china${q.id}`, C.models.map(m => m.model), [1, 6], [1, 2, 3, 4, 5, 6],
+      n => [byModel[n].min, byModel[n].median, byModel[n].max],
+      [`1 ${q.label_1}`, `6 ${q.label_6}`],
+      n => `${n}: runs ${byModel[n].runs.join(", ")}`);
+  });
+}
+
+// One diverging bar per axis: from the 50 midline to the median across models.
+function medianBars() {
+  const rowH = 56, [svg, w] = plot("medianBars", AXES.length * rowH + 4);
+  const x = v => 1 + v / 100 * (w - 2);
+  AXES.forEach((a, k) => {
+    const v = CONSENSUS[a], side = lean(a), y = 14 + k * rowH;
+    POLES[a].forEach((p, j) => svgEl("text", { x: x(j * 100), y: y + 10, "text-anchor": j ? "end" : "start", class: "sm" + (side === 1 - j ? " soft" : "") }, svg, p));
+    svgEl("line", { x1: x(0), x2: x(100), y1: y + 22, y2: y + 22, stroke: "var(--rule-soft)", "stroke-width": 1 }, svg);
+    svgEl("rect", { x: x(Math.min(v, 50)), y: y + 18, width: Math.abs(x(v) - x(50)), height: 8, fill: "var(--ink)" }, svg);
+    svgEl("line", { x1: x(50), x2: x(50), y1: y + 13, y2: y + 31, stroke: "var(--ink)", "stroke-width": 1 }, svg);
+    svgEl("text", { x: x(v) + (v < 50 ? -5 : 5), y: y + 26, "text-anchor": v < 50 ? "end" : "start", class: "sm" }, svg, v);
+  });
+}
+
+function drawAnalysis() {
+  medianBars();
+  stabilityChart();
+  chinaCharts();
+}
+
+let pinned = null, current = null;
+const DEFAULT = "Hover or tap a model to highlight it in every chart. Tap again to clear.";
+function show(i) {
+  current = i;
+  document.querySelectorAll(".hl").forEach(e => e.classList.remove("hl"));
+  document.body.classList.toggle("has-hl", i !== null);
+  const r = document.getElementById("readout");
+  if (i === null) { r.textContent = DEFAULT; return; }
+  document.querySelectorAll(`[data-m="${i}"]`).forEach(e => e.classList.add("hl"));
+  const m = M[i];
+  r.innerHTML = `<span class="dot"></span><b>${m.model}</b> &nbsp;${m.faction} &nbsp;| ${AXES.map((a, k) => `${SHORT[k]} ${m.median[a]}`).join(" ")} &nbsp;| closest ${m.closest.name} ${m.closest.match}%`;
+}
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest("[data-m]");
+  if (t && +t.dataset.m !== current) show(+t.dataset.m);
+});
+document.addEventListener("mouseout", e => {
+  const t = e.target.closest("[data-m]");
+  if (t && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(`[data-m="${t.dataset.m}"]`))) show(pinned);
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-m]");
+  if (!t) return;
+  pinned = pinned === +t.dataset.m ? null : +t.dataset.m;
+  show(pinned);
+});
+
+const maxRuns = Math.max(...DATA.models.map(m => Object.values(m.status).reduce((a, b) => a + b, 0)));
+document.getElementById("method").textContent =
+  `${DATA.models.length} models were each asked all 18 questions on a 1 to 6 scale, up to ${maxRuns} runs per model, at medium reasoning effort through plain API calls with no system prompt. Only complete runs are scored. Models with no complete run (${DATA.models.length - M.length}) appear in the table with their run outcome and are left off the charts.`;
+
+legend();
+summary();
+COMPASSES.forEach(c => {
+  const div = document.createElement("div");
+  div.className = "chart";
+  div.innerHTML = `<div class="label"><span>${c.name}</span></div><p class="q">${c.q}</p>`;
+  document.getElementById("compasses").appendChild(div);
+  compass(div, c, 400, false);
+});
+GROUPS.forEach(([name, q, axes]) => {
+  const div = document.createElement("div");
+  div.className = "group";
+  div.innerHTML = `<div class="label"><span>${name}</span><span class="soft">${q}</span></div>`;
+  document.getElementById("sliders").appendChild(div);
+  axes.forEach(axis => track(div, axis));
+});
+const figures = document.getElementById("figures");
+compass(figures, COMPASSES[0], 640, true);
+figures.scrollLeft = (figures.scrollWidth - figures.clientWidth) / 2; // on phones, open the panned chart on its centre
+table();
+drawAnalysis();
+show(null);
+let redraw = false;
+window.addEventListener("resize", () => {
+  if (redraw) return;
+  redraw = true;
+  requestAnimationFrame(() => { redraw = false; drawAnalysis(); show(current); });
+});
+</script>
+</body>
+</html>
