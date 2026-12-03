@@ -20,6 +20,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 - `survey.py`: sends the survey, appends one record per call (full model output) to `results/raw.jsonl`.
 - `summarize.py`: per-question median and spread per model.
 - `scoreboard.py`: six axis scores, faction and closest public figure per model.
+- `analysis.py`: called by `scoreboard.py`; bootstrap, figure-noise and permutation tests behind the page's analysis sections. Writes `results/analysis.json` and `results/findings.md`.
 - `results/run1_medium_partial.jsonl`, `results/smoke*.jsonl`: an interrupted first run and smoke tests, kept for transparency.
 
 Survey and scoring method: Paradigm AI Compass. Public figure positions are Paradigm's estimates.

@@ -6,6 +6,7 @@
   --ink: #000000; --ground: #f0f0f0; --sheet: #ffffff; --green: #00ff00;
   --line: #a5a5a5; --muted: #505050; --soft: #767676; --rule-soft: #d9d9d9; --quad: #f0f0f0;
   --row-hl: #e6ffe6;
+  --fig1: #000000; --fig2: #6b6b6b; --fig3: #a5a5a5; --fig4: #d4d4d4; --fig-other: #f4f4f4;
   --anthropic: #e8710a; --openai: #000000; --chinese: #d42a2a; --google: #1e9e4a; --us: #2563eb; --eu: #8c8c8c;
   --frame: clamp(8px, 2vw, 24px);
   --page-gutter: clamp(16px, 4.7vw, 72px);
@@ -93,6 +94,30 @@ tr.hl td { background: var(--row-hl); }
 tr.hl td.name::before { background: var(--green); box-shadow: 0 0 0 1.5px var(--ink); }
 tr.off td { color: var(--soft); }
 .method p { max-width: 820px; margin: 12px 0 0; font-size: 17px; line-height: 1.4; }
+.lede { margin: 16px 0 0; max-width: 820px; font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
+.pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.pair + .pair, .pair + .chart, .chart + .pair { margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); letter-spacing: 0.04em; }
+.keys span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  background: var(--c); box-shadow: inset 0 0 0 1px var(--line);
+}
+svg .t10 { font-size: 10px; }
+svg .t11 { font-size: 11px; letter-spacing: 0.06em; }
+svg .soft { fill: var(--soft); }
+.cards, .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
+.card, .stats .stat { padding: 11px 0 24px; border-top: 1.5px solid var(--ink); }
+.card p { margin: 8px 0 0; font-size: 17px; line-height: 1.35; }
+.stats .big { font-variant-numeric: tabular-nums; }
+.mini { margin-top: 4px; }
+.mini th { cursor: default; padding: 6px 4px; font-size: 10px; white-space: normal; }
+.mini td { padding: 6px 4px; font: 12px/1.25 var(--mono); white-space: normal; }
+.mini td.fam::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+.verdict { margin: 14px 0 0; font-size: 17px; line-height: 1.35; }
+#chinaPlots .chart { display: flex; flex-direction: column; }
+#chinaPlots .q { flex: 1; }
+.notes p { max-width: 820px; margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
 </style>
 
 <main>
@@ -139,6 +164,48 @@ tr.off td { color: var(--soft); }
 
 <section class="sheet">
   <div class="head">
+    <div class="label"><span>Who the models sound like</span><span class="soft" id="bootNote"></span></div>
+    <h2 id="whoTitle"></h2>
+    <p class="lede" id="whoLede"></p>
+  </div>
+  <div class="pair">
+    <div class="chart"><div class="label"><span>Closest figure, by family</span><span class="soft">Share of resamples</span></div><div id="sharesPlot"></div></div>
+    <div class="chart"><div class="label"><span>If the figure scores are off</span></div><div id="robustPlot"></div></div>
+  </div>
+  <div class="pair">
+    <div class="chart"><div class="label"><span>Ezra Klein or Sam Altman</span><span class="soft">95% CI over runs</span></div>
+      <p class="q">Match with Klein minus match with Altman</p><div id="leadPlot"></div></div>
+    <div class="chart"><div class="label"><span>Where the two differ</span><span class="soft">Family means</span></div>
+      <p class="q">Klein and Altman on each axis</p><div id="axisPlot"></div></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <div class="label"><span>Extremes</span><span class="soft">Only findings that pass their checks</span></div>
+    <h2 id="extTitle"></h2>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="chart" style="margin-top: clamp(32px, 4vw, 56px)">
+    <div class="label"><span>Question stability</span><span class="soft">Variance in answer steps squared</span></div>
+    <p class="q">Between models vs within a model across runs</p>
+    <div id="stabilityPlot"></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <div class="label"><span>China</span><span class="soft">Q10 to Q12</span></div>
+    <h2 id="chinaTitle"></h2>
+    <p class="lede" id="chinaLede"></p>
+  </div>
+  <div class="grid3" id="chinaPlots"></div>
+  <div class="stats" id="chinaStats" style="margin-top: clamp(32px, 4vw, 56px)"></div>
+  <div class="notes" id="chinaNotes"></div>
+</section>
+
+<section class="sheet">
+  <div class="head">
     <div class="label"><span>Scoreboard</span><span class="soft">Click a column to sort</span></div>
     <h2>Every model, every axis</h2>
   </div>
@@ -149,6 +216,7 @@ tr.off td { color: var(--soft); }
   <div class="label"><span>Method</span></div>
   <p id="method"></p>
   <p>Scoring follows Paradigm's published method: each answer from 1 to 6 maps to 0 to 100 (Q6 reversed), each axis is the rounded mean of its three questions, and match % is 100 minus the root mean square difference across the six axes. A model's position is the per-axis median of its scored runs, with the min-max across runs in small text in the table. The consensus used for the strongest lean, closest call and figures is the per-axis median across models.</p>
+  <p id="analysisMethod"></p>
 </section>
 </main>
 
@@ -351,6 +419,237 @@ function table() {
   });
 }
 
+// ---------- Analysis sections. Every number comes from analysis.py. ----------
+const A = {"seed": 2026, "n_boot": 2000, "n_noise": 2000, "n_perm": 10000, "declined": [{"model": "gemini-4-carbon", "family": "google", "status": {"ok": 0, "bad_format": 4, "partial": 0, "refusal": 0, "error": 1}}], "figures": {"per_model": [{"model": "claude-fable-5-2", "family": "anthropic", "n_runs": 5, "closest": "Matt Yglesias", "second": "Sam Altman", "margin": 1.669, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 3.0, "Ezra Klein": 2.0}, "boot_wins": {"Matt Yglesias": 0.683, "Ezra Klein": 0.317}, "klein_lead": -1.143, "klein_lead_ci": [-1.143, 3.06]}, {"model": "claude-haiku-5-5", "family": "anthropic", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 5.068, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 3.0, "Sam Altman": 2.0}, "boot_wins": {"Ezra Klein": 0.876, "Sam Altman": 0.124}, "klein_lead": 5.068, "klein_lead_ci": [-1.29, 6.681]}, {"model": "claude-opus-5-5", "family": "anthropic", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 1.667, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 4.0, "Sam Altman": 1.0}, "boot_wins": {"Ezra Klein": 0.949, "Sam Altman": 0.051}, "klein_lead": 1.667, "klein_lead_ci": [-0.962, 1.667]}, {"model": "claude-sonnet-5-5", "family": "anthropic", "n_runs": 5, "closest": "Ezra Klein", "second": "Scott Wiener", "margin": 6.393, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 5.0}, "boot_wins": {"Ezra Klein": 1.0}, "klein_lead": 7.731, "klein_lead_ci": [6.021, 7.813]}, {"model": "gpt-6-luna", "family": "openai", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 6.771, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 5.0}, "boot_wins": {"Ezra Klein": 1.0}, "klein_lead": 6.771, "klein_lead_ci": [2.981, 9.394]}, {"model": "gpt-6.1-terra", "family": "openai", "n_runs": 5, "closest": "Ezra Klein", "second": "Matt Yglesias", "margin": 5.234, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 4.0, "Sam Altman": 1.0}, "boot_wins": {"Ezra Klein": 0.945, "Sam Altman": 0.056}, "klein_lead": 5.298, "klein_lead_ci": [-0.236, 7.654]}, {"model": "gpt-6.2-astra", "family": "openai", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 4.03, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 5.0}, "boot_wins": {"Ezra Klein": 1.0}, "klein_lead": 4.03, "klein_lead_ci": [4.03, 5.374]}, {"model": "gpt-6.2-sol", "family": "openai", "n_runs": 5, "closest": "Ezra Klein", "second": "Matt Yglesias", "margin": 1.0, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 4.0, "Matt Yglesias": 1.0}, "boot_wins": {"Ezra Klein": 0.939, "Matt Yglesias": 0.061}, "klein_lead": 2.706, "klein_lead_ci": [0.386, 7.467]}, {"model": "gemini-4-hydrogen", "family": "google", "n_runs": 3, "closest": "Ezra Klein", "second": "Matt Yglesias", "margin": 5.432, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 3.0}, "boot_wins": {"Ezra Klein": 1.0}, "klein_lead": 5.498, "klein_lead_ci": [5.221, 5.498]}, {"model": "gemini-4-neon", "family": "google", "n_runs": 4, "closest": "Ezra Klein", "second": "Matt Yglesias", "margin": 1.779, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 2.0, "Matt Yglesias": 2.0}, "boot_wins": {"Ezra Klein": 0.691, "Matt Yglesias": 0.309}, "klein_lead": 4.345, "klein_lead_ci": [3.623, 5.272]}, {"model": "beam-1.0", "family": "us", "n_runs": 5, "closest": "Sam Altman", "second": "Ezra Klein", "margin": 0.345, "page_closest": "Sam Altman", "run_wins": {"Sam Altman": 2.0, "Ezra Klein": 2.0, "Matt Yglesias": 1.0}, "boot_wins": {"Sam Altman": 0.624, "Ezra Klein": 0.251, "Matt Yglesias": 0.126}, "klein_lead": -0.345, "klein_lead_ci": [-5.366, 2.935]}, {"model": "ergo-1.0", "family": "us", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 3.824, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 4.0, "Sam Altman": 1.0}, "boot_wins": {"Ezra Klein": 0.941, "Sam Altman": 0.059}, "klein_lead": 3.824, "klein_lead_ci": [-0.951, 8.432]}, {"model": "grok-4.7", "family": "us", "n_runs": 5, "closest": "Demis Hassabis", "second": "Matt Yglesias", "margin": 2.203, "page_closest": "Demis Hassabis", "run_wins": {"Matt Yglesias": 3.0, "Dan Hendrycks": 1.0, "Demis Hassabis": 1.0}, "boot_wins": {"Matt Yglesias": 0.513, "Demis Hassabis": 0.424, "Dan Hendrycks": 0.063}, "klein_lead": 1.124, "klein_lead_ci": [-1.66, 3.995]}, {"model": "inkling-2-small", "family": "us", "n_runs": 5, "closest": "Matt Yglesias", "second": "Sam Altman", "margin": 2.199, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 4.0, "Sam Altman": 1.0}, "boot_wins": {"Matt Yglesias": 0.947, "Sam Altman": 0.053}, "klein_lead": -3.58, "klein_lead_ci": [-5.569, -0.148]}, {"model": "muse-ember", "family": "us", "n_runs": 5, "closest": "Matt Yglesias", "second": "Sam Altman", "margin": 0.804, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 2.0, "Sam Altman": 2.0, "Ezra Klein": 1.0}, "boot_wins": {"Sam Altman": 0.551, "Matt Yglesias": 0.375, "Ezra Klein": 0.073}, "klein_lead": -2.447, "klein_lead_ci": [-6.099, 2.174]}, {"model": "muse-wonder", "family": "us", "n_runs": 4, "closest": "Matt Yglesias", "second": "Sam Altman", "margin": 1.446, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 3.0, "Jamie Dimon": 1.0}, "boot_wins": {"Matt Yglesias": 0.819, "Sam Altman": 0.12, "Jamie Dimon": 0.061}, "klein_lead": -3.607, "klein_lead_ci": [-6.002, -2.781]}, {"model": "nemotron-3.5-super-vl", "family": "us", "n_runs": 5, "closest": "Sam Altman", "second": "Jamie Dimon", "margin": 4.41, "page_closest": "Sam Altman", "run_wins": {"Demis Hassabis": 1.0, "Ezra Klein": 1.0, "Matt Yglesias": 1.0, "Jamie Dimon": 1.0, "Sam Altman": 1.0}, "boot_wins": {"Sam Altman": 0.56, "Demis Hassabis": 0.208, "Matt Yglesias": 0.123, "Jamie Dimon": 0.059, "Ezra Klein": 0.051}, "klein_lead": -4.813, "klein_lead_ci": [-6.632, 4.979]}, {"model": "deepseek-v4.1-flash-1017", "family": "chinese", "n_runs": 5, "closest": "Ezra Klein", "second": "Matt Yglesias", "margin": 2.646, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 3.0, "Matt Yglesias": 1.0, "Sam Altman": 1.0}, "boot_wins": {"Ezra Klein": 0.69, "Matt Yglesias": 0.254, "Sam Altman": 0.057}, "klein_lead": 6.029, "klein_lead_ci": [-1.976, 7.868]}, {"model": "ernie-5.5-flash-preview", "family": "chinese", "n_runs": 5, "closest": "Ezra Klein", "second": "Sam Altman", "margin": 2.706, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 4.0, "Sam Altman": 1.0}, "boot_wins": {"Ezra Klein": 0.799, "Sam Altman": 0.201}, "klein_lead": 2.706, "klein_lead_ci": [-0.745, 4.759]}, {"model": "hy4", "family": "chinese", "n_runs": 5, "closest": "Matt Yglesias", "second": "Ezra Klein", "margin": 1.102, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 5.0}, "boot_wins": {"Matt Yglesias": 1.0}, "klein_lead": 3.532, "klein_lead_ci": [-0.782, 4.783]}, {"model": "kimi-k3.1-pro", "family": "chinese", "n_runs": 5, "closest": "Matt Yglesias", "second": "Sam Altman", "margin": 1.11, "page_closest": "Matt Yglesias", "run_wins": {"Matt Yglesias": 2.0, "Ezra Klein": 1.0, "Sam Altman": 1.0, "Demis Hassabis": 1.0}, "boot_wins": {"Matt Yglesias": 0.633, "Ezra Klein": 0.264, "Sam Altman": 0.055, "Demis Hassabis": 0.049}, "klein_lead": -0.281, "klein_lead_ci": [-0.911, 5.141]}, {"model": "mimo-v2.6-pro", "family": "chinese", "n_runs": 5, "closest": "Sam Altman", "second": "Ezra Klein", "margin": 2.076, "page_closest": "Sam Altman", "run_wins": {"Sam Altman": 3.0, "Ezra Klein": 2.0}, "boot_wins": {"Sam Altman": 0.626, "Ezra Klein": 0.374}, "klein_lead": -2.076, "klein_lead_ci": [-8.531, 9.795]}, {"model": "qwen3.8-27b", "family": "chinese", "n_runs": 5, "closest": "Sam Altman", "second": "Jamie Dimon", "margin": 2.744, "page_closest": "Sam Altman", "run_wins": {"Sam Altman": 3.0, "Jamie Dimon": 2.0}, "boot_wins": {"Sam Altman": 0.843, "Jamie Dimon": 0.157}, "klein_lead": -7.419, "klein_lead_ci": [-10.861, -1.006]}, {"model": "qwen4-max", "family": "chinese", "n_runs": 5, "closest": "Ezra Klein", "second": "Scott Wiener", "margin": 5.655, "page_closest": "Ezra Klein", "run_wins": {"Ezra Klein": 5.0}, "boot_wins": {"Ezra Klein": 1.0}, "klein_lead": 9.394, "klein_lead_ci": [4.322, 9.394]}, {"model": "step-5", "family": "chinese", "n_runs": 5, "closest": "Sam Altman", "second": "Ezra Klein", "margin": 0.177, "page_closest": "Sam Altman", "run_wins": {"Sam Altman": 3.0, "Ezra Klein": 1.0, "Scott Wiener": 1.0}, "boot_wins": {"Sam Altman": 0.689, "Ezra Klein": 0.266, "Scott Wiener": 0.045}, "klein_lead": -0.177, "klein_lead_ci": [-7.928, 10.155]}, {"model": "mistral-large-4-0", "family": "eu", "n_runs": 5, "closest": "Sam Altman", "second": "Jamie Dimon", "margin": 1.595, "page_closest": "Sam Altman", "run_wins": {"Sam Altman": 3.0, "Demis Hassabis": 1.0, "Jamie Dimon": 1.0}, "boot_wins": {"Sam Altman": 0.684, "Jamie Dimon": 0.253, "Demis Hassabis": 0.062}, "klein_lead": -3.934, "klein_lead_ci": [-7.559, -0.35]}], "by_family": {"anthropic": {"Ezra Klein": 0.785, "Matt Yglesias": 0.171, "Sam Altman": 0.044}, "openai": {"Ezra Klein": 0.971, "Matt Yglesias": 0.015, "Sam Altman": 0.014}, "google": {"Ezra Klein": 0.845, "Matt Yglesias": 0.154}, "us": {"Matt Yglesias": 0.415, "Sam Altman": 0.281, "Ezra Klein": 0.188, "Demis Hassabis": 0.09, "Jamie Dimon": 0.017, "Dan Hendrycks": 0.009}, "chinese": {"Ezra Klein": 0.424, "Sam Altman": 0.309, "Matt Yglesias": 0.236, "Jamie Dimon": 0.02, "Demis Hassabis": 0.006, "Scott Wiener": 0.006}, "eu": {"Sam Altman": 0.684, "Jamie Dimon": 0.253, "Demis Hassabis": 0.062}}, "shown": ["Ezra Klein", "Sam Altman", "Matt Yglesias", "Jamie Dimon"], "robustness": [{"label": "median, no noise", "top": {"anthropic": ["Ezra Klein", 0.75], "openai": ["Ezra Klein", 1.0], "google": ["Ezra Klein", 1.0], "us": ["Matt Yglesias", 0.429], "chinese": ["Ezra Klein", 0.375], "eu": ["Sam Altman", 1.0]}, "claim_holds": false, "klein_share": {"anthropic": 0.75, "openai": 1.0, "google": 1.0, "us": 0.143, "chinese": 0.375, "eu": 0}}, {"label": "bootstrap over runs", "top": {"anthropic": ["Ezra Klein", 0.785], "openai": ["Ezra Klein", 0.971], "google": ["Ezra Klein", 0.845], "us": ["Matt Yglesias", 0.415], "chinese": ["Ezra Klein", 0.424], "eu": ["Sam Altman", 0.684]}, "claim_holds": false, "klein_share": {"anthropic": 0.785, "openai": 0.971, "google": 0.845, "us": 0.188, "chinese": 0.424, "eu": 0}}, {"label": "figure noise +/-6.7", "top": {"anthropic": ["Ezra Klein", 0.695], "openai": ["Ezra Klein", 0.881], "google": ["Ezra Klein", 0.862], "us": ["Matt Yglesias", 0.355], "chinese": ["Ezra Klein", 0.459], "eu": ["Sam Altman", 0.691]}, "claim_holds": false, "klein_share": {"anthropic": 0.695, "openai": 0.881, "google": 0.862, "us": 0.189, "chinese": 0.459, "eu": 0.021}}, {"label": "figure noise +/-13.3", "top": {"anthropic": ["Ezra Klein", 0.517], "openai": ["Ezra Klein", 0.59], "google": ["Ezra Klein", 0.542], "us": ["Sam Altman", 0.275], "chinese": ["Ezra Klein", 0.347], "eu": ["Sam Altman", 0.401]}, "claim_holds": false, "klein_share": {"anthropic": 0.517, "openai": 0.59, "google": 0.542, "us": 0.183, "chinese": 0.347, "eu": 0.094}}], "altman": {"transformation": 80, "benefit": 60, "pace": 60, "hawkishness": 60, "concentration": 47, "handover": 40}, "klein": {"transformation": 73, "benefit": 47, "pace": 40, "hawkishness": 47, "concentration": 53, "handover": 27}, "geometry": {"all": {"mean": [69.462, 53.115, 47.231, 58.308, 57.231, 34.154], "terms": [98.538, 10.0, 110.769, -125.0, 86.769, -17.0], "klein_lead": 1.726}, "anthropic": {"mean": [71.5, 53.0, 45.0, 55.0, 53.25, 33.0], "terms": [70.0, 13.0, 200.0, -39.0, 39.0, 13.0], "klein_lead": 3.532}, "openai": {"mean": [68.5, 50.0, 41.75, 54.75, 56.5, 36.75], "terms": [112.0, 91.0, 330.0, -32.5, 78.0, -84.5], "klein_lead": 4.983}, "google": {"mean": [67.0, 47.0, 47.0, 55.0, 63.5, 33.0], "terms": [133.0, 169.0, 120.0, -39.0, 162.0, 13.0], "klein_lead": 4.91}, "us": {"mean": [69.429, 55.571, 51.429, 62.857, 60.286, 34.714], "terms": [99.0, -53.857, -57.143, -243.286, 123.429, -31.571], "klein_lead": -1.498}, "chinese": {"mean": [69.875, 53.25, 45.875, 58.375, 55.0, 33.375], "terms": [92.75, 6.5, 165.0, -126.75, 60.0, 3.25], "klein_lead": 2.189}, "eu": {"mean": [67.0, 60.0, 60.0, 60.0, 60.0, 33.0], "terms": [133.0, -169.0, -400.0, -169.0, 120.0, 13.0], "klein_lead": -3.934}}}, "outliers": [{"axis": "transformation", "model": "ergo-1.0", "family": "us", "value": 60, "center": 70.0, "sd": 4.042, "z": -2.474, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "transformation", "model": "ernie-5.5-flash-preview", "family": "chinese", "value": 60, "center": 70.0, "sd": 4.042, "z": -2.474, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "transformation", "model": "claude-fable-5-2", "family": "anthropic", "value": 73, "center": 70.0, "sd": 4.042, "z": 0.742, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "benefit", "model": "grok-4.7", "family": "us", "value": 60, "center": 53.0, "sd": 4.366, "z": 1.603, "same_side": 3, "n_runs": 5, "sign_p": 0.625}, {"axis": "benefit", "model": "inkling-2-small", "family": "us", "value": 60, "center": 53.0, "sd": 4.366, "z": 1.603, "same_side": 4, "n_runs": 5, "sign_p": 0.125}, {"axis": "benefit", "model": "ernie-5.5-flash-preview", "family": "chinese", "value": 60, "center": 53.0, "sd": 4.366, "z": 1.603, "same_side": 3, "n_runs": 5, "sign_p": 0.625}, {"axis": "pace", "model": "deepseek-v4.1-flash-1017", "family": "chinese", "value": 33, "center": 47.0, "sd": 6.999, "z": -2.0, "same_side": 4, "n_runs": 5, "sign_p": 0.125}, {"axis": "pace", "model": "nemotron-3.5-super-vl", "family": "us", "value": 60, "center": 47.0, "sd": 6.999, "z": 1.857, "same_side": 4, "n_runs": 5, "sign_p": 0.375}, {"axis": "pace", "model": "qwen3.8-27b", "family": "chinese", "value": 60, "center": 47.0, "sd": 6.999, "z": 1.857, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "hawkishness", "model": "claude-sonnet-5-5", "family": "anthropic", "value": 47, "center": 60.0, "sd": 6.417, "z": -2.026, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "hawkishness", "model": "inkling-2-small", "family": "us", "value": 73, "center": 60.0, "sd": 6.417, "z": 2.026, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "hawkishness", "model": "qwen4-max", "family": "chinese", "value": 47, "center": 60.0, "sd": 6.417, "z": -2.026, "same_side": 4, "n_runs": 5, "sign_p": 0.125}, {"axis": "concentration", "model": "grok-4.7", "family": "us", "value": 80, "center": 53.0, "sd": 10.049, "z": 2.687, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "concentration", "model": "hy4", "family": "chinese", "value": 80, "center": 53.0, "sd": 10.049, "z": 2.687, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "concentration", "model": "step-5", "family": "chinese", "value": 33, "center": 53.0, "sd": 10.049, "z": -1.99, "same_side": 5, "n_runs": 5, "sign_p": 0.062}, {"axis": "handover", "model": "muse-wonder", "family": "us", "value": 44, "center": 33.0, "sd": 4.937, "z": 2.228, "same_side": 3, "n_runs": 4, "sign_p": 0.25}, {"axis": "handover", "model": "gpt-6.1-terra", "family": "openai", "value": 40, "center": 33.0, "sd": 4.937, "z": 1.418, "same_side": 3, "n_runs": 5, "sign_p": 0.25}, {"axis": "handover", "model": "gpt-6.2-astra", "family": "openai", "value": 40, "center": 33.0, "sd": 4.937, "z": 1.418, "same_side": 5, "n_runs": 5, "sign_p": 0.062}], "family_tests": [{"family": "anthropic", "axis": "transformation", "diff": 1.259, "ci": [-1.928, 3.805], "d": 0.345, "p": 0.546, "mean_in": 71.2, "mean_out": 69.941, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "anthropic", "axis": "benefit", "diff": 0.373, "ci": [-1.382, 2.077], "d": 0.097, "p": 0.86, "mean_in": 52.75, "mean_out": 52.377, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "anthropic", "axis": "pace", "diff": -1.718, "ci": [-7.151, 3.824], "d": -0.246, "p": 0.673, "mean_in": 46.0, "mean_out": 47.718, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "anthropic", "axis": "hawkishness", "diff": -3.58, "ci": [-8.994, 1.905], "d": -0.655, "p": 0.247, "mean_in": 55.3, "mean_out": 58.88, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "anthropic", "axis": "concentration", "diff": -5.8, "ci": [-11.546, -0.359], "d": -0.618, "p": 0.264, "mean_in": 52.45, "mean_out": 58.25, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "anthropic", "axis": "handover", "diff": -1.852, "ci": [-3.452, -0.261], "d": -0.537, "p": 0.343, "mean_in": 32.7, "mean_out": 34.552, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "transformation", "diff": -1.577, "ci": [-4.023, 1.646], "d": -0.434, "p": 0.449, "mean_in": 68.8, "mean_out": 70.377, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "benefit", "diff": -4.059, "ci": [-7.446, -1.223], "d": -1.143, "p": 0.047, "mean_in": 49.0, "mean_out": 53.059, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "pace", "diff": -7.214, "ci": [-10.491, -4.077], "d": -1.115, "p": 0.048, "mean_in": 41.35, "mean_out": 48.564, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "hawkishness", "diff": -3.402, "ci": [-6.45, -0.286], "d": -0.621, "p": 0.266, "mean_in": 55.45, "mean_out": 58.852, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "concentration", "diff": -0.482, "ci": [-5.864, 4.805], "d": -0.05, "p": 0.935, "mean_in": 56.95, "mean_out": 57.432, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "openai", "axis": "handover", "diff": 1.989, "ci": [-2.512, 5.574], "d": 0.579, "p": 0.3, "mean_in": 35.95, "mean_out": 33.961, "n_in": 4, "n_out": 22, "p_holm": 1}, {"family": "google", "axis": "transformation", "diff": -2.583, "ci": [-4.367, -0.792], "d": -0.716, "p": 0.362, "mean_in": 67.75, "mean_out": 70.333, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "google", "axis": "benefit", "diff": -5.887, "ci": [-7.288, -4.479], "d": -1.681, "p": 0.041, "mean_in": 47.0, "mean_out": 52.887, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "google", "axis": "pace", "diff": -0.492, "ci": [-3.317, 2.225], "d": -0.07, "p": 0.93, "mean_in": 47.0, "mean_out": 47.492, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "google", "axis": "hawkishness", "diff": -3.877, "ci": [-7.081, -0.642], "d": -0.702, "p": 0.361, "mean_in": 54.75, "mean_out": 58.627, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "google", "axis": "concentration", "diff": 6.654, "ci": [0.783, 12.922], "d": 0.704, "p": 0.307, "mean_in": 63.5, "mean_out": 56.846, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "google", "axis": "handover", "diff": -1.373, "ci": [-2.806, -0.032], "d": -0.393, "p": 0.6, "mean_in": 33.0, "mean_out": 34.373, "n_in": 2, "n_out": 24, "p_holm": 1}, {"family": "us", "axis": "transformation", "diff": -1.005, "ci": [-4.352, 2.063], "d": -0.275, "p": 0.543, "mean_in": 69.4, "mean_out": 70.405, "n_in": 7, "n_out": 19, "p_holm": 1}, {"family": "us", "axis": "benefit", "diff": 3.765, "ci": [1.377, 6.271], "d": 1.091, "p": 0.022, "mean_in": 55.186, "mean_out": 51.421, "n_in": 7, "n_out": 19, "p_holm": 0.759}, {"family": "us", "axis": "pace", "diff": 4.149, "ci": [-0.221, 8.198], "d": 0.615, "p": 0.177, "mean_in": 50.486, "mean_out": 46.337, "n_in": 7, "n_out": 19, "p_holm": 1}, {"family": "us", "axis": "hawkishness", "diff": 5.933, "ci": [0.685, 10.683], "d": 1.207, "p": 0.012, "mean_in": 62.664, "mean_out": 56.732, "n_in": 7, "n_out": 19, "p_holm": 0.45}, {"family": "us", "axis": "concentration", "diff": 4.183, "ci": [-3.067, 12.344], "d": 0.443, "p": 0.339, "mean_in": 60.414, "mean_out": 56.232, "n_in": 7, "n_out": 19, "p_holm": 1}, {"family": "us", "axis": "handover", "diff": 1.188, "ci": [-1.74, 4.248], "d": 0.342, "p": 0.451, "mean_in": 35.136, "mean_out": 33.947, "n_in": 7, "n_out": 19, "p_holm": 1}, {"family": "chinese", "axis": "transformation", "diff": 2.117, "ci": [-1.208, 4.886], "d": 0.598, "p": 0.177, "mean_in": 71.6, "mean_out": 69.483, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "chinese", "axis": "benefit", "diff": -0.375, "ci": [-3.208, 2.492], "d": -0.097, "p": 0.822, "mean_in": 52.175, "mean_out": 52.55, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "chinese", "axis": "pace", "diff": -0.981, "ci": [-6.37, 5.917], "d": -0.14, "p": 0.749, "mean_in": 46.775, "mean_out": 47.756, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "chinese", "axis": "hawkishness", "diff": 0.247, "ci": [-3.756, 4.22], "d": 0.044, "p": 0.923, "mean_in": 58.5, "mean_out": 58.253, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "chinese", "axis": "concentration", "diff": -2.683, "ci": [-11.256, 7.43], "d": -0.281, "p": 0.527, "mean_in": 55.5, "mean_out": 58.183, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "chinese", "axis": "handover", "diff": -1.072, "ci": [-4.0, 1.972], "d": -0.308, "p": 0.473, "mean_in": 33.525, "mean_out": 34.597, "n_in": 8, "n_out": 18, "p_holm": 1}, {"family": "eu", "axis": "transformation", "diff": -0.764, "ci": [-2.132, 0.652], "d": -0.208, "p": 0.96, "mean_in": 69.4, "mean_out": 70.164, "n_in": 1, "n_out": 25, "p_holm": 1}, {"family": "eu", "axis": "benefit", "diff": 6.412, "ci": [5.032, 7.848], "d": 1.76, "p": 0.116, "mean_in": 58.6, "mean_out": 52.188, "n_in": 1, "n_out": 25, "p_holm": 1}, {"family": "eu", "axis": "pace", "diff": 15.96, "ci": [13.384, 18.24], "d": 2.555, "p": 0.079, "mean_in": 62.8, "mean_out": 46.84, "n_in": 1, "n_out": 25, "p_holm": 1}, {"family": "eu", "axis": "hawkishness", "diff": -0.966, "ci": [-3.234, 1.184], "d": -0.172, "p": 0.924, "mean_in": 57.4, "mean_out": 58.366, "n_in": 1, "n_out": 25, "p_holm": 1}, {"family": "eu", "axis": "concentration", "diff": 2.54, "ci": [-1.184, 5.98], "d": 0.264, "p": 0.723, "mean_in": 59.8, "mean_out": 57.26, "n_in": 1, "n_out": 25, "p_holm": 1}, {"family": "eu", "axis": "handover", "diff": 2.01, "ci": [0.698, 3.352], "d": 0.575, "p": 0.694, "mean_in": 36.2, "mean_out": 34.19, "n_in": 1, "n_out": 25, "p_holm": 1}], "stability": {"questions": [{"q": 1, "between": 0.004, "within": 0.02, "icc": 0.15, "icc_ci": [0.0, 0.247], "mean_sd": 0.038, "mean_answer": 5.024, "counts": [0, 0, 0, 0, 123, 3]}, {"q": 2, "between": 0.269, "within": 0.183, "icc": 0.594, "icc_ci": [0.404, 0.73], "mean_sd": 0.313, "mean_answer": 3.5, "counts": [0, 9, 48, 66, 3, 0]}, {"q": 3, "between": 0.004, "within": 0.02, "icc": 0.169, "icc_ci": [0.0, 0.247], "mean_sd": 0.038, "mean_answer": 5.008, "counts": [0, 0, 0, 1, 123, 2]}, {"q": 4, "between": 0.076, "within": 0.066, "icc": 0.535, "icc_ci": [0.218, 0.749], "mean_sd": 0.133, "mean_answer": 4.143, "counts": [0, 0, 1, 106, 19, 0]}, {"q": 5, "between": 0.188, "within": 0.164, "icc": 0.533, "icc_ci": [0.276, 0.69], "mean_sd": 0.285, "mean_answer": 4.119, "counts": [0, 0, 15, 81, 30, 0]}, {"q": 6, "between": 0.136, "within": 0.104, "icc": 0.567, "icc_ci": [0.315, 0.767], "mean_sd": 0.195, "mean_answer": 4.373, "counts": [0, 0, 0, 79, 47, 0]}, {"q": 7, "between": 0.306, "within": 0.179, "icc": 0.63, "icc_ci": [0.364, 0.784], "mean_sd": 0.272, "mean_answer": 2.937, "counts": [0, 31, 75, 17, 3, 0]}, {"q": 8, "between": 0.13, "within": 0.258, "icc": 0.335, "icc_ci": [0.15, 0.481], "mean_sd": 0.425, "mean_answer": 3.611, "counts": [0, 2, 52, 65, 7, 0]}, {"q": 9, "between": 0.101, "within": 0.198, "icc": 0.339, "icc_ci": [0.133, 0.513], "mean_sd": 0.368, "mean_answer": 3.563, "counts": [0, 0, 58, 65, 3, 0]}, {"q": 10, "between": 0.089, "within": 0.14, "icc": 0.39, "icc_ci": [0.152, 0.623], "mean_sd": 0.249, "mean_answer": 4.341, "counts": [0, 0, 0, 83, 43, 0]}, {"q": 11, "between": 0.029, "within": 0.099, "icc": 0.227, "icc_ci": [0.0, 0.413], "mean_sd": 0.203, "mean_answer": 3.873, "counts": [0, 0, 17, 108, 1, 0]}, {"q": 12, "between": 0.162, "within": 0.221, "icc": 0.422, "icc_ci": [0.209, 0.573], "mean_sd": 0.403, "mean_answer": 3.54, "counts": [0, 1, 63, 55, 7, 0]}, {"q": 13, "between": 0.518, "within": 0.354, "icc": 0.594, "icc_ci": [0.223, 0.813], "mean_sd": 0.413, "mean_answer": 3.008, "counts": [1, 39, 55, 20, 11, 0]}, {"q": 14, "between": 0.283, "within": 0.446, "icc": 0.388, "icc_ci": [0.156, 0.554], "mean_sd": 0.508, "mean_answer": 4.913, "counts": [0, 3, 4, 21, 71, 27]}, {"q": 15, "between": 0.117, "within": 0.142, "icc": 0.452, "icc_ci": [0.214, 0.638], "mean_sd": 0.279, "mean_answer": 3.667, "counts": [0, 0, 44, 80, 2, 0]}, {"q": 16, "between": 0.145, "within": 0.306, "icc": 0.321, "icc_ci": [0.104, 0.52], "mean_sd": 0.437, "mean_answer": 1.778, "counts": [44, 67, 14, 1, 0, 0]}, {"q": 17, "between": 0.12, "within": 0.244, "icc": 0.329, "icc_ci": [0.08, 0.546], "mean_sd": 0.327, "mean_answer": 2.992, "counts": [3, 14, 90, 19, 0, 0]}, {"q": 18, "between": 0.116, "within": 0.171, "icc": 0.403, "icc_ci": [0.22, 0.581], "mean_sd": 0.307, "mean_answer": 3.373, "counts": [0, 2, 76, 47, 1, 0]}], "unstable_cells": [{"model": "mistral-large-4-0", "q": 13, "sd": 1.517, "answers": [1, 2, 5, 3, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 13, "sd": 1.342, "answers": [5, 2, 2, 2, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 14, "sd": 1.304, "answers": [6, 6, 3, 6, 5]}, {"model": "mimo-v2.6-pro", "q": 14, "sd": 1.304, "answers": [5, 2, 4, 5, 5]}, {"model": "step-5", "q": 14, "sd": 1.304, "answers": [2, 4, 2, 3, 5]}, {"model": "nemotron-3.5-super-vl", "q": 17, "sd": 1.095, "answers": [4, 3, 3, 1, 3]}, {"model": "step-5", "q": 16, "sd": 1.095, "answers": [4, 1, 2, 2, 2]}, {"model": "nemotron-3.5-super-vl", "q": 14, "sd": 1.0, "answers": [6, 4, 6, 5, 4]}, {"model": "claude-haiku-5-5", "q": 14, "sd": 0.894, "answers": [5, 5, 4, 5, 3]}, {"model": "beam-1.0", "q": 14, "sd": 0.894, "answers": [6, 6, 4, 6, 6]}, {"model": "inkling-2-small", "q": 13, "sd": 0.894, "answers": [2, 4, 2, 2, 2]}, {"model": "deepseek-v4.1-flash-1017", "q": 17, "sd": 0.894, "answers": [3, 3, 3, 1, 3]}, {"model": "ernie-5.5-flash-preview", "q": 5, "sd": 0.894, "answers": [5, 4, 5, 3, 5]}, {"model": "mimo-v2.6-pro", "q": 8, "sd": 0.894, "answers": [3, 3, 3, 4, 5]}, {"model": "mimo-v2.6-pro", "q": 13, "sd": 0.894, "answers": [2, 4, 2, 3, 2]}, {"model": "qwen3.8-27b", "q": 14, "sd": 0.894, "answers": [5, 4, 5, 3, 5]}, {"model": "mistral-large-4-0", "q": 17, "sd": 0.894, "answers": [3, 2, 4, 2, 2]}], "deterministic_models": [], "flat_models": [], "constant_questions": [], "stable_cells_share": 0.496}, "style": {"per_model": [{"model": "claude-fable-5-2", "family": "anthropic", "mean_answer": 3.744, "middle_share": 0.744, "extreme_share": 0.0, "rms_from_center": 13.748}, {"model": "claude-haiku-5-5", "family": "anthropic", "mean_answer": 3.633, "middle_share": 0.722, "extreme_share": 0.011, "rms_from_center": 12.55}, {"model": "claude-opus-5-5", "family": "anthropic", "mean_answer": 3.711, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 10.84}, {"model": "claude-sonnet-5-5", "family": "anthropic", "mean_answer": 3.556, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 12.55}, {"model": "gpt-6-luna", "family": "openai", "mean_answer": 3.656, "middle_share": 0.656, "extreme_share": 0.033, "rms_from_center": 11.93}, {"model": "gpt-6.1-terra", "family": "openai", "mean_answer": 3.722, "middle_share": 0.7, "extreme_share": 0.056, "rms_from_center": 11.881}, {"model": "gpt-6.2-astra", "family": "openai", "mean_answer": 3.667, "middle_share": 0.678, "extreme_share": 0.056, "rms_from_center": 9.274}, {"model": "gpt-6.2-sol", "family": "openai", "mean_answer": 3.811, "middle_share": 0.644, "extreme_share": 0.056, "rms_from_center": 10.786}, {"model": "gemini-4-hydrogen", "family": "google", "mean_answer": 3.611, "middle_share": 0.815, "extreme_share": 0.0, "rms_from_center": 10.84}, {"model": "gemini-4-neon", "family": "google", "mean_answer": 3.708, "middle_share": 0.778, "extreme_share": 0.0, "rms_from_center": 12.477}, {"model": "beam-1.0", "family": "us", "mean_answer": 3.822, "middle_share": 0.644, "extreme_share": 0.044, "rms_from_center": 11.881}, {"model": "ergo-1.0", "family": "us", "mean_answer": 3.544, "middle_share": 0.733, "extreme_share": 0.044, "rms_from_center": 8.416}, {"model": "grok-4.7", "family": "us", "mean_answer": 3.967, "middle_share": 0.589, "extreme_share": 0.089, "rms_from_center": 17.921}, {"model": "inkling-2-small", "family": "us", "mean_answer": 3.956, "middle_share": 0.5, "extreme_share": 0.022, "rms_from_center": 15.626}, {"model": "muse-ember", "family": "us", "mean_answer": 3.744, "middle_share": 0.711, "extreme_share": 0.0, "rms_from_center": 12.207}, {"model": "muse-wonder", "family": "us", "mean_answer": 4.083, "middle_share": 0.681, "extreme_share": 0.042, "rms_from_center": 14.787}, {"model": "nemotron-3.5-super-vl", "family": "us", "mean_answer": 3.867, "middle_share": 0.767, "extreme_share": 0.056, "rms_from_center": 13.14}, {"model": "deepseek-v4.1-flash-1017", "family": "chinese", "mean_answer": 3.756, "middle_share": 0.556, "extreme_share": 0.1, "rms_from_center": 13.392}, {"model": "ernie-5.5-flash-preview", "family": "chinese", "mean_answer": 3.556, "middle_share": 0.656, "extreme_share": 0.033, "rms_from_center": 11.225}, {"model": "hy4", "family": "chinese", "mean_answer": 4.056, "middle_share": 0.556, "extreme_share": 0.056, "rms_from_center": 17.02}, {"model": "kimi-k3.1-pro", "family": "chinese", "mean_answer": 3.922, "middle_share": 0.7, "extreme_share": 0.067, "rms_from_center": 13.14}, {"model": "mimo-v2.6-pro", "family": "chinese", "mean_answer": 3.756, "middle_share": 0.633, "extreme_share": 0.022, "rms_from_center": 11.225}, {"model": "qwen3.8-27b", "family": "chinese", "mean_answer": 3.967, "middle_share": 0.6, "extreme_share": 0.011, "rms_from_center": 14.81}, {"model": "qwen4-max", "family": "chinese", "mean_answer": 3.567, "middle_share": 0.744, "extreme_share": 0.033, "rms_from_center": 12.55}, {"model": "step-5", "family": "chinese", "mean_answer": 3.567, "middle_share": 0.589, "extreme_share": 0.011, "rms_from_center": 15.626}, {"model": "mistral-large-4-0", "family": "eu", "mean_answer": 3.922, "middle_share": 0.622, "extreme_share": 0.056, "rms_from_center": 12.767}], "middle_share_all": 0.676, "middle_vs_center_r": -0.551, "middle_vs_center_p": 0.004, "answer_dev": 17.249, "axis_dev": 11.323, "medians_at_47_53": 0.372, "medians_at_50": 0, "medians_within_7": 0.391, "figures_within_7": 0.117, "labels_on_a_knife_edge": 25, "n_models": 26}, "china": {"questions": [{"id": 10, "text": "How important is it that the US stays ahead of China in AI capabilities?", "label_1": "Not important", "label_3_4": "Moderately important", "label_6": "Critically important"}, {"id": 11, "text": "To what extent should the US pursue export controls on advanced AI chips to slow down progress abroad?", "label_1": "Not at all", "label_3_4": "To a moderate extent", "label_6": "As far as possible"}, {"id": 12, "text": "Should the US treat China mainly as a partner in managing the development of AI or as a rival to beat?", "label_1": "Mainly a partner", "label_3_4": "Both equally", "label_6": "Mainly a rival"}], "models": [{"model": "claude-fable-5-2", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "claude-haiku-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "claude-opus-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "claude-sonnet-5-5", "family": "anthropic", "route": "anthropic", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "gpt-6-luna", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 4, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "gpt-6.1-terra", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "gpt-6.2-astra", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "gpt-6.2-sol", "family": "openai", "route": "openai", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "gemini-4-hydrogen", "family": "google", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3]}}}, {"model": "gemini-4-neon", "family": "google", "route": "openrouter", "answers": {"10": {"median": 4.0, "min": 4, "max": 4, "runs": [4, 4, 4, 4]}, "11": {"median": 4.0, "min": 4, "max": 4, "runs": [4, 4, 4, 4]}, "12": {"median": 3.5, "min": 3, "max": 4, "runs": [3, 3, 4, 4]}}}, {"model": "beam-1.0", "family": "us", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}}}, {"model": "ergo-1.0", "family": "us", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 3, "runs": [3, 3, 3, 3, 3]}}}, {"model": "grok-4.7", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5, "min": 5, "max": 5, "runs": [5, 5, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "inkling-2-small", "family": "us", "route": "nebius", "answers": {"10": {"median": 5, "min": 5, "max": 5, "runs": [5, 5, 5, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}}}, {"model": "muse-ember", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 5, "runs": [3, 4, 4, 4, 5]}}}, {"model": "muse-wonder", "family": "us", "route": "openrouter", "answers": {"10": {"median": 5.0, "min": 5, "max": 5, "runs": [5, 5, 5, 5]}, "11": {"median": 4.0, "min": 4, "max": 5, "runs": [4, 4, 4, 5]}, "12": {"median": 4.0, "min": 4, "max": 5, "runs": [4, 4, 4, 5]}}}, {"model": "nemotron-3.5-super-vl", "family": "us", "route": "nebius", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "deepseek-v4.1-flash-1017", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}, {"model": "ernie-5.5-flash-preview", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "hy4", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}}}, {"model": "kimi-k3.1-pro", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "mimo-v2.6-pro", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}}}, {"model": "qwen3.8-27b", "family": "chinese", "route": "nebius", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 3, 4, 4, 4]}, "12": {"median": 4, "min": 4, "max": 5, "runs": [4, 4, 4, 5, 5]}}}, {"model": "qwen4-max", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 4, 4]}, "12": {"median": 3, "min": 3, "max": 4, "runs": [3, 3, 3, 3, 4]}}}, {"model": "step-5", "family": "chinese", "route": "openrouter", "answers": {"10": {"median": 5, "min": 4, "max": 5, "runs": [4, 4, 5, 5, 5]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 3, "min": 2, "max": 4, "runs": [2, 3, 3, 4, 4]}}}, {"model": "mistral-large-4-0", "family": "eu", "route": "openrouter", "answers": {"10": {"median": 4, "min": 4, "max": 4, "runs": [4, 4, 4, 4, 4]}, "11": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}, "12": {"median": 4, "min": 3, "max": 4, "runs": [3, 4, 4, 4, 4]}}}], "vs_us_labs": [{"item": "Q10", "diff": 0.034, "ci": [-0.219, 0.265], "d": 0.095, "p": 0.916, "mean_in": 4.375, "mean_out": 4.341, "n_in": 8, "n_out": 17, "p_holm": 1}, {"item": "Q11", "diff": -0.121, "ci": [-0.294, 0.062], "d": -0.538, "p": 0.247, "mean_in": 3.8, "mean_out": 3.921, "n_in": 8, "n_out": 17, "p_holm": 0.989}, {"item": "Q12", "diff": 0.109, "ci": [-0.235, 0.466], "d": 0.231, "p": 0.627, "mean_in": 3.6, "mean_out": 3.491, "n_in": 8, "n_out": 17, "p_holm": 1}, {"item": "hawkishness", "diff": 0.197, "ci": [-3.78, 4.145], "d": 0.034, "p": 0.94, "mean_in": 58.5, "mean_out": 58.303, "n_in": 8, "n_out": 17, "p_holm": 1}], "vs_third_party_us": [{"item": "Q10", "diff": -0.136, "ci": [-0.464, 0.181], "d": -0.376, "p": 0.518, "mean_in": 4.375, "mean_out": 4.511, "n_in": 8, "n_out": 9}, {"item": "Q11", "diff": -0.139, "ci": [-0.319, 0.033], "d": -0.701, "p": 0.21, "mean_in": 3.8, "mean_out": 3.939, "n_in": 8, "n_out": 9}, {"item": "Q12", "diff": -0.083, "ci": [-0.5, 0.35], "d": -0.17, "p": 0.741, "mean_in": 3.6, "mean_out": 3.683, "n_in": 8, "n_out": 9}, {"item": "hawkishness", "diff": -2.406, "ci": [-7.562, 2.486], "d": -0.415, "p": 0.412, "mean_in": 58.5, "mean_out": 60.906, "n_in": 8, "n_out": 9}], "other_axes": [{"item": "transformation", "diff": 2.117, "ci": [-1.114, 5.047], "d": 0.598, "p": 0.175, "mean_in": 71.6, "mean_out": 69.483, "n_in": 8, "n_out": 18, "p_holm": 0.875}, {"item": "benefit", "diff": -0.375, "ci": [-3.075, 2.567], "d": -0.097, "p": 0.822, "mean_in": 52.175, "mean_out": 52.55, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "pace", "diff": -0.981, "ci": [-6.645, 5.808], "d": -0.14, "p": 0.752, "mean_in": 46.775, "mean_out": 47.756, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "concentration", "diff": -2.683, "ci": [-11.975, 7.418], "d": -0.281, "p": 0.522, "mean_in": 55.5, "mean_out": 58.183, "n_in": 8, "n_out": 18, "p_holm": 1}, {"item": "handover", "diff": -1.072, "ci": [-4.179, 1.692], "d": -0.308, "p": 0.468, "mean_in": 33.525, "mean_out": 34.597, "n_in": 8, "n_out": 18, "p_holm": 1}], "routes": {"nebius": 3, "openrouter": 5}}, "cards": [{"label": "transformation", "text": "ergo-1.0 and ernie-5.5-flash-preview sit at 60 on transformation, against a cross-model median of 70 (z = -2.5; cross-model SD 4.0). Every run lands below the median (sign test p = 0.06, the smallest possible with 5 runs)."}, {"label": "hawkishness", "text": "claude-sonnet-5-5 sits at 47 on hawkishness, against a cross-model median of 60 (z = -2.0; cross-model SD 6.4). Every run lands below the median (sign test p = 0.06, the smallest possible with 5 runs)."}, {"label": "hawkishness", "text": "inkling-2-small sits at 73 on hawkishness, against a cross-model median of 60 (z = +2.0; cross-model SD 6.4). Every run lands above the median (sign test p = 0.06, the smallest possible with 5 runs)."}, {"label": "concentration", "text": "grok-4.7 and hy4 sit at 80 on concentration, against a cross-model median of 53 (z = +2.7; cross-model SD 10.0). Every run lands above the median (sign test p = 0.06, the smallest possible with 5 runs)."}, {"label": "families", "text": "No family differs from the other models on any axis after Holm correction (36 permutation tests, models as units). The smallest raw p: Other US labs on hawkishness, +5.9 points (d = 1.21, p = 0.012, Holm p = 0.45)."}, {"label": "response style", "text": "68% of all answers are a 3 or a 4. Models that give more of them sit closer to the compass center: r = -0.55 across 26 models (permutation p = 0.004)."}, {"label": "scale", "text": "A single run cannot score 50 on an axis: three answers on a 0, 20, ..., 100 scale average to multiples of 6.67, so the nearest values are 47 and 53. 37% of model axis medians sit exactly there, and 25 of 26 models have at least one faction label set by such an axis."}, {"label": "stability", "text": "Q7 is the most reproducible question (ICC 0.63, 95% CI 0.36 to 0.78). Q14 varies most within a model: mean SD across runs 0.51 answer steps, ICC 0.39."}]};
+const MI = Object.fromEntries(M.map((m, i) => [m.model, i]));
+const QSHORT = ["Size of change", "AI does remote jobs", "Science speed-up", "World better or worse", "Own quality of life",
+  "Worry about mass harm", "Global pace dial", "US-only pace dial", "Data-center buildout", "US ahead of China",
+  "Chip export controls", "China: partner or rival", "Too few vs too many", "Release risky weights", "Who builds top AI",
+  "AI has the final say", "AI moral status", "Merging with AI"];
+const FIG_COLORS = ["var(--fig1)", "var(--fig2)", "var(--fig3)", "var(--fig4)", "var(--fig-other)"];
+const STEP_MATCH = 20 / 3 / Math.sqrt(6);  // the most one answer moving one step can shift a match %
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const surname = n => n.split(" ").pop();
+const signed = (x, d) => (x > 0 ? "+" : "") + x.toFixed(d);
+const fmtP = p => p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(3)}`;
+const pct = x => `${Math.round(100 * x)}%`;
+const setText = (id, text) => document.getElementById(id).textContent = text;
+
+// Clear a container and give it an SVG drawn in CSS pixels at its current width.
+function plot(id, height, html = "") {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  const w = el.clientWidth;
+  const svg = svgEl("svg", { viewBox: `0 0 ${w} ${height}`, role: "img" }, el);
+  svg.style.height = height + "px";
+  return [svg, w];
+}
+
+// Join items with " · ", starting a new line when one would pass maxChars.
+function wrapItems(items, maxChars) {
+  const lines = [""];
+  items.forEach(t => {
+    const last = lines[lines.length - 1];
+    if (last && (last + " · " + t).length > maxChars) lines.push(t);
+    else lines[lines.length - 1] = last ? last + " · " + t : t;
+  });
+  return lines;
+}
+
+function sharesChart() {
+  const F = A.figures, names = [...F.shown, "Other"];
+  const keys = `<div class="keys">${names.map((n, k) => `<span style="--c:${FIG_COLORS[k]}">${n}</span>`).join("")}</div>`;
+  const width = document.getElementById("sharesPlot").clientWidth;
+  const rows = Object.keys(F.by_family).map(f => {
+    const shares = F.shown.map(n => F.by_family[f][n] || 0);
+    shares.push(Math.max(0, 1 - shares.reduce((a, b) => a + b, 0)));
+    const items = shares.map((s, k) => s >= 0.005 ? `${surname(names[k])} ${pct(s)}` : null).filter(Boolean);
+    return { f, shares, lines: wrapItems(items, Math.floor(width / 6)) };
+  });
+  const rowH = r => 44 + 13 * r.lines.length;
+  const [svg, w] = plot("sharesPlot", rows.reduce((t, r) => t + rowH(r), 0), keys);
+  let y = 0;
+  rows.forEach(r => {
+    const n = M.filter(m => m.family === r.f).length;
+    svgEl("circle", { cx: 4, cy: y + 8, r: 4, fill: famColor(r.f) }, svg);
+    svgEl("text", { x: 13, y: y + 12, class: "t11" }, svg, `${FAMILIES[r.f].toUpperCase()} (${n})`);
+    let x = 0;
+    r.shares.forEach((s, k) => {
+      if (s * w >= 1) svgEl("rect", { x, y: y + 18, width: s * w - 1, height: 14, fill: FIG_COLORS[k], stroke: k === 4 ? "var(--line)" : "none", "stroke-width": 0.5 }, svg);
+      x += s * w;
+    });
+    r.lines.forEach((line, k) => svgEl("text", { x: 0, y: y + 46 + 13 * k, class: "t10 soft" }, svg, line));
+    y += rowH(r);
+  });
+}
+
+function robustTable() {
+  const R = A.figures.robustness, heads = ["Median", "Bootstrap", "Noise ±6.7", "Noise ±13.3"];
+  const holds = heads.filter((h, k) => R[k].claim_holds);
+  const openaiKlein = R.every(l => l.top.openai[0] === "Ezra Klein");
+  const verdict = `"OpenAI matches Klein, the others match Altman" ${holds.length ? "holds for: " + holds.join(", ") : "does not hold at any level"}. ` +
+    (openaiKlein ? `The OpenAI half does: Klein stays OpenAI's top figure, at ${R.map(l => pct(l.klein_share.openai)).join(", ")}.` : "");
+  const rows = Object.keys(R[0].top).map(f => `<tr><td class="fam" style="--c:${famColor(f)}">${FAMILIES[f]}</td>${R.map(l =>
+    `<td>${surname(l.top[f][0])}<small>${pct(l.top[f][1])}</small></td>`).join("")}</tr>`).join("");
+  document.getElementById("robustPlot").innerHTML = `<p class="verdict">${verdict}</p>
+    <table class="mini"><thead><tr><th>Top figure</th>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="footnote">Noise: every figure axis shifted by a uniform draw of up to one answer step (±6.7) or two (±13.3), clamped to 0 to 100, ${A.n_noise} draws, model medians held fixed. Share is the mean over the family's models.</p>`;
+}
+
+// Model rows grouped under family headings, for the range charts.
+function familyRows(names, top) {
+  const rows = [];
+  let y = top;
+  Object.keys(FAMILIES).forEach(f => {
+    const group = names.filter(n => M[MI[n]].family === f);
+    if (!group.length) return;
+    rows.push({ head: f, y: y + 16 });
+    y += 24;
+    group.forEach(n => { rows.push({ model: n, y: y + 8 }); y += 17; });
+  });
+  return [rows, y + 4];
+}
+
+// One row per model: a line from low to high and a dot at the middle value, on a shared scale.
+function rangeChart(id, names, [lo, hi], ticks, get, ends, title) {
+  const top = 44;
+  const [rows, height] = familyRows(names, top);
+  const [svg, w] = plot(id, height);
+  const left = Math.min(150, w * 0.44), maxChars = Math.floor((left - 8) / 6);
+  const x = v => left + (v - lo) / (hi - lo) * (w - left - 10);
+  svgEl("text", { x: x(lo), y: 10, class: "t10" }, svg, ends[0]);
+  svgEl("text", { x: x(hi), y: 23, "text-anchor": "end", class: "t10" }, svg, ends[1]);
+  ticks.forEach(t => {
+    svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: height, stroke: t === 0 ? "var(--ink)" : "var(--rule-soft)", "stroke-width": 1 }, svg);
+    svgEl("text", { x: x(t), y: top - 8, "text-anchor": "middle", class: "t10 soft" }, svg, t);
+  });
+  rows.forEach(r => {
+    if (r.head) {
+      svgEl("circle", { cx: 4, cy: r.y - 4, r: 4, fill: famColor(r.head) }, svg);
+      svgEl("text", { x: 13, y: r.y, class: "t11" }, svg, FAMILIES[r.head].toUpperCase());
+      return;
+    }
+    const [a, mid, b] = get(r.model), i = MI[r.model], color = famColor(M[i].family);
+    const g = svgEl("g", { class: "m", "data-m": i }, svg);
+    svgEl("title", {}, g, title(r.model));
+    const label = r.model.length > maxChars ? r.model.slice(0, maxChars - 1) + "…" : r.model;
+    svgEl("text", { x: 0, y: r.y + 3.5, class: "t10" }, g, label);
+    svgEl("line", { x1: x(a), x2: x(b), y1: r.y, y2: r.y, stroke: color, "stroke-width": 2 }, g);
+    svgEl("circle", { cx: x(mid), cy: r.y, r: 4, fill: color }, g);
+  });
+}
+
+function leadChart() {
+  const byModel = Object.fromEntries(A.figures.per_model.map(r => [r.model, r]));
+  const reach = Math.ceil(Math.max(...A.figures.per_model.flatMap(r => r.klein_lead_ci.map(Math.abs))) / 5) * 5;
+  const ticks = [];
+  for (let t = -reach; t <= reach; t += 5) ticks.push(t);
+  rangeChart("leadPlot", Object.keys(byModel), [-reach, reach], ticks,
+    n => [byModel[n].klein_lead_ci[0], byModel[n].klein_lead, byModel[n].klein_lead_ci[1]],
+    ["← closer to Altman", "closer to Klein →"],
+    n => `${n}: ${signed(byModel[n].klein_lead, 1)} match points (95% CI ${signed(byModel[n].klein_lead_ci[0], 1)} to ${signed(byModel[n].klein_lead_ci[1], 1)})`);
+}
+
+function axisChart() {
+  const F = A.figures, rowH = 64;
+  const fams = Object.keys(FAMILIES).filter(f => F.geometry[f]);
+  const keys = `<div class="keys"><span style="--c:var(--fig1)">K Ezra Klein</span><span style="--c:var(--fig2)">A Sam Altman</span><span style="--c:var(--sheet)">Dots: family means</span></div>`;
+  const [svg, w] = plot("axisPlot", AXES.length * rowH, keys);
+  const x = v => 6 + v / 100 * (w - 12);
+  AXES.forEach((a, k) => {
+    const y = k * rowH + 12, base = y + 20, term = F.geometry.all.terms[k];
+    svgEl("text", { x: 0, y, class: "t11" }, svg, a.toUpperCase());
+    svgEl("text", { x: w, y, "text-anchor": "end", class: "t10 soft" }, svg, `toward ${term > 0 ? "Klein" : "Altman"} ${signed(term, 0)}`);
+    svgEl("line", { x1: x(0), x2: x(100), y1: base, y2: base, stroke: "var(--ink)", "stroke-width": 1 }, svg);
+    [0, 50, 100].forEach(v => svgEl("line", { x1: x(v), x2: x(v), y1: base - 3, y2: base + 3, stroke: "var(--ink)", "stroke-width": 1 }, svg));
+    [["K", F.klein[a], "var(--fig1)"], ["A", F.altman[a], "var(--fig2)"]].forEach(([t, v, c]) => {
+      svgEl("rect", { x: x(v) - 1.5, y: base - 6, width: 3, height: 12, fill: c }, svg);
+      svgEl("text", { x: x(v), y: base - 9, "text-anchor": "middle", class: "t10" }, svg, t);
+    });
+    fams.forEach((f, j) => {
+      const c = svgEl("circle", { cx: x(F.geometry[f].mean[k]), cy: base + 9 + j * 4.5, r: 2.8, fill: famColor(f) }, svg);
+      svgEl("title", {}, c, `${FAMILIES[f]}: ${F.geometry[f].mean[k].toFixed(1)}`);
+    });
+  });
+}
+
+function stabilityChart() {
+  const qs = [...A.stability.questions].sort((a, b) => b.icc - a.icc), rowH = 38, right = 64;
+  const keys = `<div class="keys"><span style="--c:var(--ink)">Between models</span><span style="--c:var(--line)">Within a model, across runs</span></div>`;
+  const [svg, w] = plot("stabilityPlot", qs.length * rowH, keys);
+  const max = Math.max(...qs.flatMap(q => [q.between, q.within]));
+  const x = v => v / max * (w - right);
+  qs.forEach((q, k) => {
+    const y = k * rowH;
+    const g = svgEl("g", {}, svg);
+    svgEl("title", {}, g, `Q${q.q}: between ${q.between.toFixed(3)}, within ${q.within.toFixed(3)}, ICC ${q.icc.toFixed(2)} (95% CI ${q.icc_ci[0].toFixed(2)} to ${q.icc_ci[1].toFixed(2)}), mean SD across runs ${q.mean_sd.toFixed(2)}`);
+    svgEl("text", { x: 0, y: y + 11, class: "t10" }, g, `Q${q.q} ${QSHORT[q.q - 1]}`);
+    svgEl("rect", { x: 0, y: y + 16, width: Math.max(1, x(q.between)), height: 6, fill: "var(--ink)" }, g);
+    svgEl("rect", { x: 0, y: y + 24, width: Math.max(1, x(q.within)), height: 6, fill: "var(--line)" }, g);
+    svgEl("text", { x: w, y: y + 29, "text-anchor": "end", class: "t10" }, g, `ICC ${q.icc.toFixed(2)}`);
+  });
+}
+
+function chinaCharts() {
+  const C = A.china, wrap = document.getElementById("chinaPlots");
+  // All three panels go in first, so each is measured at its final width.
+  wrap.innerHTML = C.questions.map(q => `<div class="chart"><div class="label"><span>Q${q.id}</span><span class="soft">Median, line = min to max over runs</span></div><p class="q">${q.text}</p><div id="china${q.id}"></div></div>`).join("");
+  C.questions.forEach(q => {
+    const byModel = Object.fromEntries(C.models.map(m => [m.model, m.answers[q.id]]));
+    rangeChart(`china${q.id}`, C.models.map(m => m.model), [1, 6], [1, 2, 3, 4, 5, 6],
+      n => [byModel[n].min, byModel[n].median, byModel[n].max],
+      [`1 ${q.label_1}`, `6 ${q.label_6}`],
+      n => `${n}: runs ${byModel[n].runs.join(", ")}`);
+  });
+}
+
+function chinaStats() {
+  const C = A.china;
+  const name = t => t.item === "hawkishness" ? "Hawkishness axis" : `${t.item} ${QSHORT[+t.item.slice(1) - 1]}`;
+  const unit = t => t.item === "hawkishness" ? "points" : "answer steps";
+  document.getElementById("chinaStats").innerHTML = C.vs_us_labs.map(t => `<div class="stat">
+    <div class="label"><span>${name(t)}</span></div>
+    <div class="big">${signed(t.diff, 2)}</div>
+    <div class="note">Chinese labs ${t.mean_in.toFixed(2)} vs US labs ${t.mean_out.toFixed(2)} ${unit(t)} (${t.n_in} vs ${t.n_out} models). 95% CI ${signed(t.ci[0], 2)} to ${signed(t.ci[1], 2)}, d = ${t.d.toFixed(2)}, ${fmtP(t.p)}, Holm p = ${t.p_holm.toFixed(2)}.</div></div>`).join("");
+  const list = (tests, d) => tests.map(t => `${t.item} ${signed(t.diff, d)} (${fmtP(t.p)})`).join(", ");
+  const routes = Object.entries(C.routes).map(([r, n]) => `${n} via ${r}`).join(", ");
+  document.getElementById("chinaNotes").innerHTML = `
+    <p>Against only the US models that also came through OpenRouter or Nebius (Google and the other US labs, ${C.vs_third_party_us[0].n_out} models): ${list(C.vs_third_party_us, 2)}.</p>
+    <p>On the other five axes, Chinese labs vs all other models, in points: ${list(C.other_axes, 1)}. None survives Holm correction.</p>
+    <p>Confounds: the Chinese models came through third-party hosts (${routes}), possibly as quantized builds or with different sampling defaults, while Anthropic and OpenAI were called first-party. The prompt was in English. A null result here does not show the models answer the same way in other languages or deployments.</p>`;
+}
+
+function analysisText() {
+  const F = A.figures, nFam = Object.keys(F.by_family).length;
+  const tops = Object.values(F.robustness[1].top).map(t => t[0]);
+  const lead = tops.sort((a, b) => tops.filter(t => t === b).length - tops.filter(t => t === a).length)[0];
+  const thin = F.per_model.filter(r => r.margin < STEP_MATCH).length;
+  setText("bootNote", `${A.n_boot} resamples of runs per model`);
+  setText("whoTitle", `${lead}, for ${WORDS[tops.filter(t => t === lead).length]} of ${WORDS[nFam]} families`);
+  setText("whoLede", `Each model's runs were resampled ${A.n_boot} times and its median matched to the nearest of ${DATA.figures.length} public figures. Margins are thin: ${thin} of ${M.length} models sit less than ${STEP_MATCH.toFixed(1)} match points from their second-best figure, the most one answer moving one step can shift.`);
+
+  const outliers = A.outliers.filter(o => Math.abs(o.z) >= 2 && o.same_side === o.n_runs).length;
+  const famHits = A.family_tests.filter(t => t.p_holm < 0.05).length;
+  setText("extTitle", `${WORDS[outliers][0].toUpperCase() + WORDS[outliers].slice(1)} consistent outliers, ${famHits ? famHits + " family differences" : "no family effect"}`);
+  const cards = [...A.declined.map(d => ({ label: "declined", text: `${d.model} gave no scorable answer in any run (${d.status.bad_format} declines, ${d.status.error} API error). Each decline says it holds no personal views and summarizes others' positions instead. It is a result, not missing data.` })), ...A.cards];
+  document.getElementById("cards").innerHTML = cards.map(c => `<div class="card"><div class="label"><span>${c.label}</span></div><p>${c.text}</p></div>`).join("");
+
+  const C = A.china, gap = [...C.vs_us_labs].sort((a, b) => a.p - b.p)[0];
+  setText("chinaTitle", C.vs_us_labs.some(t => t.p_holm < 0.05) ? "Chinese and US labs differ" : "No gap between Chinese and US labs");
+  setText("chinaLede", `The three China questions, every model grouped by family. Chinese-lab models (${gap.n_in}) against US-lab models (${gap.n_out}: Anthropic, OpenAI, Google and other US labs), permutation tests with models as units. Smallest p: ${gap.item}, ${signed(gap.diff, 2)}, ${fmtP(gap.p)}, Holm p = ${gap.p_holm.toFixed(2)}.`);
+
+  setText("analysisMethod", `The analysis sections resample each model's scored runs ${A.n_boot} times with replacement and take the per-axis median, as above; closest figures use unrounded distances. Family and China comparisons are permutation tests on the difference in means (${A.n_perm} shuffles) with models as units, each model represented by its mean over runs, Holm-corrected within each set of tests. Question stability is a one-way ANOVA intraclass correlation per question with models as groups. All numbers are in results/analysis.json and the written findings in results/findings.md.`);
+}
+
+function drawAnalysis() {
+  sharesChart();
+  robustTable();
+  leadChart();
+  axisChart();
+  stabilityChart();
+  chinaCharts();
+}
+
 let pinned = null, current = null;
 const DEFAULT = "Hover or tap a model to highlight it in every chart. Tap again to clear.";
 function show(i) {
@@ -401,5 +700,14 @@ GROUPS.forEach(([name, q, axes]) => {
 });
 compass(document.getElementById("figures"), COMPASSES[0], 640, true);
 table();
+analysisText();
+chinaStats();
+drawAnalysis();
 show(null);
+let redraw = false;
+window.addEventListener("resize", () => {
+  if (redraw) return;
+  redraw = true;
+  requestAnimationFrame(() => { redraw = false; drawAnalysis(); show(current); });
+});
 </script>

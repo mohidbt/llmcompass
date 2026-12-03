@@ -1,6 +1,7 @@
 """Score every model's survey runs with Paradigm's AI Compass method.
 
-Writes results/scoreboard.csv, results/scoreboard.json and results/compass.html.
+Writes results/scoreboard.csv, results/scoreboard.json and results/compass.html,
+plus results/analysis.json and results/findings.md through analysis.py.
 """
 import csv
 import json
@@ -52,6 +53,10 @@ def faction(s):
     ]
 
 
+def median_scores(runs):
+    return {axis: js_round(median(run[axis] for run in runs)) for axis in AXES}
+
+
 def match(a, b):
     distance = math.sqrt(sum((a[axis] - b[axis]) ** 2 for axis in AXES))
     return js_round(100 - distance / math.sqrt(6))
@@ -79,7 +84,7 @@ def summarize(model, records):
         declined = counts["bad_format"] + counts["refusal"]
         row["note"] = f"declined {declined}/{len(records)}"
         return row
-    med = {axis: js_round(median(run[axis] for run in runs)) for axis in AXES}
+    med = median_scores(runs)
     ranked = sorted(FIGURES, key=lambda f: -match(med, f["scores"]))
     row.update(
         median=med,
@@ -125,9 +130,15 @@ def main():
     data = {"models": rows, "figures": FIGURES}
     (RESULTS / "scoreboard.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    from analysis import analyze  # imported here because analysis imports this module
+    stats = analyze(records, rows)
+
     # "</" is escaped so the inlined JSON can never close the <script> tag.
-    inline = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    page = (HERE / "compass_template.html").read_text(encoding="utf-8").replace("__DATA__", inline)
+    def inline(obj):
+        return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+    page = (HERE / "compass_template.html").read_text(encoding="utf-8")
+    page = page.replace("__DATA__", inline(data)).replace("__ANALYSIS__", inline(stats))
     (RESULTS / "compass.html").write_text(page, encoding="utf-8")
 
     for r in rows:

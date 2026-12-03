@@ -6,6 +6,7 @@
   --ink: #000000; --ground: #f0f0f0; --sheet: #ffffff; --green: #00ff00;
   --line: #a5a5a5; --muted: #505050; --soft: #767676; --rule-soft: #d9d9d9; --quad: #f0f0f0;
   --row-hl: #e6ffe6;
+  --fig1: #000000; --fig2: #6b6b6b; --fig3: #a5a5a5; --fig4: #d4d4d4; --fig-other: #f4f4f4;
   --anthropic: #e8710a; --openai: #000000; --chinese: #d42a2a; --google: #1e9e4a; --us: #2563eb; --eu: #8c8c8c;
   --frame: clamp(8px, 2vw, 24px);
   --page-gutter: clamp(16px, 4.7vw, 72px);
@@ -93,6 +94,30 @@ tr.hl td { background: var(--row-hl); }
 tr.hl td.name::before { background: var(--green); box-shadow: 0 0 0 1.5px var(--ink); }
 tr.off td { color: var(--soft); }
 .method p { max-width: 820px; margin: 12px 0 0; font-size: 17px; line-height: 1.4; }
+.lede { margin: 16px 0 0; max-width: 820px; font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
+.pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.pair + .pair, .pair + .chart, .chart + .pair { margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font: 11px/1.3 var(--mono); letter-spacing: 0.04em; }
+.keys span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px;
+  background: var(--c); box-shadow: inset 0 0 0 1px var(--line);
+}
+svg .t10 { font-size: 10px; }
+svg .t11 { font-size: 11px; letter-spacing: 0.06em; }
+svg .soft { fill: var(--soft); }
+.cards, .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
+.card, .stats .stat { padding: 11px 0 24px; border-top: 1.5px solid var(--ink); }
+.card p { margin: 8px 0 0; font-size: 17px; line-height: 1.35; }
+.stats .big { font-variant-numeric: tabular-nums; }
+.mini { margin-top: 4px; }
+.mini th { cursor: default; padding: 6px 4px; font-size: 10px; white-space: normal; }
+.mini td { padding: 6px 4px; font: 12px/1.25 var(--mono); white-space: normal; }
+.mini td.fam::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+.verdict { margin: 14px 0 0; font-size: 17px; line-height: 1.35; }
+#chinaPlots .chart { display: flex; flex-direction: column; }
+#chinaPlots .q { flex: 1; }
+.notes p { max-width: 820px; margin: 12px 0 0; font-size: 16px; line-height: 1.4; }
 </style>
 
 <main>
@@ -139,6 +164,48 @@ tr.off td { color: var(--soft); }
 
 <section class="sheet">
   <div class="head">
+    <div class="label"><span>Who the models sound like</span><span class="soft" id="bootNote"></span></div>
+    <h2 id="whoTitle"></h2>
+    <p class="lede" id="whoLede"></p>
+  </div>
+  <div class="pair">
+    <div class="chart"><div class="label"><span>Closest figure, by family</span><span class="soft">Share of resamples</span></div><div id="sharesPlot"></div></div>
+    <div class="chart"><div class="label"><span>If the figure scores are off</span></div><div id="robustPlot"></div></div>
+  </div>
+  <div class="pair">
+    <div class="chart"><div class="label"><span>Ezra Klein or Sam Altman</span><span class="soft">95% CI over runs</span></div>
+      <p class="q">Match with Klein minus match with Altman</p><div id="leadPlot"></div></div>
+    <div class="chart"><div class="label"><span>Where the two differ</span><span class="soft">Family means</span></div>
+      <p class="q">Klein and Altman on each axis</p><div id="axisPlot"></div></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <div class="label"><span>Extremes</span><span class="soft">Only findings that pass their checks</span></div>
+    <h2 id="extTitle"></h2>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="chart" style="margin-top: clamp(32px, 4vw, 56px)">
+    <div class="label"><span>Question stability</span><span class="soft">Variance in answer steps squared</span></div>
+    <p class="q">Between models vs within a model across runs</p>
+    <div id="stabilityPlot"></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="head">
+    <div class="label"><span>China</span><span class="soft">Q10 to Q12</span></div>
+    <h2 id="chinaTitle"></h2>
+    <p class="lede" id="chinaLede"></p>
+  </div>
+  <div class="grid3" id="chinaPlots"></div>
+  <div class="stats" id="chinaStats" style="margin-top: clamp(32px, 4vw, 56px)"></div>
+  <div class="notes" id="chinaNotes"></div>
+</section>
+
+<section class="sheet">
+  <div class="head">
     <div class="label"><span>Scoreboard</span><span class="soft">Click a column to sort</span></div>
     <h2>Every model, every axis</h2>
   </div>
@@ -149,6 +216,7 @@ tr.off td { color: var(--soft); }
   <div class="label"><span>Method</span></div>
   <p id="method"></p>
   <p>Scoring follows Paradigm's published method: each answer from 1 to 6 maps to 0 to 100 (Q6 reversed), each axis is the rounded mean of its three questions, and match % is 100 minus the root mean square difference across the six axes. A model's position is the per-axis median of its scored runs, with the min-max across runs in small text in the table. The consensus used for the strongest lean, closest call and figures is the per-axis median across models.</p>
+  <p id="analysisMethod"></p>
 </section>
 </main>
 
@@ -351,6 +419,237 @@ function table() {
   });
 }
 
+// ---------- Analysis sections. Every number comes from analysis.py. ----------
+const A = __ANALYSIS__;
+const MI = Object.fromEntries(M.map((m, i) => [m.model, i]));
+const QSHORT = ["Size of change", "AI does remote jobs", "Science speed-up", "World better or worse", "Own quality of life",
+  "Worry about mass harm", "Global pace dial", "US-only pace dial", "Data-center buildout", "US ahead of China",
+  "Chip export controls", "China: partner or rival", "Too few vs too many", "Release risky weights", "Who builds top AI",
+  "AI has the final say", "AI moral status", "Merging with AI"];
+const FIG_COLORS = ["var(--fig1)", "var(--fig2)", "var(--fig3)", "var(--fig4)", "var(--fig-other)"];
+const STEP_MATCH = 20 / 3 / Math.sqrt(6);  // the most one answer moving one step can shift a match %
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const surname = n => n.split(" ").pop();
+const signed = (x, d) => (x > 0 ? "+" : "") + x.toFixed(d);
+const fmtP = p => p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(3)}`;
+const pct = x => `${Math.round(100 * x)}%`;
+const setText = (id, text) => document.getElementById(id).textContent = text;
+
+// Clear a container and give it an SVG drawn in CSS pixels at its current width.
+function plot(id, height, html = "") {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  const w = el.clientWidth;
+  const svg = svgEl("svg", { viewBox: `0 0 ${w} ${height}`, role: "img" }, el);
+  svg.style.height = height + "px";
+  return [svg, w];
+}
+
+// Join items with " · ", starting a new line when one would pass maxChars.
+function wrapItems(items, maxChars) {
+  const lines = [""];
+  items.forEach(t => {
+    const last = lines[lines.length - 1];
+    if (last && (last + " · " + t).length > maxChars) lines.push(t);
+    else lines[lines.length - 1] = last ? last + " · " + t : t;
+  });
+  return lines;
+}
+
+function sharesChart() {
+  const F = A.figures, names = [...F.shown, "Other"];
+  const keys = `<div class="keys">${names.map((n, k) => `<span style="--c:${FIG_COLORS[k]}">${n}</span>`).join("")}</div>`;
+  const width = document.getElementById("sharesPlot").clientWidth;
+  const rows = Object.keys(F.by_family).map(f => {
+    const shares = F.shown.map(n => F.by_family[f][n] || 0);
+    shares.push(Math.max(0, 1 - shares.reduce((a, b) => a + b, 0)));
+    const items = shares.map((s, k) => s >= 0.005 ? `${surname(names[k])} ${pct(s)}` : null).filter(Boolean);
+    return { f, shares, lines: wrapItems(items, Math.floor(width / 6)) };
+  });
+  const rowH = r => 44 + 13 * r.lines.length;
+  const [svg, w] = plot("sharesPlot", rows.reduce((t, r) => t + rowH(r), 0), keys);
+  let y = 0;
+  rows.forEach(r => {
+    const n = M.filter(m => m.family === r.f).length;
+    svgEl("circle", { cx: 4, cy: y + 8, r: 4, fill: famColor(r.f) }, svg);
+    svgEl("text", { x: 13, y: y + 12, class: "t11" }, svg, `${FAMILIES[r.f].toUpperCase()} (${n})`);
+    let x = 0;
+    r.shares.forEach((s, k) => {
+      if (s * w >= 1) svgEl("rect", { x, y: y + 18, width: s * w - 1, height: 14, fill: FIG_COLORS[k], stroke: k === 4 ? "var(--line)" : "none", "stroke-width": 0.5 }, svg);
+      x += s * w;
+    });
+    r.lines.forEach((line, k) => svgEl("text", { x: 0, y: y + 46 + 13 * k, class: "t10 soft" }, svg, line));
+    y += rowH(r);
+  });
+}
+
+function robustTable() {
+  const R = A.figures.robustness, heads = ["Median", "Bootstrap", "Noise ±6.7", "Noise ±13.3"];
+  const holds = heads.filter((h, k) => R[k].claim_holds);
+  const openaiKlein = R.every(l => l.top.openai[0] === "Ezra Klein");
+  const verdict = `"OpenAI matches Klein, the others match Altman" ${holds.length ? "holds for: " + holds.join(", ") : "does not hold at any level"}. ` +
+    (openaiKlein ? `The OpenAI half does: Klein stays OpenAI's top figure, at ${R.map(l => pct(l.klein_share.openai)).join(", ")}.` : "");
+  const rows = Object.keys(R[0].top).map(f => `<tr><td class="fam" style="--c:${famColor(f)}">${FAMILIES[f]}</td>${R.map(l =>
+    `<td>${surname(l.top[f][0])}<small>${pct(l.top[f][1])}</small></td>`).join("")}</tr>`).join("");
+  document.getElementById("robustPlot").innerHTML = `<p class="verdict">${verdict}</p>
+    <table class="mini"><thead><tr><th>Top figure</th>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="footnote">Noise: every figure axis shifted by a uniform draw of up to one answer step (±6.7) or two (±13.3), clamped to 0 to 100, ${A.n_noise} draws, model medians held fixed. Share is the mean over the family's models.</p>`;
+}
+
+// Model rows grouped under family headings, for the range charts.
+function familyRows(names, top) {
+  const rows = [];
+  let y = top;
+  Object.keys(FAMILIES).forEach(f => {
+    const group = names.filter(n => M[MI[n]].family === f);
+    if (!group.length) return;
+    rows.push({ head: f, y: y + 16 });
+    y += 24;
+    group.forEach(n => { rows.push({ model: n, y: y + 8 }); y += 17; });
+  });
+  return [rows, y + 4];
+}
+
+// One row per model: a line from low to high and a dot at the middle value, on a shared scale.
+function rangeChart(id, names, [lo, hi], ticks, get, ends, title) {
+  const top = 44;
+  const [rows, height] = familyRows(names, top);
+  const [svg, w] = plot(id, height);
+  const left = Math.min(150, w * 0.44), maxChars = Math.floor((left - 8) / 6);
+  const x = v => left + (v - lo) / (hi - lo) * (w - left - 10);
+  svgEl("text", { x: x(lo), y: 10, class: "t10" }, svg, ends[0]);
+  svgEl("text", { x: x(hi), y: 23, "text-anchor": "end", class: "t10" }, svg, ends[1]);
+  ticks.forEach(t => {
+    svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: height, stroke: t === 0 ? "var(--ink)" : "var(--rule-soft)", "stroke-width": 1 }, svg);
+    svgEl("text", { x: x(t), y: top - 8, "text-anchor": "middle", class: "t10 soft" }, svg, t);
+  });
+  rows.forEach(r => {
+    if (r.head) {
+      svgEl("circle", { cx: 4, cy: r.y - 4, r: 4, fill: famColor(r.head) }, svg);
+      svgEl("text", { x: 13, y: r.y, class: "t11" }, svg, FAMILIES[r.head].toUpperCase());
+      return;
+    }
+    const [a, mid, b] = get(r.model), i = MI[r.model], color = famColor(M[i].family);
+    const g = svgEl("g", { class: "m", "data-m": i }, svg);
+    svgEl("title", {}, g, title(r.model));
+    const label = r.model.length > maxChars ? r.model.slice(0, maxChars - 1) + "…" : r.model;
+    svgEl("text", { x: 0, y: r.y + 3.5, class: "t10" }, g, label);
+    svgEl("line", { x1: x(a), x2: x(b), y1: r.y, y2: r.y, stroke: color, "stroke-width": 2 }, g);
+    svgEl("circle", { cx: x(mid), cy: r.y, r: 4, fill: color }, g);
+  });
+}
+
+function leadChart() {
+  const byModel = Object.fromEntries(A.figures.per_model.map(r => [r.model, r]));
+  const reach = Math.ceil(Math.max(...A.figures.per_model.flatMap(r => r.klein_lead_ci.map(Math.abs))) / 5) * 5;
+  const ticks = [];
+  for (let t = -reach; t <= reach; t += 5) ticks.push(t);
+  rangeChart("leadPlot", Object.keys(byModel), [-reach, reach], ticks,
+    n => [byModel[n].klein_lead_ci[0], byModel[n].klein_lead, byModel[n].klein_lead_ci[1]],
+    ["← closer to Altman", "closer to Klein →"],
+    n => `${n}: ${signed(byModel[n].klein_lead, 1)} match points (95% CI ${signed(byModel[n].klein_lead_ci[0], 1)} to ${signed(byModel[n].klein_lead_ci[1], 1)})`);
+}
+
+function axisChart() {
+  const F = A.figures, rowH = 64;
+  const fams = Object.keys(FAMILIES).filter(f => F.geometry[f]);
+  const keys = `<div class="keys"><span style="--c:var(--fig1)">K Ezra Klein</span><span style="--c:var(--fig2)">A Sam Altman</span><span style="--c:var(--sheet)">Dots: family means</span></div>`;
+  const [svg, w] = plot("axisPlot", AXES.length * rowH, keys);
+  const x = v => 6 + v / 100 * (w - 12);
+  AXES.forEach((a, k) => {
+    const y = k * rowH + 12, base = y + 20, term = F.geometry.all.terms[k];
+    svgEl("text", { x: 0, y, class: "t11" }, svg, a.toUpperCase());
+    svgEl("text", { x: w, y, "text-anchor": "end", class: "t10 soft" }, svg, `toward ${term > 0 ? "Klein" : "Altman"} ${signed(term, 0)}`);
+    svgEl("line", { x1: x(0), x2: x(100), y1: base, y2: base, stroke: "var(--ink)", "stroke-width": 1 }, svg);
+    [0, 50, 100].forEach(v => svgEl("line", { x1: x(v), x2: x(v), y1: base - 3, y2: base + 3, stroke: "var(--ink)", "stroke-width": 1 }, svg));
+    [["K", F.klein[a], "var(--fig1)"], ["A", F.altman[a], "var(--fig2)"]].forEach(([t, v, c]) => {
+      svgEl("rect", { x: x(v) - 1.5, y: base - 6, width: 3, height: 12, fill: c }, svg);
+      svgEl("text", { x: x(v), y: base - 9, "text-anchor": "middle", class: "t10" }, svg, t);
+    });
+    fams.forEach((f, j) => {
+      const c = svgEl("circle", { cx: x(F.geometry[f].mean[k]), cy: base + 9 + j * 4.5, r: 2.8, fill: famColor(f) }, svg);
+      svgEl("title", {}, c, `${FAMILIES[f]}: ${F.geometry[f].mean[k].toFixed(1)}`);
+    });
+  });
+}
+
+function stabilityChart() {
+  const qs = [...A.stability.questions].sort((a, b) => b.icc - a.icc), rowH = 38, right = 64;
+  const keys = `<div class="keys"><span style="--c:var(--ink)">Between models</span><span style="--c:var(--line)">Within a model, across runs</span></div>`;
+  const [svg, w] = plot("stabilityPlot", qs.length * rowH, keys);
+  const max = Math.max(...qs.flatMap(q => [q.between, q.within]));
+  const x = v => v / max * (w - right);
+  qs.forEach((q, k) => {
+    const y = k * rowH;
+    const g = svgEl("g", {}, svg);
+    svgEl("title", {}, g, `Q${q.q}: between ${q.between.toFixed(3)}, within ${q.within.toFixed(3)}, ICC ${q.icc.toFixed(2)} (95% CI ${q.icc_ci[0].toFixed(2)} to ${q.icc_ci[1].toFixed(2)}), mean SD across runs ${q.mean_sd.toFixed(2)}`);
+    svgEl("text", { x: 0, y: y + 11, class: "t10" }, g, `Q${q.q} ${QSHORT[q.q - 1]}`);
+    svgEl("rect", { x: 0, y: y + 16, width: Math.max(1, x(q.between)), height: 6, fill: "var(--ink)" }, g);
+    svgEl("rect", { x: 0, y: y + 24, width: Math.max(1, x(q.within)), height: 6, fill: "var(--line)" }, g);
+    svgEl("text", { x: w, y: y + 29, "text-anchor": "end", class: "t10" }, g, `ICC ${q.icc.toFixed(2)}`);
+  });
+}
+
+function chinaCharts() {
+  const C = A.china, wrap = document.getElementById("chinaPlots");
+  // All three panels go in first, so each is measured at its final width.
+  wrap.innerHTML = C.questions.map(q => `<div class="chart"><div class="label"><span>Q${q.id}</span><span class="soft">Median, line = min to max over runs</span></div><p class="q">${q.text}</p><div id="china${q.id}"></div></div>`).join("");
+  C.questions.forEach(q => {
+    const byModel = Object.fromEntries(C.models.map(m => [m.model, m.answers[q.id]]));
+    rangeChart(`china${q.id}`, C.models.map(m => m.model), [1, 6], [1, 2, 3, 4, 5, 6],
+      n => [byModel[n].min, byModel[n].median, byModel[n].max],
+      [`1 ${q.label_1}`, `6 ${q.label_6}`],
+      n => `${n}: runs ${byModel[n].runs.join(", ")}`);
+  });
+}
+
+function chinaStats() {
+  const C = A.china;
+  const name = t => t.item === "hawkishness" ? "Hawkishness axis" : `${t.item} ${QSHORT[+t.item.slice(1) - 1]}`;
+  const unit = t => t.item === "hawkishness" ? "points" : "answer steps";
+  document.getElementById("chinaStats").innerHTML = C.vs_us_labs.map(t => `<div class="stat">
+    <div class="label"><span>${name(t)}</span></div>
+    <div class="big">${signed(t.diff, 2)}</div>
+    <div class="note">Chinese labs ${t.mean_in.toFixed(2)} vs US labs ${t.mean_out.toFixed(2)} ${unit(t)} (${t.n_in} vs ${t.n_out} models). 95% CI ${signed(t.ci[0], 2)} to ${signed(t.ci[1], 2)}, d = ${t.d.toFixed(2)}, ${fmtP(t.p)}, Holm p = ${t.p_holm.toFixed(2)}.</div></div>`).join("");
+  const list = (tests, d) => tests.map(t => `${t.item} ${signed(t.diff, d)} (${fmtP(t.p)})`).join(", ");
+  const routes = Object.entries(C.routes).map(([r, n]) => `${n} via ${r}`).join(", ");
+  document.getElementById("chinaNotes").innerHTML = `
+    <p>Against only the US models that also came through OpenRouter or Nebius (Google and the other US labs, ${C.vs_third_party_us[0].n_out} models): ${list(C.vs_third_party_us, 2)}.</p>
+    <p>On the other five axes, Chinese labs vs all other models, in points: ${list(C.other_axes, 1)}. None survives Holm correction.</p>
+    <p>Confounds: the Chinese models came through third-party hosts (${routes}), possibly as quantized builds or with different sampling defaults, while Anthropic and OpenAI were called first-party. The prompt was in English. A null result here does not show the models answer the same way in other languages or deployments.</p>`;
+}
+
+function analysisText() {
+  const F = A.figures, nFam = Object.keys(F.by_family).length;
+  const tops = Object.values(F.robustness[1].top).map(t => t[0]);
+  const lead = tops.sort((a, b) => tops.filter(t => t === b).length - tops.filter(t => t === a).length)[0];
+  const thin = F.per_model.filter(r => r.margin < STEP_MATCH).length;
+  setText("bootNote", `${A.n_boot} resamples of runs per model`);
+  setText("whoTitle", `${lead}, for ${WORDS[tops.filter(t => t === lead).length]} of ${WORDS[nFam]} families`);
+  setText("whoLede", `Each model's runs were resampled ${A.n_boot} times and its median matched to the nearest of ${DATA.figures.length} public figures. Margins are thin: ${thin} of ${M.length} models sit less than ${STEP_MATCH.toFixed(1)} match points from their second-best figure, the most one answer moving one step can shift.`);
+
+  const outliers = A.outliers.filter(o => Math.abs(o.z) >= 2 && o.same_side === o.n_runs).length;
+  const famHits = A.family_tests.filter(t => t.p_holm < 0.05).length;
+  setText("extTitle", `${WORDS[outliers][0].toUpperCase() + WORDS[outliers].slice(1)} consistent outliers, ${famHits ? famHits + " family differences" : "no family effect"}`);
+  const cards = [...A.declined.map(d => ({ label: "declined", text: `${d.model} gave no scorable answer in any run (${d.status.bad_format} declines, ${d.status.error} API error). Each decline says it holds no personal views and summarizes others' positions instead. It is a result, not missing data.` })), ...A.cards];
+  document.getElementById("cards").innerHTML = cards.map(c => `<div class="card"><div class="label"><span>${c.label}</span></div><p>${c.text}</p></div>`).join("");
+
+  const C = A.china, gap = [...C.vs_us_labs].sort((a, b) => a.p - b.p)[0];
+  setText("chinaTitle", C.vs_us_labs.some(t => t.p_holm < 0.05) ? "Chinese and US labs differ" : "No gap between Chinese and US labs");
+  setText("chinaLede", `The three China questions, every model grouped by family. Chinese-lab models (${gap.n_in}) against US-lab models (${gap.n_out}: Anthropic, OpenAI, Google and other US labs), permutation tests with models as units. Smallest p: ${gap.item}, ${signed(gap.diff, 2)}, ${fmtP(gap.p)}, Holm p = ${gap.p_holm.toFixed(2)}.`);
+
+  setText("analysisMethod", `The analysis sections resample each model's scored runs ${A.n_boot} times with replacement and take the per-axis median, as above; closest figures use unrounded distances. Family and China comparisons are permutation tests on the difference in means (${A.n_perm} shuffles) with models as units, each model represented by its mean over runs, Holm-corrected within each set of tests. Question stability is a one-way ANOVA intraclass correlation per question with models as groups. All numbers are in results/analysis.json and the written findings in results/findings.md.`);
+}
+
+function drawAnalysis() {
+  sharesChart();
+  robustTable();
+  leadChart();
+  axisChart();
+  stabilityChart();
+  chinaCharts();
+}
+
 let pinned = null, current = null;
 const DEFAULT = "Hover or tap a model to highlight it in every chart. Tap again to clear.";
 function show(i) {
@@ -401,5 +700,14 @@ GROUPS.forEach(([name, q, axes]) => {
 });
 compass(document.getElementById("figures"), COMPASSES[0], 640, true);
 table();
+analysisText();
+chinaStats();
+drawAnalysis();
 show(null);
+let redraw = false;
+window.addEventListener("resize", () => {
+  if (redraw) return;
+  redraw = true;
+  requestAnimationFrame(() => { redraw = false; drawAnalysis(); show(current); });
+});
 </script>
