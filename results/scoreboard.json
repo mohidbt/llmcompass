@@ -1,0 +1,2033 @@
+{
+ "models": [
+  {
+   "model": "claude-fable-5-2",
+   "id": "claude-fable-5-2",
+   "route": "anthropic",
+   "family": "anthropic",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 54
+   }
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "id": "claude-haiku-5-5",
+   "route": "anthropic",
+   "family": "anthropic",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 40,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 53,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Decentralist"
+   ],
+   "faction": "Optimist · Pacer · Decentralist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 95
+   },
+   "furthest": {
+    "name": "Robin Hanson",
+    "match": 59
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "id": "claude-opus-5-5",
+   "route": "anthropic",
+   "family": "anthropic",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 92
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 57
+   }
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "id": "claude-sonnet-5-5",
+   "route": "anthropic",
+   "family": "anthropic",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Decelerationist",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Decelerationist · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 97
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 58
+   }
+  },
+  {
+   "model": "gpt-6-luna",
+   "id": "gpt-6-luna",
+   "route": "openai",
+   "family": "openai",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 27
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "labels": [
+    "Pessimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 96
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 57
+   }
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "id": "gpt-6.1-terra",
+   "route": "openai",
+   "family": "openai",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 40,
+    "pace": 33,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 40
+   },
+   "labels": [
+    "Pessimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 57
+   }
+  },
+  {
+   "model": "gpt-6.2-astra",
+   "id": "gpt-6.2-astra",
+   "route": "openai",
+   "family": "openai",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 40
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 59
+   }
+  },
+  {
+   "model": "gpt-6.2-sol",
+   "id": "gpt-6.2-sol",
+   "route": "openai",
+   "family": "openai",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 33,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 67,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 91
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 57
+   }
+  },
+  {
+   "model": "gemini-4-carbon",
+   "id": "google/gemini-4-carbon",
+   "route": "openrouter",
+   "family": "google",
+   "n_runs": 0,
+   "status": {
+    "ok": 0,
+    "bad_format": 4,
+    "partial": 0,
+    "refusal": 0,
+    "error": 1
+   },
+   "note": "declined 4/5"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "id": "google/gemini-4-hydrogen",
+   "route": "openrouter",
+   "family": "google",
+   "n_runs": 3,
+   "status": {
+    "ok": 3,
+    "bad_format": 2,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 67,
+    "handover": 33
+   },
+   "labels": [
+    "Pessimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 94
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 57
+   }
+  },
+  {
+   "model": "gemini-4-neon",
+   "id": "google/gemini-4-neon",
+   "route": "openrouter",
+   "family": "google",
+   "n_runs": 4,
+   "status": {
+    "ok": 4,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 1
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 57,
+    "concentration": 67,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 67,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 67,
+    "handover": 33
+   },
+   "labels": [
+    "Pessimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 92
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 55
+   }
+  },
+  {
+   "model": "beam-1.0",
+   "id": "reflection/beam",
+   "route": "nebius",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 60,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 60,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 91
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 54
+   }
+  },
+  {
+   "model": "ergo-1.0",
+   "id": "amazon/ergo-1.0",
+   "route": "openrouter",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 60,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 60,
+    "benefit": 47,
+    "pace": 33,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 59
+   }
+  },
+  {
+   "model": "grok-4.7",
+   "id": "x-ai/grok-4.7",
+   "route": "openrouter",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 80,
+    "handover": 27
+   },
+   "min": {
+    "transformation": 60,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 73,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 80,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Demis Hassabis",
+    "match": 89
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 53
+   }
+  },
+  {
+   "model": "inkling-2-small",
+   "id": "thinkingmachines/Inkling-2-Small",
+   "route": "nebius",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 47,
+    "hawkishness": 73,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 33,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 80,
+    "benefit": 67,
+    "pace": 53,
+    "hawkishness": 73,
+    "concentration": 67,
+    "handover": 47
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 53
+   }
+  },
+  {
+   "model": "muse-ember",
+   "id": "meta/muse-ember",
+   "route": "openrouter",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 60,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 47,
+    "concentration": 40,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 73,
+    "concentration": 53,
+    "handover": 47
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 55
+   }
+  },
+  {
+   "model": "muse-wonder",
+   "id": "meta/muse-wonder",
+   "route": "openrouter",
+   "family": "us",
+   "n_runs": 4,
+   "status": {
+    "ok": 4,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 1
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 57,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 70,
+    "handover": 44
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 67,
+    "hawkishness": 80,
+    "concentration": 73,
+    "handover": 47
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 91
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 50
+   }
+  },
+  {
+   "model": "nemotron-3.5-super-vl",
+   "id": "nvidia/Nemotron-3.5-Super-VL",
+   "route": "nebius",
+   "family": "us",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 60,
+    "hawkishness": 60,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 60,
+    "hawkishness": 67,
+    "concentration": 73,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 94
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 54
+   }
+  },
+  {
+   "model": "deepseek-v4.1-flash-1017",
+   "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "route": "nebius",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 33,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 40,
+    "pace": 33,
+    "hawkishness": 53,
+    "concentration": 33,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 87,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 67,
+    "concentration": 80,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 92
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 54
+   }
+  },
+  {
+   "model": "ernie-5.5-flash-preview",
+   "id": "baidu/ernie-5.5-flash-preview:free",
+   "route": "openrouter",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 60,
+    "benefit": 60,
+    "pace": 47,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 27
+   },
+   "min": {
+    "transformation": 60,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 47,
+    "handover": 20
+   },
+   "max": {
+    "transformation": 67,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Decentralist"
+   ],
+   "faction": "Optimist · Pacer · Decentralist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 91
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 60
+   }
+  },
+  {
+   "model": "hy4",
+   "id": "tencent/hy4",
+   "route": "openrouter",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 60,
+    "concentration": 80,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 33,
+    "hawkishness": 60,
+    "concentration": 73,
+    "handover": 33
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 87,
+    "handover": 40
+   },
+   "labels": [
+    "Pessimist",
+    "Pacer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Pacer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 88
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 51
+   }
+  },
+  {
+   "model": "kimi-k3.1-pro",
+   "id": "moonshotai/Kimi-K3.1-Pro",
+   "route": "nebius",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 53,
+    "hawkishness": 60,
+    "concentration": 67,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 33,
+    "hawkishness": 53,
+    "concentration": 60,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 80,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 73,
+    "handover": 47
+   },
+   "labels": [
+    "Pessimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Pessimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Matt Yglesias",
+    "match": 91
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 53
+   }
+  },
+  {
+   "model": "mimo-v2.6-pro",
+   "id": "xiaomi/mimo-v2.6-pro",
+   "route": "openrouter",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 47,
+    "handover": 40
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 53,
+    "concentration": 40,
+    "handover": 20
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 60,
+    "concentration": 53,
+    "handover": 40
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Decentralist"
+   ],
+   "faction": "Optimist · Pacer · Decentralist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 93
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 55
+   }
+  },
+  {
+   "model": "qwen3.8-27b",
+   "id": "Qwen/Qwen3.8-27B",
+   "route": "nebius",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 53,
+    "hawkishness": 53,
+    "concentration": 40,
+    "handover": 20
+   },
+   "max": {
+    "transformation": 80,
+    "benefit": 60,
+    "pace": 80,
+    "hawkishness": 73,
+    "concentration": 60,
+    "handover": 53
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 94
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 52
+   }
+  },
+  {
+   "model": "qwen4-max",
+   "id": "qwen/qwen4-max",
+   "route": "openrouter",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "labels": [
+    "Optimist",
+    "Decelerationist",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Decelerationist · Institutionalist",
+   "closest": {
+    "name": "Ezra Klein",
+    "match": 97
+   },
+   "furthest": {
+    "name": "Beff Jezos",
+    "match": 57
+   }
+  },
+  {
+   "model": "step-5",
+   "id": "stepfun/step-5",
+   "route": "openrouter",
+   "family": "chinese",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 60,
+    "concentration": 33,
+    "handover": 27
+   },
+   "min": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 27,
+    "hawkishness": 40,
+    "concentration": 33,
+    "handover": 20
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 53,
+    "hawkishness": 67,
+    "concentration": 47,
+    "handover": 47
+   },
+   "labels": [
+    "Optimist",
+    "Pacer",
+    "Decentralist"
+   ],
+   "faction": "Optimist · Pacer · Decentralist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 90
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 58
+   }
+  },
+  {
+   "model": "mistral-large-4-0",
+   "id": "mistralai/mistral-large-4-0",
+   "route": "openrouter",
+   "family": "eu",
+   "n_runs": 5,
+   "status": {
+    "ok": 5,
+    "bad_format": 0,
+    "partial": 0,
+    "refusal": 0,
+    "error": 0
+   },
+   "median": {
+    "transformation": 67,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 60,
+    "concentration": 60,
+    "handover": 33
+   },
+   "min": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   },
+   "max": {
+    "transformation": 73,
+    "benefit": 60,
+    "pace": 80,
+    "hawkishness": 60,
+    "concentration": 73,
+    "handover": 47
+   },
+   "labels": [
+    "Optimist",
+    "Racer",
+    "Institutionalist"
+   ],
+   "faction": "Optimist · Racer · Institutionalist",
+   "closest": {
+    "name": "Sam Altman",
+    "match": 92
+   },
+   "furthest": {
+    "name": "Emily Bender",
+    "match": 54
+   }
+  }
+ ],
+ "figures": [
+  {
+   "name": "Donald Trump",
+   "scores": {
+    "transformation": 60,
+    "benefit": 93,
+    "pace": 93,
+    "hawkishness": 73,
+    "concentration": 40,
+    "handover": 13
+   }
+  },
+  {
+   "name": "JD Vance",
+   "scores": {
+    "transformation": 47,
+    "benefit": 80,
+    "pace": 80,
+    "hawkishness": 87,
+    "concentration": 20,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Bernie Sanders",
+   "scores": {
+    "transformation": 80,
+    "benefit": 27,
+    "pace": 0,
+    "hawkishness": 20,
+    "concentration": 47,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Josh Hawley",
+   "scores": {
+    "transformation": 53,
+    "benefit": 33,
+    "pace": 40,
+    "hawkishness": 100,
+    "concentration": 53,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Ron DeSantis",
+   "scores": {
+    "transformation": 40,
+    "benefit": 40,
+    "pace": 33,
+    "hawkishness": 60,
+    "concentration": 40,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Steve Bannon",
+   "scores": {
+    "transformation": 80,
+    "benefit": 13,
+    "pace": 20,
+    "hawkishness": 93,
+    "concentration": 60,
+    "handover": 0
+   }
+  },
+  {
+   "name": "David Sacks",
+   "scores": {
+    "transformation": 53,
+    "benefit": 80,
+    "pace": 87,
+    "hawkishness": 67,
+    "concentration": 13,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Pope Leo XIV",
+   "scores": {
+    "transformation": 47,
+    "benefit": 33,
+    "pace": 20,
+    "hawkishness": 0,
+    "concentration": 40,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Tyler Cowen",
+   "scores": {
+    "transformation": 40,
+    "benefit": 73,
+    "pace": 87,
+    "hawkishness": 60,
+    "concentration": 27,
+    "handover": 40
+   }
+  },
+  {
+   "name": "Marc Andreessen",
+   "scores": {
+    "transformation": 60,
+    "benefit": 100,
+    "pace": 100,
+    "hawkishness": 73,
+    "concentration": 0,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Sam Altman",
+   "scores": {
+    "transformation": 80,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 60,
+    "concentration": 47,
+    "handover": 40
+   }
+  },
+  {
+   "name": "Dario Amodei",
+   "scores": {
+    "transformation": 93,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 93,
+    "concentration": 67,
+    "handover": 47
+   }
+  },
+  {
+   "name": "Demis Hassabis",
+   "scores": {
+    "transformation": 87,
+    "benefit": 67,
+    "pace": 60,
+    "hawkishness": 47,
+    "concentration": 73,
+    "handover": 33
+   }
+  },
+  {
+   "name": "Elon Musk",
+   "scores": {
+    "transformation": 93,
+    "benefit": 67,
+    "pace": 73,
+    "hawkishness": 40,
+    "concentration": 27,
+    "handover": 60
+   }
+  },
+  {
+   "name": "Mark Zuckerberg",
+   "scores": {
+    "transformation": 60,
+    "benefit": 80,
+    "pace": 87,
+    "hawkishness": 73,
+    "concentration": 20,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Jensen Huang",
+   "scores": {
+    "transformation": 53,
+    "benefit": 93,
+    "pace": 93,
+    "hawkishness": 47,
+    "concentration": 13,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Satya Nadella",
+   "scores": {
+    "transformation": 40,
+    "benefit": 67,
+    "pace": 47,
+    "hawkishness": 47,
+    "concentration": 20,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Beff Jezos",
+   "scores": {
+    "transformation": 87,
+    "benefit": 100,
+    "pace": 100,
+    "hawkishness": 47,
+    "concentration": 0,
+    "handover": 73
+   }
+  },
+  {
+   "name": "Ray Kurzweil",
+   "scores": {
+    "transformation": 87,
+    "benefit": 93,
+    "pace": 73,
+    "hawkishness": 27,
+    "concentration": 20,
+    "handover": 87
+   }
+  },
+  {
+   "name": "Richard Sutton",
+   "scores": {
+    "transformation": 53,
+    "benefit": 87,
+    "pace": 80,
+    "hawkishness": 13,
+    "concentration": 0,
+    "handover": 73
+   }
+  },
+  {
+   "name": "Eliezer Yudkowsky",
+   "scores": {
+    "transformation": 80,
+    "benefit": 7,
+    "pace": 7,
+    "hawkishness": 33,
+    "concentration": 87,
+    "handover": 67
+   }
+  },
+  {
+   "name": "Geoffrey Hinton",
+   "scores": {
+    "transformation": 80,
+    "benefit": 27,
+    "pace": 33,
+    "hawkishness": 33,
+    "concentration": 73,
+    "handover": 47
+   }
+  },
+  {
+   "name": "Yoshua Bengio",
+   "scores": {
+    "transformation": 73,
+    "benefit": 33,
+    "pace": 27,
+    "hawkishness": 33,
+    "concentration": 60,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Max Tegmark",
+   "scores": {
+    "transformation": 73,
+    "benefit": 33,
+    "pace": 13,
+    "hawkishness": 27,
+    "concentration": 67,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Vitalik Buterin",
+   "scores": {
+    "transformation": 60,
+    "benefit": 60,
+    "pace": 40,
+    "hawkishness": 20,
+    "concentration": 20,
+    "handover": 47
+   }
+  },
+  {
+   "name": "Leopold Aschenbrenner",
+   "scores": {
+    "transformation": 93,
+    "benefit": 60,
+    "pace": 100,
+    "hawkishness": 100,
+    "concentration": 93,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Yann LeCun",
+   "scores": {
+    "transformation": 53,
+    "benefit": 87,
+    "pace": 80,
+    "hawkishness": 13,
+    "concentration": 0,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Gary Marcus",
+   "scores": {
+    "transformation": 33,
+    "benefit": 33,
+    "pace": 33,
+    "hawkishness": 27,
+    "concentration": 47,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Emily Bender",
+   "scores": {
+    "transformation": 0,
+    "benefit": 40,
+    "pace": 7,
+    "hawkishness": 7,
+    "concentration": 27,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Ed Zitron",
+   "scores": {
+    "transformation": 0,
+    "benefit": 40,
+    "pace": 33,
+    "hawkishness": 13,
+    "concentration": 20,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Arvind Narayanan",
+   "scores": {
+    "transformation": 33,
+    "benefit": 53,
+    "pace": 47,
+    "hawkishness": 27,
+    "concentration": 20,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Daron Acemoglu",
+   "scores": {
+    "transformation": 20,
+    "benefit": 40,
+    "pace": 27,
+    "hawkishness": 33,
+    "concentration": 27,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Nick Bostrom",
+   "scores": {
+    "transformation": 93,
+    "benefit": 60,
+    "pace": 60,
+    "hawkishness": 33,
+    "concentration": 67,
+    "handover": 80
+   }
+  },
+  {
+   "name": "Robin Hanson",
+   "scores": {
+    "transformation": 20,
+    "benefit": 73,
+    "pace": 80,
+    "hawkishness": 20,
+    "concentration": 13,
+    "handover": 87
+   }
+  },
+  {
+   "name": "Yuval Noah Harari",
+   "scores": {
+    "transformation": 73,
+    "benefit": 27,
+    "pace": 33,
+    "hawkishness": 27,
+    "concentration": 53,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Tristan Harris",
+   "scores": {
+    "transformation": 73,
+    "benefit": 27,
+    "pace": 27,
+    "hawkishness": 27,
+    "concentration": 47,
+    "handover": 7
+   }
+  },
+  {
+   "name": "George Hotz",
+   "scores": {
+    "transformation": 33,
+    "benefit": 73,
+    "pace": 73,
+    "hawkishness": 13,
+    "concentration": 0,
+    "handover": 53
+   }
+  },
+  {
+   "name": "Andrew Ng",
+   "scores": {
+    "transformation": 47,
+    "benefit": 87,
+    "pace": 80,
+    "hawkishness": 40,
+    "concentration": 0,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Alex Karp",
+   "scores": {
+    "transformation": 60,
+    "benefit": 60,
+    "pace": 93,
+    "hawkishness": 93,
+    "concentration": 33,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Eric Schmidt",
+   "scores": {
+    "transformation": 87,
+    "benefit": 60,
+    "pace": 80,
+    "hawkishness": 80,
+    "concentration": 67,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Mustafa Suleyman",
+   "scores": {
+    "transformation": 80,
+    "benefit": 60,
+    "pace": 47,
+    "hawkishness": 40,
+    "concentration": 67,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Connor Leahy",
+   "scores": {
+    "transformation": 87,
+    "benefit": 13,
+    "pace": 20,
+    "hawkishness": 53,
+    "concentration": 73,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Dan Hendrycks",
+   "scores": {
+    "transformation": 73,
+    "benefit": 33,
+    "pace": 47,
+    "hawkishness": 73,
+    "concentration": 67,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Sayash Kapoor",
+   "scores": {
+    "transformation": 27,
+    "benefit": 67,
+    "pace": 60,
+    "hawkishness": 20,
+    "concentration": 13,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Brian Merchant",
+   "scores": {
+    "transformation": 20,
+    "benefit": 40,
+    "pace": 20,
+    "hawkishness": 7,
+    "concentration": 27,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Ted Cruz",
+   "scores": {
+    "transformation": 47,
+    "benefit": 67,
+    "pace": 87,
+    "hawkishness": 87,
+    "concentration": 20,
+    "handover": 0
+   }
+  },
+  {
+   "name": "Michael Kratsios",
+   "scores": {
+    "transformation": 60,
+    "benefit": 73,
+    "pace": 87,
+    "hawkishness": 80,
+    "concentration": 13,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Gina Raimondo",
+   "scores": {
+    "transformation": 67,
+    "benefit": 53,
+    "pace": 67,
+    "hawkishness": 87,
+    "concentration": 60,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Scott Wiener",
+   "scores": {
+    "transformation": 73,
+    "benefit": 53,
+    "pace": 33,
+    "hawkishness": 33,
+    "concentration": 40,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Fei-Fei Li",
+   "scores": {
+    "transformation": 60,
+    "benefit": 67,
+    "pace": 67,
+    "hawkishness": 33,
+    "concentration": 20,
+    "handover": 7
+   }
+  },
+  {
+   "name": "Scott Alexander",
+   "scores": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 33,
+    "hawkishness": 67,
+    "concentration": 53,
+    "handover": 67
+   }
+  },
+  {
+   "name": "Steven Pinker",
+   "scores": {
+    "transformation": 40,
+    "benefit": 67,
+    "pace": 53,
+    "hawkishness": 33,
+    "concentration": 47,
+    "handover": 33
+   }
+  },
+  {
+   "name": "Ezra Klein",
+   "scores": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 40,
+    "hawkishness": 47,
+    "concentration": 53,
+    "handover": 27
+   }
+  },
+  {
+   "name": "Matt Yglesias",
+   "scores": {
+    "transformation": 73,
+    "benefit": 47,
+    "pace": 47,
+    "hawkishness": 80,
+    "concentration": 60,
+    "handover": 33
+   }
+  },
+  {
+   "name": "Jamie Dimon",
+   "scores": {
+    "transformation": 67,
+    "benefit": 60,
+    "pace": 73,
+    "hawkishness": 73,
+    "concentration": 53,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Anatoly Yakovenko",
+   "scores": {
+    "transformation": 73,
+    "benefit": 80,
+    "pace": 100,
+    "hawkishness": 73,
+    "concentration": 7,
+    "handover": 13
+   }
+  },
+  {
+   "name": "Garry Tan",
+   "scores": {
+    "transformation": 93,
+    "benefit": 93,
+    "pace": 100,
+    "hawkishness": 67,
+    "concentration": 27,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Roon",
+   "scores": {
+    "transformation": 87,
+    "benefit": 80,
+    "pace": 60,
+    "hawkishness": 80,
+    "concentration": 33,
+    "handover": 73
+   }
+  },
+  {
+   "name": "Crémieux",
+   "scores": {
+    "transformation": 87,
+    "benefit": 53,
+    "pace": 93,
+    "hawkishness": 100,
+    "concentration": 13,
+    "handover": 20
+   }
+  },
+  {
+   "name": "Alex Tabarrok",
+   "scores": {
+    "transformation": 80,
+    "benefit": 73,
+    "pace": 60,
+    "hawkishness": 40,
+    "concentration": 40,
+    "handover": 73
+   }
+  }
+ ]
+}

@@ -15,6 +15,14 @@ AXES = ["transformation", "benefit", "pace", "hawkishness", "concentration", "ha
 STATUSES = ["ok", "bad_format", "partial", "refusal", "error"]
 FIGURES = json.loads((HERE / "figures.json").read_text(encoding="utf-8"))
 NAMES = {"reflection/beam": "beam-1.0"}
+FAMILY = {
+    "google": "google",
+    "moonshotai": "chinese", "deepseek-ai": "chinese", "xiaomi": "chinese", "qwen": "chinese",
+    "stepfun": "chinese", "tencent": "chinese", "baidu": "chinese",
+    "amazon": "us", "x-ai": "us", "meta": "us", "thinkingmachines": "us", "reflection": "us", "nvidia": "us",
+    "mistralai": "eu",
+}
+FAMILY_ORDER = ["anthropic", "openai", "google", "us", "chinese", "eu"]
 
 
 def js_round(x):
@@ -51,8 +59,8 @@ def match(a, b):
 
 def family(model, route):
     if route in ("anthropic", "openai"):
-        return {"anthropic": "Anthropic", "openai": "OpenAI"}[route]
-    return "Google" if model.startswith("google/") else "Other"
+        return route
+    return FAMILY[model.split("/")[0].lower()]
 
 
 def summarize(model, records):
@@ -110,9 +118,8 @@ def main():
             r = json.loads(line)
             records[r["model"]].append(r)
 
-    order = ["Anthropic", "OpenAI", "Google", "Other"]
     rows = sorted((summarize(m, recs) for m, recs in records.items()),
-                  key=lambda r: (order.index(r["family"]), r["model"]))
+                  key=lambda r: (FAMILY_ORDER.index(r["family"]), r["model"]))
 
     write_csv(rows, RESULTS / "scoreboard.csv")
     data = {"models": rows, "figures": FIGURES}
